@@ -1,0 +1,59 @@
+# A Programmable ASIC with Independent Event Control
+
+A small programmable I/O chip for inspection equipment. The host submits
+position-triggered actions, such as firing a camera or a reject mechanism.
+Dedicated hardware tracks those actions and generates pulses while the
+programmable protocol engine communicates with a peripheral.
+
+The active design has one FoRG-derived protocol engine, 256 16-bit program
+words, four operation slots with parallel position checks and per-output
+priority selection, and two independently timed outputs. The host loads protocol programs and submits
+actions through a separate SPI port. The default Tiny Tapeout configuration
+targets IHP CMOS5L, 8 × 4 tiles, and a 20 MHz clock.
+
+## Run the first acceptance test
+
+```bash
+bash scripts/test-local.sh
+```
+
+The pin-level tests cover a camera pulse at encoder position 4200 during a
+stalled I²C address probe and concurrent host traffic, simultaneous output
+pulses, task conflicts, entry capture, a full 512-byte program upload, UART TX,
+and a bidirectional SPI mode-0 byte transfer through the programmable GPIO.
+Simulation waveforms and results are written to `test/tb.fst` and
+`test/results.xml`.
+
+Generate SPI frames for the example without having to write them by hand:
+
+```bash
+python3 scripts/event_host.py program firmware/event_wait_ready.asm
+python3 scripts/event_host.py task 0 161 4200 4204 200 0
+```
+
+The second command stages task 161 in slot 0. Its earliest and latest start
+positions are 4200 and 4204, its pulse width is 200 clocks, and it drives
+output 0. At the target clock this produces a 10 µs pulse.
+
+- [Architecture, host commands, and acceptance limits](docs/event-control.md)
+- [Protocol examples and wiring](firmware/README.md)
+- [Verification results and official flow](docs/verification-status.md)
+- [Design iteration log and timing optimization history](docs/design-iteration-log.md)
+- [Manhattan Reasoning FPGA fixture](docs/event-control.md#fpga-acceptance)
+- [Tiny Tapeout pinout](docs/info.md)
+- [FoRG source attribution](third_party/forg/README.md)
+
+Local RTL tests passed for the parallel-scheduler prototype. Under identical
+host and encoder inputs, the camera pulse decision occurred two clocks after
+the target encoder edge in both the normal and stalled I²C runs, and the pulse
+lasted 200 clocks. The full test and synthesis scope is recorded in the
+[prototype results](docs/event-control.md#local-results).
+
+The ASIC uses a 512-byte single-port IHP SRAM for protocol programs. The
+portable FPGA top uses inferred memory with the same read and write behavior.
+See [ASIC physical implementation](docs/event-control.md#asic-physical-implementation)
+for the SRAM configuration and physical checks.
+
+The [official GDS workflow](https://github.com/Chloe-2312/protocol-event-asic/actions/workflows/gds.yaml)
+publishes the layout, Tiny Tapeout precheck and gate-level regression for the
+public submission.

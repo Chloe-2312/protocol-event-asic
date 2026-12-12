@@ -1,0 +1,37 @@
+name: event-control tests
+on: [push, pull_request, workflow_dispatch]
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install Icarus and Yosys
+        run: sudo apt-get update && sudo apt-get install -y iverilog yosys
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Install test dependencies
+        run: pip install -r test/requirements.txt
+      - name: Run pin-level tests
+        working-directory: test
+        run: |
+          make
+          python -m cocotb_tools.check_results results.xml
+      - name: Run FPGA fixture tests
+        working-directory: test
+        run: |
+          make TARGET=mrg COCOTB_RESULTS_FILE=results-mrg.xml
+          python -m cocotb_tools.check_results results-mrg.xml
+      - name: Check synthesis connectivity
+        run: |
+          yosys -Q -p 'read_verilog src/project_event.v src/event_control_system.v src/event_protocol_engine.v src/event_sram_bb.v src/event_scheduler.v src/forg_host_spi.v; hierarchy -check -top tt_um_chloe2312_event_control; proc; opt; memory_collect; check -assert; scc -expect 0'
+      - name: Upload waveform and results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: event-control-results
+          path: |
+            test/tb.fst
+            test/results.xml
+            test/results-mrg.xml

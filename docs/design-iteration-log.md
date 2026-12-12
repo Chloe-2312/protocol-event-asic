@@ -1,0 +1,343 @@
+# Design Iteration Log
+
+This document records the evolving small programmable ASIC design and the
+evidence used to compare it with an optimized RP2350 PIO implementation. New
+architecture or layout results should be appended as a new entry; earlier
+measurements must remain unchanged so that improvements and regressions are
+traceable.
+
+## Historical snapshot: v0.1 near-pin trigger baseline
+
+**Recorded:** 2026-12-10
+
+**Status:** routed prototype and timing-model checkpoint. This is the baseline
+for the next optimization round.
+
+### What is in the design
+
+- One programmable protocol engine derived from the FoRG-style instruction
+  interface.
+- A 512-byte single-port SRAM for the loaded protocol program.
+- Four operation records in the event scheduler.
+- A shared position comparator that checks each record's start and latest
+  allowed position.
+- Two independently timed output lanes for actions such as a camera trigger
+  and a reject signal.
+- SPI host access for program loading, task submission, status reads, and
+  result release.
+- An encoder/position path and an independent protocol path. A protocol wait
+  or stalled I²C transaction does not stop the scheduler or the output timers.
+
+In the v0.1 baseline, the scheduler visited one task field per clock and spent
+two clocks on each of the four records. A complete visit therefore took eight
+clocks. This was an important source of end-to-end task-start latency and was
+separate from the physical pad-to-pad delay measured below.
+
+### Area
+
+The selected high-active, near-pin layout uses **0.422117 mm²** of standard
+cells and SRAM, excluding filler cells. The generated 8×4 placement core is
+approximately **1.20817 mm²**, so the useful-cell occupancy is about **34.9%**.
+The same useful area is about **42.2%** when compared with the competition's
+nominal 1 mm² figure. The remaining placement space is not automatically
+available for arbitrary logic: it also provides routing space, power-grid
+space, I/O and mux infrastructure, and timing margin. Filling it blindly can
+increase congestion and make the critical path slower.
+
+### Physical timing comparison
+
+For the common long-route, 10 pF board model used in the benchmark:
+
+| Implementation | Estimated trigger path | Evidence status |
+| --- | ---: | --- |
+| ASIC, high-active near-pin | 10.5391 ns | Routed all-corner model |
+| RP2350 PIO, same-board copper estimate | 11.0694 ns | Optimized WAIT/SET model plus geometric copper estimate |
+| RP2350 PIO, ideal instruction path only | 10.3333 ns | No pad, package, or board delay |
+
+The selected ASIC layout is therefore **0.5303 ns (4.8%) faster than the
+same-board PIO estimate in this model**. It is not a universal physical claim:
+the RP2350 pad/input aperture, connector parasitics, signal integrity, and a
+fabricated ASIC measurement are not available yet. The ideal no-board PIO
+number remains lower than the ASIC board-envelope estimate.
+
+The selected layout uses a short direct rising-edge branch to the near-pin
+output cells and a separate buffered branch for distant scheduler sinks. The
+near-pin placement, rather than simply adding more logic, produced the main
+improvement. At the tested startup phase, the qualified setup margin is
+**+0.7954 ns** and the hold margin is **+0.1162 ns**. The generic flow still
+reports one enable/reset recovery diagnostic; the startup phase must therefore
+remain an explicit fixture assumption.
+
+### Functional and physical evidence
+
+- 8/8 routed functional gate tests passed for the high-active variant.
+- 10/10 Tiny Tapeout official prechecks passed.
+- Detailed-routing rule violations: 0.
+- LVS: match.
+- SRAM VPWR/VGND connectivity: checked and connected.
+- The camera/output pulse completed during concurrent SPI activity and a
+  stalled I²C transaction in the acceptance workload.
+- The high-active layout passed the separate two-nanosecond startup-release
+  functional test.
+- Electrical capacitance/slew warnings remain and are recorded in the timing
+  report; they are not silently treated as closed.
+
+The full physical and board-model evidence is in
+[`output/timing-pio-benchmark/board/onchip/ONCHIP-TIMING.md`](../output/timing-pio-benchmark/board/onchip/ONCHIP-TIMING.md).
+The functional interface and local acceptance workload are in
+[`event-control.md`](event-control.md).
+
+## Why the area is intentionally not filled
+
+The current design is a minimal prototype intended to prove the separation
+between protocol execution and independent event control. Its critical result
+is an end-to-end timing and interference comparison, not a high-density tile.
+Adding unrelated logic to reach a nominal occupancy target would consume
+routing and power budget without necessarily reducing latency. The next area
+should be spent only where it changes a measured bottleneck.
+
+## Candidate improvements
+
+These are proposals, not completed results. Each candidate must be synthesized,
+placed, routed, and tested against the v0.1 baseline.
+
+### 1. Parallel due-condition checks
+
+Replace the single shared comparison path with a small comparator per task
+record, a due/blocked bitmap, and a priority selector. This targets the
+current eight-clock full scan and should reduce the delay from a satisfied
+position condition to a selected output action. It is the highest-priority
+candidate for improving end-to-end task latency. The area cost is additional
+comparators and selection logic, and the result must be checked for routing
+fanout.
+
+### 2. Local output-drive optimization
+
+Keep the near-pin topology and test a carefully sized local output driver or
+one additional repeater per output. This targets the 10 pF board load and long
+route. The expected gain is smaller than the scheduler gain because the pad,
+package, and board path already dominate much of the delay. Excessive drive
+strength can increase input capacitance, overshoot, and power.
+
+### 3. Independent output ownership and timers
+
+Give each output lane its own local ownership, width counter, and completion
+state. This targets simultaneous camera and reject actions and prevents one
+output's bookkeeping from delaying the other. It primarily improves worst-case
+concurrency and determinism rather than the single-edge pad delay.
+
+### 4. Startup and input-safety logic
+
+Add dedicated reset/enable release handling and safe input/output clamping
+away from the direct trigger branch. This targets the remaining generic
+recovery diagnostic and makes the timing contract easier to use. The safety
+logic must not be inserted into the measured fast edge unless the added cycle
+or delay is included in the comparison.
+
+### 5. More pending-operation capacity
+
+Increase the task table only after parallel checks are evaluated. More records
+help bursty workloads, but a larger table with the existing serial scan can
+increase worst-case start latency. Capacity is therefore a workload feature,
+not the first timing optimization.
+
+## Next comparison plan
+
+For every candidate, record the same fields:
+
+1. useful area and placement-core occupancy;
+2. worst setup, hold, and recovery slack across the checked corners;
+3. end-to-end encoder-edge-to-output delay, including the scheduler decision;
+4. output pulse-width error and simultaneous-output behavior;
+5. long-route/10 pF board-model delay against the same PIO reference;
+6. power, routing violations, and functional/precheck results.
+
+The design should be considered an improvement only if it reduces the measured
+worst-case latency or increases useful concurrent capacity without losing the
+current functional, physical, or timing checks.
+
+## Append-only update template
+
+When a new version is tested, append a section with:
+
+- date and version name;
+- RTL/layout change;
+- reason for the change and targeted bottleneck;
+- area and occupancy;
+- timing and board-model comparison;
+- functional, LVS, precheck, and electrical results;
+- regressions or unresolved assumptions;
+- decision: keep, revise, or discard.
+
+## v0.2 parallel condition checks and synchronized reset release
+
+**Recorded:** 2026-12-10
+
+### RTL changes
+
+- Replaced the serial two-clock-per-slot scheduler path with four parallel
+  position-condition checks. A per-output priority selector chooses the first
+  eligible task; additional eligible tasks are marked `BLOCKED` and retried
+  without letting a busy output overwrite the selected task.
+- Kept the two output lanes independent. Pulse width counters and ownership
+  state remain separate, so a scheduled output can start while the protocol
+  engine is waiting for a peripheral response.
+- Added a two-stage internal reset-release synchronizer. Assertion through
+  `rst_n` or `ena` remains immediate, while scheduler and protocol state are
+  released only after two clock edges. This removes the direct asynchronous
+  recovery/removal path from the protected logic.
+
+### Functional and synthesis evidence
+
+- The pin-level RTL regression passed all four existing cocotb tests: stalled
+  I²C with a concurrent camera pulse, overlapping outputs, capture/ready
+  handling, and full program upload/reload.
+- The MRG fixture regression passed its fixed-speed and changing-speed cases,
+  including both normal and SCL-held-low I²C runs. Each produced the expected
+  position, pulse width, timeout, and output isolation behavior.
+- The independent Manhattan Reasoning cloud FPGA run also passed all four
+  combinations: constant/variable speed × normal/stalled I²C. Each reported
+  position 4200, a two-clock decision delay, and a 200-clock pulse at a 20 MHz
+  design clock. This is independent FPGA evidence, not ASIC physical signoff.
+- Direct IHP-cell synthesis completed with no `check -assert` failure. The
+  mapped checkpoint contains 6,219 cells excluding the SRAM macro and reports
+  111,999.55 µm² of mapped standard-cell area. This is a synthesis checkpoint,
+  not a replacement for routed area.
+- In the current acceptance workload, the scheduler decision moved from four
+  clocks after the target edge to two clocks. At 20 MHz this is a 100 ns
+  reduction before pad and board delay. Pulse width and timeout behavior did
+  not change.
+
+### Physical-flow results and decision
+
+The v0.2 run completed in the LibreLane Docker image with the same IHP
+SRAM/power-grid configuration as v0.1. The fixed 8×4 tile remains 1.22526 mm²
+die area and 1.20817 mm² core area. The current RTL occupies 186,867 µm² of
+standard cells plus a 28,127.1 µm² SRAM macro, or 214,994.1 µm² of useful
+instances (17.80% core utilization). The v0.1 useful-instance area was
+422,117.1 µm² (34.94%), so this version is smaller in the same wrapper.
+
+All three corners have positive setup and hold slack. The worst setup slack is
+1.7334 ns at the slow corner and the worst hold slack is 0.1073 ns at the fast
+corner. Both setup and hold violation counts are zero. Routed DRC errors and
+LVS differences are zero, and the final gate-level regression passed 4/4
+tests. Estimated total power is 0.00601 W in the configured activity model,
+versus 0.01476 W for v0.1.
+
+The final artifacts are in `output/optimization-v1/final/` and the detailed
+corner reports are in `output/optimization-v1/timing/`. Two non-critical
+disconnected pins remain in the report. IR-drop analysis ran without a
+`VSRC_LOC_FILES` source-location file, so it is not treated as signoff. The
+official Tiny Tapeout precheck also remains a separate task: the local attempt
+was blocked by missing `klayout` and `yowasp-yosys`, and should be run through
+the supported Tiny Tapeout action or precheck container.
+
+## Follow-up signoff check
+
+**Recorded:** 2026-12-11
+
+- Re-ran the RTL source compilation for the chip and FPGA tops with Icarus;
+  both compile without errors. The Yosys hierarchy, `check -assert`, and
+  zero-SCC checks also pass.
+- A fresh `scripts/test-local.sh` run completed with 4/4 RTL cases passing,
+  including stalled-I²C overlap, independent outputs, synchronized input
+  capture, and full program reload. A separate `TARGET=mrg` run completed with
+  1/1 case passing for both constant and variable speed; normal and stalled
+  I²C produced position 4200, a two-clock delay, and a 200-clock pulse.
+- An earlier sandbox attempt was blocked before simulation by a temporary DNS
+  failure while fetching the pinned packages; rerunning with the approved
+  dependency path removed that environmental issue.
+- No RTL or physical artifacts were changed in this follow-up. The remaining
+  signoff items are the official current-commit Tiny Tapeout precheck, review
+  of the non-critical SRAM/disconnected-pin and fanout/capacitance warnings,
+  and—if required for a board-level claim—an IR-drop run with source-location
+  files and the pad/10 pF end-to-end timing model.
+
+## v0.3 timing comparison against a PIO baseline
+
+**Recorded:** 2026-12-11
+
+The current RTL was compared with an instruction-cycle PIO model using the
+same preloaded position-trigger workload. The current ASIC acceptance test
+reports a two-clock decision at the configured 20 MHz clock, or 100 ns. The
+normal and stalled-I²C cases produce the same result, so the protocol engine
+does not add delay to an already admitted scheduled output.
+
+The PIO reference is faster for a pre-armed trigger: the ideal WAIT/SET model
+at 120 MHz responds in 1–2 PIO clocks (8.3–16.7 ns). A denser two-state-machine
+model at 150 MHz measured 33.3–40.0 ns, while the 60 MHz synchronous ASIC
+timing probe measured 33.3–50.0 ns. These are model comparisons, not a claim
+of a physical Raspberry Pi measurement.
+
+**Decision:** the current ASIC does not beat an optimized, preloaded PIO in
+raw edge-to-output latency. Its defensible benefit is independence after task
+admission: the scheduler can keep a fixed response bound while the protocol
+engine is waiting and while the host is not servicing the event. A future
+comparison must therefore include host-busy and protocol-stall intervals, not
+only an already-prepared WAIT/SET path. A source-edge launch path could reduce
+raw latency, but it would introduce an asynchronous clock/rearm contract and
+loss of exact fabric-clock pulse width; it is not integrated into the safe
+default without a separate timing and physical-validation pass.
+
+## v0.4 host-busy comparison
+
+**Recorded:** 2026-12-11
+
+The host-busy question was evaluated with a separate architectural workload
+model in [`scripts/compare_host_busy.py`](../scripts/compare_host_busy.py). The
+task is admitted before the busy interval in all three cases, so the comparison
+does not give the ASIC an unfair advantage by requiring it to accept a task
+while the host is unavailable. The model uses a five-clock output window, a
+two-clock ASIC scheduler launch, a one-clock pre-armed PIO `WAIT/SET` launch,
+and four host-service clocks for the CPU-managed PIO path.
+
+The result separates two different baselines:
+
+| Host busy interval | ASIC delay / result | Pre-armed PIO delay / result | CPU-managed PIO delay / result |
+| ---: | --- | --- | --- |
+| 0 clocks | 2 / pass | 1 / pass | 4 / pass |
+| 1 clock | 2 / pass | 1 / pass | 5 / pass |
+| 2 clocks | 2 / pass | 1 / pass | 6 / miss |
+| 4 clocks | 2 / pass | 1 / pass | 8 / miss |
+| 8 clocks | 2 / pass | 1 / pass | 12 / miss |
+| 16 clocks | 2 / pass | 1 / pass | 20 / miss |
+| 32 clocks | 2 / pass | 1 / pass | 36 / miss |
+
+The result is not dependent on choosing exactly four PIO service clocks. With
+the same five-clock output window, the ASIC tolerates three busy clocks after
+admission because its launch cost is two clocks. A CPU-managed PIO path would
+tolerate at most four busy clocks if service cost were one clock, three if it
+were two, one if it were four, and none if it were eight. The script records
+this service-cost sweep in `output/host-busy-comparison.json` when run.
+
+This is evidence for a conditional claim, not a physical speed claim. A fully
+pre-armed PIO remains faster and is unaffected by host load. The ASIC is better
+than the CPU-managed PIO path when the host must react to an event, refill a
+FIFO, or re-arm a DMA transfer during the trigger window: after task admission,
+the ASIC's scheduler and output lane do not wait for host service. The model
+must be followed by an RTL/board experiment that drives host SPI traffic and a
+busy-host workload while an encoder edge and a stalled I²C transaction occur at
+the same time. The measured comparison must report edge-to-output latency,
+jitter, missed windows, and host service cycles.
+
+### RTL host-traffic stress result
+
+The pin-level regression now includes eight complete host-SPI status reads while
+the I²C probe is stalled and the camera task is due. The new test passed: one
+camera pulse started within the existing 40-clock acceptance bound, held for
+200 clocks, no reject pulse was emitted, and the protocol later entered the
+timeout state. This is direct RTL evidence that concurrent host transactions
+and a blocked protocol do not disturb an already admitted scheduled output; it
+is not yet a measurement of a physical RP2350 CPU under load.
+
+## Submission regression, 2026-12-12
+
+- Added a GPIO SPI mode-0 program and an independent simulated target.
+  The engine sends `0xA6`, receives `0x69`, and releases its pins after
+  deasserting CS. The existing instruction set and RTL implement the example.
+- Placed the encoder edge inside the selected host SPI status frame. The
+  camera output starts before the end of that frame with the I²C engine
+  still busy.
+- Verified six pin-level RTL cases and the fixed/variable-speed FPGA fixture.
+  The [verification status](verification-status.md) links the official
+  Tiny Tapeout evidence for this branch.

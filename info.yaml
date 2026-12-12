@@ -1,0 +1,46 @@
+project:
+  title: "Programmable ASIC with Independent Event Control"
+  author: "Chloe-2312"
+  discord: ""
+  description: "Programmable I/O engine with position-based task scheduling and two timed outputs"
+  language: "Verilog"
+  clock_hz: 20000000
+  tiles: "8x4"
+  top_module: "tt_um_chloe2312_event_control"
+  source_files:
+    - "project_event.v"
+    - "event_control_system.v"
+    - "event_protocol_engine.v"
+    - "event_sram_bb.v"
+    - "event_scheduler.v"
+    - "forg_host_spi.v"
+
+pinout:
+  ui[0]: "part_present"
+  ui[1]: "encoder_step"
+  ui[2]: "host_spi_cs_n"
+  ui[3]: "host_spi_sck"
+  ui[4]: "host_spi_mosi"
+  ui[5]: "action_ready"
+  ui[6]: ""
+  ui[7]: ""
+
+  uo[0]: "camera_trigger"
+  uo[1]: "reject_trigger"
+  uo[2]: "host_spi_miso"
+  uo[3]: "protocol_busy"
+  uo[4]: "capture_pending"
+  uo[5]: ""
+  uo[6]: ""
+  uo[7]: ""
+
+  uio[0]: "protocol_gpio_0"
+  uio[1]: "protocol_gpio_1"
+  uio[2]: "protocol_gpio_2"
+  uio[3]: "protocol_gpio_3"
+  uio[4]: "protocol_gpio_4"
+  uio[5]: "protocol_gpio_5"
+  uio[6]: "protocol_gpio_6"
+  uio[7]: "protocol_gpio_7"
+
+yaml_version: 6

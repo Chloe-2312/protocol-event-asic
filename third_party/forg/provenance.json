@@ -1,0 +1,17 @@
+{
+  "repository": "https://github.com/yibeizzZZ/FoRG-protocol-emulator",
+  "revision": "b027c8ffaded2337e71058af6655c95ea1ec44c2",
+  "source": "src/protocol_engine.v",
+  "adapted_path": "src/event_protocol_engine.v",
+  "git_blob": "3c1106d51e313ecc272ac72efb39d3f25d553b28",
+  "sha256": "3000d2340cc1470049df9daeb0112b01bc50bec2a8d69b7189db3d8fcfd9a659",
+  "modifications": "The active engine adapts instruction execution and adds a host-loadable program store, bounded execution, and independent event-control integration. The blob and SHA-256 identify the upstream source.",
+  "license": "Apache-2.0",
+  "additional_files": [
+    {
+      "upstream": "docs/isa.md",
+      "vendored_path": "third_party/forg/isa-v0.1.md",
+      "sha256": "5e45d50a64874469bbc7b7239dcad6e61c2c01686da2fedbff3240781af1c9f4"
+    }
+  ]
+}
