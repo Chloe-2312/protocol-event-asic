@@ -1,7 +1,14 @@
 // SPDX-License-Identifier: Apache-2.0
 `default_nettype none
 
-module tt_um_chloe2312_event_control (
+module tt_um_chloe2312_event_control #(
+    // Submission configuration.  The options remain parameters so the
+    // scheduler can still be compared against simpler baselines.
+    parameter ARBITRATION = 6,
+    parameter CHAINS = 1,
+    parameter BATCH_DEPTH = 4,
+    parameter PACKED_TASK_UPLOAD = 1
+) (
     input  wire [7:0] ui_in,
     output wire [7:0] uo_out,
     input  wire [7:0] uio_in,
@@ -37,7 +44,9 @@ module tt_um_chloe2312_event_control (
         .packet_error(packet_error), .command(command), .address(address), .data(data)
     );
 
-    event_control_system #(.USE_SRAM(1)) control (
+    event_control_system #(
+        .USE_SRAM(1), .ARBITRATION(ARBITRATION), .CHAINS(CHAINS), .BATCH_DEPTH(BATCH_DEPTH), .PACKED_TASK_UPLOAD(PACKED_TASK_UPLOAD)
+    ) control (
         .clk(clk), .rst_n(reset_n), .part_present(ui_in[0]), .encoder_step(ui_in[1]), .action_ready(ui_in[5]),
         .command_valid(command_valid), .packet_error(packet_error), .command(command),
         .address(address), .data(data), .protocol_pins_in(uio_in), .protocol_pins_out(uio_out),

@@ -69,7 +69,7 @@ def service_sweep() -> list[dict[str, int]]:
         rows.append(
             {
                 "pio_service_cycles": service_cycles,
-                "asic_max_busy_cycles": WINDOW - ASIC_LAUNCH,
+                "asic_launch_slack_cycles": WINDOW - ASIC_LAUNCH,
                 "pio_cpu_max_busy_cycles": pio_max_busy,
             }
         )
@@ -108,10 +108,10 @@ def main() -> None:
             f"{row['pio_cpu_managed_delay']},{int(row['pio_cpu_managed_meets_window'])}"
         )
     print("\nPIO service cost sweep (five-clock output window)")
-    print("pio_service_cycles,asic_max_busy_cycles,pio_cpu_max_busy_cycles")
+    print("pio_service_cycles,asic_launch_slack_cycles,pio_cpu_max_busy_cycles")
     for row in sweep:
         print(
-            f"{row['pio_service_cycles']},{row['asic_max_busy_cycles']},"
+            f"{row['pio_service_cycles']},{row['asic_launch_slack_cycles']},"
             f"{row['pio_cpu_max_busy_cycles']}"
         )
     print(f"\nWrote {out}")

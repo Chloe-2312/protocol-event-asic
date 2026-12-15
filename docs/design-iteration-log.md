@@ -304,8 +304,9 @@ The result separates two different baselines:
 | 32 clocks | 2 / pass | 1 / pass | 36 / miss |
 
 The result is not dependent on choosing exactly four PIO service clocks. With
-the same five-clock output window, the ASIC tolerates three busy clocks after
-admission because its launch cost is two clocks. A CPU-managed PIO path would
+the same five-clock output window, the ASIC model leaves three clocks of
+output-window slack. Its post-admission path incurs no host-busy delay in this
+model. A CPU-managed PIO path would
 tolerate at most four busy clocks if service cost were one clock, three if it
 were two, one if it were four, and none if it were eight. The script records
 this service-cost sweep in `output/host-busy-comparison.json` when run.
@@ -341,3 +342,71 @@ is not yet a measurement of a physical RP2350 CPU under load.
 - Verified six pin-level RTL cases and the fixed/variable-speed FPGA fixture.
   The [verification status](verification-status.md) links the official
   Tiny Tapeout evidence for this branch.
+
+## Matched PIO workloads and lane reset candidate, 2026-12-12
+
+Eleven ASIC pin-trace workloads exercised 39 records. All 37 expected pulses
+were emitted within their position windows and the two expected failures
+were recorded. A fixed-order per-output PIO/DMA model missed two pulses
+behind a readiness-gated head. An ideal PIO model with arbitrary descriptor
+selection matched all 37 pulses and triggered faster. The CPU-dispatch sweep
+quantifies when host service matters. See [the comparison](timing-comparison.md).
+
+The new staggered-output workload exposed a four-state unknown in the
+released routed netlist. A local reset change initializes both lane counters
+and owners. The release and candidate RTL produced identical traces, and the
+candidate's freshly mapped gates reproduced those traces and passed the
+original tests. See the subsequent combined candidate below for local layout.
+
+## Task ordering, admission and clock experiments, 2026-12-12
+
+- Compared five policies over 646 workloads. Deadline ordering with shorter
+  pulse ties reduced misses from 471 to 359. A two-bit host insertion index
+  matched this behavior with 7.1% less mapped area on the packed build.
+  The host must keep track of rank until each result is released.
+- Tested 80 four-task SPI batches while the encoder advanced. Across the
+  same 80 requested actions per method, packed plus pipelined admission
+  met 52 windows versus 16 for original upload. This is a synthetic stress
+  test of admission, not a comparison against a physical RP2350.
+- Routed policy 3 plus packed upload at 20 and 40 MHz. Both local builds
+  passed timing, detailed routing and LVS. The netlists were byte-identical.
+  The common routed netlist passed nine regressions and two additional tests.
+  A frequency sweep on extracted RC went negative at 52 MHz.
+- Retained the release settings. Consider the 40 MHz policy 3 candidate when
+  host-independent ordering matters. Use fixed slots and pre-sort if all
+  tasks are known. The ranked policy still needs its own layout.
+  The [full comparison](scheduler-experiments.md) includes the stronger PIO
+  models, 10,000 extra modeled workloads and reproduction commands.
+
+## Submission candidate: policy-6 lookahead with bounded chains and replay
+
+**Recorded:** 2026-12-15
+
+The final candidate fixes the configuration used for submission rather than
+leaving experimental parameters implicit: 20 MHz, policy-6 width-aware
+lookahead, four linked-task rounds, packed task upload, two independent output
+lanes, and the 512-byte IHP SRAM program store. The default RTL regression now
+exercises all of those features and passes **13/13** tests.
+
+The candidate was rerun through the full local LibreLane flow. Detailed
+routing converged to zero violations, LVS matched with zero errors, and all
+three timing corners had zero setup/hold violations. The final metrics are:
+
+| Metric | Result |
+| --- | ---: |
+| Clock constraint | 50 ns (20 MHz) |
+| Worst setup slack | +24.603 ns |
+| Worst hold slack | +0.0458 ns |
+| Die/core area | 1.22526 / 1.20817 mm² |
+| Standard-cell instance area | 362,504 µm² |
+| SRAM macro area | 28,127 µm² |
+| Reported total power | 3.21 mW |
+| Final route violations | 0 |
+| LVS errors | 0 |
+
+The local configuration skips Magic/KLayout DRC, so the physical result is a
+submission candidate rather than a claim of official DRC signoff. The official
+Tiny Tapeout GDS/precheck action is still the required final gate. The PIO
+comparison remains a matched architectural/board model, not a fabricated
+RP2350 measurement; its strongest result is the conditional host-busy benefit,
+while pre-armed PIO remains faster in raw edge latency.

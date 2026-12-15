@@ -16,7 +16,7 @@ jobs:
       - name: Run pin-level tests
         working-directory: test
         run: |
-          make
+          make TEST_DEPTH=4
           python -m cocotb_tools.check_results results.xml
       - name: Run FPGA fixture tests
         working-directory: test
@@ -35,3 +35,4 @@ jobs:
             test/tb.fst
             test/results.xml
             test/results-mrg.xml
+            test/timing-trace.json

@@ -11,6 +11,14 @@ test/sim_build
 test/__pycache__/
 test/results.xml
 test/results-*.xml
+test/timing-trace.json
+test/policy-trace.json
+test/intake-trace.json
+test/clock-trace.json
+test/slot-trace.json
+test/service-trace.json
+test/window-trace.json
+test/lag-trace.json
 test/gate_level_netlist.v
 __pycache__/
 .cache/

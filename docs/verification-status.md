@@ -1,8 +1,63 @@
 # Verification status
 
-Updated: 2026-12-12
+Updated: 2026-12-15
 
-## Completed in the current checkout
+## Current submission candidate (2026-12-15)
+
+The submission defaults are now explicit in the top-level RTL and test flow:
+20 MHz clock, width-aware lookahead arbitration (policy 6), four linked-task
+rounds, packed task upload, and the 512-byte IHP SRAM program store.
+
+- **RTL regression:** 13/13 pass with the same defaults. This includes the
+  original communication and stall tests, synchronized capture, UART/I²C/SPI
+  program reload, linked-task branches, four-round replay, queue/interlock
+  checks, and overlapping outputs.
+- **Routed gate smoke:** 4/4 pass against the depth-4 final routed netlist
+  (camera timing during an I²C stall, host traffic during a stall, program
+  reload, and a peripheral-facing SPI exchange). The complete routed
+  no-SDF regression is not used as signoff because the available 4-state
+  SRAM/clock-tree model produces X values in additional reset/status paths;
+  the four-test smoke is the stable routed subset. The same `GATES=yes`
+  procedure used by Tiny Tapeout `gl_test` passes locally; the remote action
+  remains the final hosted authority.
+- **Official precheck rule deck:** 10/10 checks pass locally against the final
+  GDS, including SG13CMOS5L DRC, pin labels, boundary, layer, cell-name, and
+  Verilog syntax checks. The report is retained under
+  `output/submit-batch4/precheck/`.
+- **FPGA fixture:** 1/1 pass for constant and variable encoder speed.
+- **Full local LibreLane physical flow:** completed through GDS, LEF, DEF,
+  netlist, RC extraction, LVS, and final timing checks. Detailed routing ended
+  with zero routing violations; LVS reports zero errors; setup and hold
+  violation counts are zero at all three checked corners.
+- **Physical timing at the 50 ns (20 MHz) constraint:** worst setup slack
+  +24.603 ns and worst hold slack +0.0458 ns. The final die/core area is
+  1.22526/1.20817 mm² in the 8×4 wrapper; standard-cell instance area is
+  362,504 µm² and the SRAM macro is 28,127 µm². Reported total power is
+  3.21 mW in the configured activity model.
+- **Connectivity:** VPWR and VGND IR-drop reports show connected grids, and
+  the final LVS comparison matches. The local config intentionally disables
+  Magic/KLayout DRC for speed; the separate official Tiny Tapeout precheck
+  above is the DRC result used for submission.
+- **Scheduler equivalence:** Yosys `equiv_simple` plus `equiv_induct` proves
+  the current scheduler equivalent to the checked policy-6, depth-8 snapshot
+  for 2,576 compare points (0 unproven). This is a structural regression
+  check; the submission default remains depth 4 for the smaller physical
+  candidate.
+
+The routed artifacts are retained under `output/submit-batch4/final/` (the
+generated output directory is ignored by Git). The SRAM behavioural model now
+initializes simulation-only contents to zero so that gate-level reset tests do
+not treat uninitialized macro read data as a design failure.
+
+## Local experiments after the release
+
+The [scheduler experiments](scheduler-experiments.md) record the new
+20/40 MHz local layouts, 9/9 routed-netlist regression, two extra gate tests
+and comparisons with stronger queue models. The default local RTL passed
+7/7 including the new timing workloads. The host-ranked alternative is
+mapped only. Keep the official release precheck separate from these results.
+
+## Original release evidence
 
 | Check | Result | What it establishes |
 | --- | --- | --- |

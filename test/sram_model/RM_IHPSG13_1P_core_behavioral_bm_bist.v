@@ -64,6 +64,18 @@ input wire                      A_BIST_CLK;
 reg [P_DATA_WIDTH-1:0]    memory [0:2**(P_ADDR_WIDTH)-1]; // memory
 reg [P_DATA_WIDTH-1:0]    dr_r;
 
+// The physical macro has no architectural power-on contents.  The test model
+// still needs a deterministic value before the host has loaded a program;
+// otherwise an unselected read can propagate X values into a gate-level
+// waveform and obscure the reset/transaction checks.  This is simulation
+// initialization only and is not a hardware claim.
+integer init_i;
+initial begin
+   dr_r = {P_DATA_WIDTH{1'b0}};
+   for (init_i = 0; init_i < 2**P_ADDR_WIDTH; init_i = init_i + 1)
+      memory[init_i] = {P_DATA_WIDTH{1'b0}};
+end
+
 
 
 wire  [P_ADDR_WIDTH-1:0]	ADDR_MUX;

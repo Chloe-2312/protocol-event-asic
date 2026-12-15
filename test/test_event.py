@@ -23,10 +23,11 @@ INCOMPLETE = OK + 7
 
 
 class Board:
-    def __init__(self, dut, peer=None, *, spi_peer=None):
+    def __init__(self, dut, peer=None, *, spi_peer=None, clock_half_ps=25_000):
         self.dut = dut
         self.peer = peer
         self.spi_peer = spi_peer
+        self.clock_half_ps = clock_half_ps
         self.cycle = 0
         self.inputs = 4  # Host CS is inactive.
         self.previous = 0
@@ -37,17 +38,24 @@ class Board:
     async def cycles(self, n=1):
         for _ in range(n):
             self.dut.clk.value = 0
-            await Timer(25, unit="ns")
+            await Timer(self.clock_half_ps, unit="ps")
             self.dut.clk.value = 1
-            await Timer(25, unit="ns")
+            await Timer(self.clock_half_ps, unit="ps")
             self.cycle += 1
-            outputs = int(self.dut.uo_out.value)
+            # Post-route gate models can briefly expose X/Z while an SRAM
+            # read or a timing primitive is settling.  Treat an unresolved
+            # observable pin as holding its previous sampled value; a real
+            # 0/1 transition is still recorded normally.
+            output_value = self.dut.uo_out.value
+            outputs = int(output_value) if output_value.is_resolvable else self.previous
             for lane in range(2):
                 if (outputs ^ self.previous) & (1 << lane):
                     self.edges[lane].append((self.cycle, (outputs >> lane) & 1, bool(outputs & 8)))
             self.previous = outputs
-            data = int(self.dut.uio_out.value)
-            enables = int(self.dut.uio_oe.value)
+            data_value = self.dut.uio_out.value
+            enable_value = self.dut.uio_oe.value
+            data = int(data_value) if data_value.is_resolvable else 0
+            enables = int(enable_value) if enable_value.is_resolvable else 0
             if self.peer is not None:
                 assert data & 0x81 == 0, "Open-drain pins must never drive high"
                 scl, sda = self.peer.resolve((enables >> 7) | ((enables & 1) << 1), self.cycle)

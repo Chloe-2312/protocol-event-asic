@@ -66,6 +66,9 @@ This is an architectural model, not an RP2350 board measurement. The final
 hardware comparison must run the same workload on an RP2350 and measure
 edge-to-output latency, jitter, missed windows, and CPU service cycles.
 
+The [matched timing workloads](timing-comparison.md) replay measured ASIC
+pin traces and cover conditional reordering, two outputs, and fault cases.
+
 ## Claim that is justified now
 
 > The ASIC is not necessarily faster than a fully pre-armed PIO. Its potential

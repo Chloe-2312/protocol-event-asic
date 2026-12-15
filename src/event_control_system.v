@@ -2,7 +2,11 @@
 `default_nettype none
 
 module event_control_system #(
-    parameter USE_SRAM = 0
+    parameter USE_SRAM = 0,
+    parameter ARBITRATION = 6,
+    parameter CHAINS = 1,
+    parameter BATCH_DEPTH = 4,
+    parameter PACKED_TASK_UPLOAD = 1
 ) (
     input  wire        clk, rst_n,
     input  wire        part_present, encoder_step, action_ready,
@@ -20,6 +24,8 @@ module event_control_system #(
                      PROTOCOL_TIMEOUT=8'h15, PROTOCOL_STATUS=8'h16, PROTOCOL_OPEN_DRAIN=8'h17,
                      TASK_WRITE=8'h20, TASK_SUBMIT=8'h21, TASK_STATUS=8'h22,
                      TASK_RELEASE=8'h23, TASK_STARTED_AT=8'h24,
+                     SET_STEP=8'h25, TASK_SUMMARY=8'h26,
+                     BATCH_ARM=8'h27, BATCH_STATE=8'h28, BATCH_START=8'h29, BATCH_CLEAR=8'h2a,
                      CAPTURE_POSITION=8'h30, CAPTURE_STATUS=8'h31,
                      CAPTURE_ACK=8'h32, ENCODER_POSITION=8'h33;
     localparam [31:0] OK=32'hA5000000, BAD_PACKET=32'hA5000001,
@@ -45,15 +51,33 @@ module event_control_system #(
     wire [31:0] staged_latest = task_staging[79:48];
     wire [31:0] staged_width = task_staging[111:80];
     wire [31:0] window_span = staged_latest - staged_target;
-    wire valid_task = !window_span[31] && staged_width != 0 && task_staging[119:114] == 0;
+    reg [15:0] step_budget;
+    wire [11:0] states;
+    wire parent_present;
+    wire [1:0] parent = task_staging[115:114];
+    wire linked = task_staging[116];
+    wire on_failure = task_staging[117];
+    wire valid_flags = task_staging[119:114] == 0 ||
+                       (CHAINS && linked && task_staging[119:118] == 0 &&
+                        parent != address[1:0] && parent_present);
+    wire valid_task = !window_span[31] && staged_width != 0 && valid_flags;
     wire valid_slot_args = address < 4 && data == 0;
     wire [2:0] task_state;
     wire [15:0] task_id;
     wire [31:0] task_start_position;
-    wire submit_task = command_valid && command == TASK_SUBMIT && valid_slot_args &&
+    // Policy 4 alone accepts 1..4 for insert positions 0..3. Zero appends.
+    wire valid_submit_args = valid_slot_args ||
+                             (ARBITRATION == 4 && address < 4 && data <= 4);
+    wire [1:0] insert_at = data[1:0] - 1'b1;
+    wire submit_task = command_valid && command == TASK_SUBMIT && valid_submit_args &&
                        task_state == 0 && (&task_written) && valid_task;
-    wire terminal_task = task_state == 3 || task_state == 4 || task_state == 6;
-    wire release_task = command_valid && command == TASK_RELEASE && valid_slot_args && terminal_task;
+    wire terminal_task = task_state == 3 || task_state == 4 || task_state == 6 || (CHAINS && task_state == 7);
+    wire can_arm, batch_active, batch_locked, history_valid;
+    wire [31:0] history_position, batch_status;
+    wire arm_batch = command_valid && command == BATCH_ARM && can_arm;
+    wire clear_batch = command_valid && command == BATCH_CLEAR && zero_args &&
+                       batch_locked && !batch_active;
+    wire release_task = !batch_locked && command_valid && command == TASK_RELEASE && valid_slot_args && terminal_task;
 
     reg uploading, low_present, program_valid;
     reg [7:0] program_low;
@@ -71,9 +95,16 @@ module event_control_system #(
     assign protocol_pins_out = engine_pins_out & ~open_drain;
     assign protocol_pins_oe = engine_pins_oe & ~(engine_pins_out & open_drain);
 
-    event_scheduler scheduler (
+    event_scheduler #(.ARBITRATION(ARBITRATION), .CHAINS(CHAINS), .BATCH_DEPTH(BATCH_DEPTH)) scheduler (
         .clk(clk), .rst_n(rst_n), .position(next_position),
         .submit(submit_task), .release_i(release_task), .host_slot(address[1:0]),
+        .insert_at(insert_at), .step_budget(step_budget),
+        .linked(linked), .parent(parent), .on_failure(on_failure),
+        .batch_arm(arm_batch), .batch_clear(clear_batch),
+        .batch_address(address), .batch_data(data), .can_arm(can_arm),
+        .batch_active(batch_active), .batch_locked(batch_locked), .history_valid(history_valid),
+        .batch_status(batch_status), .history_position(history_position),
+        .parent_present(parent_present), .states(states),
         .task_id(task_staging[15:0]), .target(staged_target), .latest(staged_latest),
         .width_cycles(staged_width), .output_select(task_staging[112]),
         .require_ready(task_staging[113]), .action_ready(ready_sync[1]),
@@ -139,6 +170,7 @@ module event_control_system #(
             word_count <= 0;
             protocol_budget <= 32'd20000;
             open_drain <= 0;
+            step_budget <= 0;
         end else if (packet_error) begin
             response <= BAD_PACKET;
         end else if (command_valid) begin
@@ -202,8 +234,53 @@ module event_control_system #(
                         task_written[address[3:0]] <= 1;
                     end
                 end
+                8'h40, 8'h41, 8'h42, 8'h43, 8'h44, 8'h45, 8'h46: begin
+                    if (PACKED_TASK_UPLOAD == 0) response <= BAD_COMMAND;
+                    else begin
+                        task_staging[{command[2:0],4'b0} +: 16] <= {data,address};
+                        task_written[{command[2:0],1'b0} +: 2] <= 2'b11;
+                    end
+                end
+                8'h47: begin
+                    if (PACKED_TASK_UPLOAD == 0) response <= BAD_COMMAND;
+                    else if (data != 0) response <= BAD_ARGUMENT;
+                    else begin
+                        task_staging[119:112] <= address;
+                        task_written[14] <= 1;
+                    end
+                end
+                BATCH_ARM: begin
+                    if (!BATCH_DEPTH) response <= BAD_COMMAND;
+                    else if (batch_locked) response <= BUSY;
+                    else if (!can_arm) response <= BAD_ARGUMENT;
+                end
+                BATCH_STATE: begin
+                    if (!BATCH_DEPTH) response <= BAD_COMMAND;
+                    else if (address >= BATCH_DEPTH || data != 0) response <= BAD_ARGUMENT;
+                    else response <= batch_status;
+                end
+                BATCH_START: begin
+                    if (!BATCH_DEPTH) response <= BAD_COMMAND;
+                    else if (!history_valid || data >= 4) response <= BAD_ARGUMENT;
+                    else response <= history_position;
+                end
+                BATCH_CLEAR: begin
+                    if (!BATCH_DEPTH) response <= BAD_COMMAND;
+                    else if (batch_active) response <= BUSY;
+                    else if (!clear_batch) response <= BAD_ARGUMENT;
+                end
+                SET_STEP: begin
+                    if (ARBITRATION < 5) response <= BAD_COMMAND;
+                    else if (states != 0) response <= BUSY;
+                    else step_budget <= {address,data};
+                end
+                TASK_SUMMARY: begin
+                    if (!CHAINS) response <= BAD_COMMAND;
+                    else if (!zero_args) response <= BAD_ARGUMENT;
+                    else response <= {20'b0,states};
+                end
                 TASK_SUBMIT: begin
-                    if (!valid_slot_args) response <= BAD_ARGUMENT;
+                    if (!valid_submit_args) response <= BAD_ARGUMENT;
                     else if (task_state != 0) response <= SLOT_OCCUPIED;
                     else if (!(&task_written)) response <= INCOMPLETE;
                     else if (!valid_task) response <= BAD_ARGUMENT;

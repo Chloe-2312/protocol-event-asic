@@ -7,9 +7,10 @@ programmable protocol engine communicates with a peripheral.
 
 The active design has one FoRG-derived protocol engine, 256 16-bit program
 words, four operation slots with parallel position checks and per-output
-priority selection, and two independently timed outputs. The host loads protocol programs and submits
+priority selection, four-round bounded replay, and two independently timed outputs. The host loads protocol programs and submits
 actions through a separate SPI port. The default Tiny Tapeout configuration
-targets IHP CMOS5L, 8 × 4 tiles, and a 20 MHz clock.
+targets IHP CMOS5L, 8 × 4 tiles, a 20 MHz clock, and the chain/replay features
+enabled in the top-level defaults.
 
 ## Run the first acceptance test
 
@@ -38,6 +39,9 @@ output 0. At the target clock this produces a 10 µs pulse.
 - [Architecture, host commands, and acceptance limits](docs/event-control.md)
 - [Protocol examples and wiring](firmware/README.md)
 - [Verification results and official flow](docs/verification-status.md)
+- [Submission checklist and remaining official gate](docs/submission-checklist.md)
+- [Matched ASIC and PIO timing comparison](docs/timing-comparison.md)
+- [Scheduling and task admission experiments](docs/scheduler-experiments.md)
 - [Design iteration log and timing optimization history](docs/design-iteration-log.md)
 - [Manhattan Reasoning FPGA fixture](docs/event-control.md#fpga-acceptance)
 - [Tiny Tapeout pinout](docs/info.md)

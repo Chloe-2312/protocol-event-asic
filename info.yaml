@@ -2,7 +2,7 @@ project:
   title: "Programmable ASIC with Independent Event Control"
   author: "Chloe-2312"
   discord: ""
-  description: "Programmable I/O engine with position-based task scheduling and two timed outputs"
+  description: "Programmable I/O engine with position-based task chains, bounded replay, and two timed outputs"
   language: "Verilog"
   clock_hz: 20000000
   tiles: "8x4"
