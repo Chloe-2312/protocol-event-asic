@@ -104,9 +104,9 @@ runs:
       run: |
         python - <<'PY'
         from pathlib import Path
-        import librelane.scripts.pyosys.synthesize as synth
+        import librelane
 
-        path = Path(synth.__file__)
+        path = Path(librelane.__file__).parent / "scripts" / "pyosys" / "synthesize.py"
         source = path.read_text()
         old = '    d.run_pass("share")  # Share logic across the design'
         if old not in source:
