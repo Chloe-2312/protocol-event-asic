@@ -475,3 +475,23 @@ new program required a host SPI upload. The 24-bit samples, clock counts,
 timeout and concurrent camera triggers agreed between RTL and gates. The
 [release runner](reproducing-verification.md) checks the netlist digest and
 uses a temporary simulation directory to keep prior results intact.
+
+## Adding bidirectional examples without changing the layout (16 December 2026)
+
+The initial UART transmitter, SPI mode-0 exchange and I²C address probe
+demonstrated three interfaces. We then added [a firmware generator and
+independent pin tests](../examples/protocols/README.md) to the same frozen
+20 MHz design. Its largest program uses 199 of the 256 instruction words.
+
+The first two-byte I²C test caught a real firmware error. After ACK the
+controller was still driving SDA low until the next clock rose. This could
+hide a high first bit. Releasing SDA during the low phase fixed it. We also
+increased the Standard-mode repeated START setup from 4.6 to 5 µs. The
+tests now check SDA stability on the rising edge and the START setup time.
+When a peer holds SCL low for 37 extra clocks, the four-clock poll loop
+observes release after 40. The tests check those three extra high clocks
+separately from the 37 extra low clocks.
+
+The [verification record](verification-status.md) distinguishes the three new
+tests (45 scenarios) from the earlier 14. No changes were made to the
+assembler, chip RTL, layout or host SPI interface.

@@ -1,8 +1,8 @@
 # Reproducing the pin-level results
 
 Use a checkout containing [the release runner](../scripts/verify_release.py)
-and [the HX711 extension](../examples/hx711/). The original hardware commit
-`3551ad5` predates both. The tests below use its existing routed design,
+and the [new protocol programs](../examples/protocols/). The original hardware commit
+`3551ad5` predates these extensions. The tests below use its existing routed design,
 so they do not need synthesis, routing, Docker, a GitHub login or an FPGA.
 
 ## Quick start
@@ -22,14 +22,14 @@ python3 scripts/verify_release.py rtl
 python3 scripts/verify_release.py gates --fetch-models
 (
   set -e
-  for name in batch branch overlap timing hx711; do
+  for name in batch branch overlap timing hx711 uart spi i2c; do
     cmp "output/release-checks/rtl-full/$name-trace.json" "output/release-checks/gates-full/$name-trace.json"
   done
 )
 ```
 
-Each run must report **14 passed, zero failures and zero skips**. The final
-loop prints nothing when all five trace pairs are byte-identical.
+Each run must report **17 passed, zero failures and zero skips**. The final
+loop prints nothing when all eight trace pairs are byte-identical.
 Each run writes `results.xml` and JSON traces under `output/release-checks/`
 in a directory named for the mode and suite. A failed run returns a nonzero
 exit code. Check the exit code before using any previously saved output.
@@ -41,6 +41,8 @@ in it and set `export FORG_TEST_PYTHON="$(command -v python3)"` first.
 
 | Question | Command from the repository root | Expected |
 | --- | --- | --- |
+| Can I check UART, SPI and I²C on RTL? | `python3 scripts/verify_release.py rtl --suite protocols` | 3 passes, 45 cases |
+| Can I check the same cases on the existing gates? | `python3 scripts/verify_release.py gates --suite protocols --fetch-models` | 3 passes, 45 cases |
 | Can I reproduce the original routed regression? | `python3 scripts/verify_release.py gates --suite original --fetch-models` | 13 passes |
 | Does a new program work on RTL? | `python3 scripts/verify_release.py rtl --suite hx711` | 1 pass, seven transactions |
 | Does that program work on the routed design? | `python3 scripts/verify_release.py gates --suite hx711 --fetch-models` | 1 pass, seven transactions |
@@ -49,8 +51,7 @@ The original [Tiny Tapeout gate job](https://github.com/Chloe-2312/protocol-even
 runs a five-test subset. A plain `GATES=yes` selects that subset in the
 [Makefile](../test/Makefile). The runner explicitly sets the test modules and
 clears the smoke filter, so these counts are separate. The additional
-[CI job](../.github/workflows/test.yaml) repeats the HX711 test on both
-models and compares the traces with the recorded result.
+[CI job](../.github/workflows/test.yaml) runs separate HX711 and UART/SPI/I²C jobs. Each checks RTL, the gate model and the archived results.
 
 ## Which hardware is being tested?
 
@@ -81,12 +82,15 @@ be matched to its own routed netlist before claiming hardware equivalence.
 
 ## Evidence from the local runs
 
-The [RTL results](evidence/3551ad5/rtl-full.xml) and
-[gate results](evidence/3551ad5/gates-full.xml) each cover all 14 tests.
+The [current RTL results](evidence/3551ad5/rtl-17.xml) cover 17 tests.
+The [first 14 gate tests](evidence/3551ad5/gates-full.xml) and the
+[three additional gate tests](evidence/3551ad5/gates-protocols.xml) ran
+separately on the same netlist. The full command above runs all 17 together.
 Separate gate runs also cover the [13 original tests](evidence/3551ad5/gates-original.xml)
 and the [new HX711 test](evidence/3551ad5/gates-hx711.xml). The XML file
 attributes use repository-relative test paths in place of temporary paths.
 The [batch](../test/batch-trace.json), [branch](../test/branch-trace.json),
-[overlap](../test/overlap-trace.json), [timing](evidence/3551ad5/timing-trace.json)
-and [HX711](evidence/3551ad5/hx711-trace.json) traces matched byte for byte
+[overlap](../test/overlap-trace.json), [timing](evidence/3551ad5/timing-trace.json),
+[HX711](evidence/3551ad5/hx711-trace.json), [UART](evidence/3551ad5/uart-trace.json),
+[SPI](evidence/3551ad5/spi-trace.json) and [I²C](evidence/3551ad5/i2c-trace.json) traces matched byte for byte
 across the two models. Per-run seeds and wall times can differ.

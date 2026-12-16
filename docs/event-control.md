@@ -38,6 +38,15 @@ Each protocol pin defaults to push-pull. The idle host can configure an
 open-drain mask for I²C. Logical highs on those pins release the output
 driver. External pull-ups supply the high level on a board.
 
+## Programmable device interfaces
+
+The [UART RX, SPI and I²C programs](../examples/protocols/README.md)
+use the same 512-byte store as the original programs and the
+[HX711 example](../examples/hx711/README.md). The host reads received
+bytes through command 0x16 and associates them with a product. Each
+program handles one transaction per start. A pulse result records the
+electrical command only. Physical action needs separate feedback.
+
 ## Host SPI
 
 The reused physical transport is SPI mode 0, MSB first. Each CS frame carries

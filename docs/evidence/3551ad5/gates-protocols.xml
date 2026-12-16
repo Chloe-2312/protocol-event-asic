@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1797447056" />
+    <testcase name="receive_uart_frames" classname="test_protocols" file="examples/protocols/test_protocols.py" lineno="88" time="34.07663083076477" sim_time_ns="6318900.0" ratio_time="185432.06431943458" />
+    <testcase name="exchange_all_spi_modes" classname="test_protocols" file="examples/protocols/test_protocols.py" lineno="150" time="27.523871183395386" sim_time_ns="5267500.0" ratio_time="191379.32905229478" />
+    <testcase name="read_write_i2c_registers" classname="test_protocols" file="examples/protocols/test_protocols.py" lineno="271" time="210.93785309791565" sim_time_ns="44264150.0" ratio_time="209844.50799095284" />
+  </testsuite>
+</testsuites>

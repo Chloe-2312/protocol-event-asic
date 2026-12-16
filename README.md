@@ -12,6 +12,16 @@ actions through a separate SPI port. The default Tiny Tapeout configuration
 targets IHP CMOS5L, 8 × 4 tiles, a 20 MHz clock, and the chain/replay features
 enabled in the top-level defaults.
 
+## What can a new program change?
+
+The routed chip can receive a UART byte at three baud rates, exchange an
+SPI byte in each of modes 0–3 and read or write I²C registers at 100 or
+400 kHz. A host can change the rate, SPI mode, register address or payload
+by generating and loading a new program. The original UART transmitter,
+SPI example and I²C probe remain available. See the [program generator,
+pin assignments and 45 test cases](examples/protocols/README.md).
+The engine runs one program at a time. The fixed host SPI port is separate.
+
 ## Can the same chip read a new sensor?
 
 After layout we added a [weighing station example](examples/hx711/README.md).
@@ -22,7 +32,7 @@ ready, a scheduled camera pulse began two clocks after the target encoder
 edge in simulation. The RTL and the frozen routed netlist produced identical
 [HX711 traces](docs/evidence/3551ad5/hx711-trace.json).
 
-[Reproduce the 14 tests](docs/reproducing-verification.md) or run just
+[Reproduce the 17 tests](docs/reproducing-verification.md) or run just
 the new example with `python3 scripts/verify_release.py rtl --suite hx711`.
 
 ## Run the first acceptance test

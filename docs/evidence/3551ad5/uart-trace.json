@@ -1,0 +1,126 @@
+[
+  {
+    "baud": 115200,
+    "sent": 0,
+    "skew_percent": -2,
+    "false_start": false,
+    "bad_stop": false,
+    "words": 28,
+    "cycles": 1680,
+    "status": 2,
+    "rx": [
+      0
+    ]
+  },
+  {
+    "baud": 115200,
+    "sent": 255,
+    "skew_percent": 2,
+    "false_start": false,
+    "bad_stop": false,
+    "words": 28,
+    "cycles": 1683,
+    "status": 2,
+    "rx": [
+      255
+    ]
+  },
+  {
+    "baud": 115200,
+    "sent": 150,
+    "skew_percent": 0,
+    "false_start": true,
+    "bad_stop": false,
+    "words": 28,
+    "cycles": 1857,
+    "status": 2,
+    "rx": [
+      150
+    ]
+  },
+  {
+    "baud": 115200,
+    "sent": 85,
+    "skew_percent": -2,
+    "false_start": false,
+    "bad_stop": false,
+    "words": 28,
+    "cycles": 1680,
+    "status": 2,
+    "rx": [
+      85
+    ]
+  },
+  {
+    "baud": 115200,
+    "sent": 170,
+    "skew_percent": 2,
+    "false_start": false,
+    "bad_stop": false,
+    "words": 28,
+    "cycles": 1683,
+    "status": 2,
+    "rx": [
+      170
+    ]
+  },
+  {
+    "baud": 115200,
+    "sent": 66,
+    "skew_percent": 0,
+    "false_start": false,
+    "bad_stop": true,
+    "words": 28,
+    "cycles": 1683,
+    "status": 3
+  },
+  {
+    "baud": 115200,
+    "sent": null,
+    "skew_percent": 0,
+    "false_start": false,
+    "bad_stop": false,
+    "words": 28,
+    "cycles": 5000,
+    "status": 4
+  },
+  {
+    "baud": 115200,
+    "sent": 129,
+    "skew_percent": 0,
+    "false_start": false,
+    "bad_stop": false,
+    "words": 28,
+    "cycles": 1683,
+    "status": 2,
+    "rx": [
+      129
+    ]
+  },
+  {
+    "baud": 57600,
+    "sent": 150,
+    "skew_percent": 0,
+    "false_start": true,
+    "bad_stop": false,
+    "words": 30,
+    "cycles": 3670,
+    "status": 2,
+    "rx": [
+      150
+    ]
+  },
+  {
+    "baud": 9600,
+    "sent": 150,
+    "skew_percent": 0,
+    "false_start": true,
+    "bad_stop": false,
+    "words": 48,
+    "cycles": 21900,
+    "status": 2,
+    "rx": [
+      150
+    ]
+  }
+]

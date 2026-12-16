@@ -1,7 +1,9 @@
 # Programming the protocol engine
 
-The same eight UIO pins can run a UART transmitter, an I²C address probe
-or an SPI exchange by loading a different program. The host SPI port and
+The same eight UIO pins can run separate UART transmit and receive programs,
+read or write I²C registers, or exchange SPI bytes in modes 0–3. See the
+[parameterised examples](../examples/protocols/README.md) for the 20 MHz
+settings and limits. The host SPI port and
 two scheduled pulse outputs use separate pins. The four task slots are
 independent of the program store.
 

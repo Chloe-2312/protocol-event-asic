@@ -5,8 +5,26 @@
 16 December 2026. IHP CMOS5L, 8 × 4 tiles, 20 MHz.
 
 The [Tiny Tapeout artifact](evidence/3551ad5/commit_id.json) identifies the
-hardware revision. The HX711 program and its pin test were added after layout.
-They use the same instruction set, RTL and routed netlist.
+hardware revision. The HX711 example and the extended UART, SPI and I²C
+programs all use the same instruction set, assembler, RTL and routed netlist.
+
+## Extending the initial three examples
+
+The first UART program transmitted a fixed byte. The SPI program used mode 0
+and the I²C program probed an address. The new [assembly generator](../examples/protocols/README.md)
+extends all three through software alone. The tests load real instruction
+words through the host SPI pins. Device models check the peripheral pins.
+
+| Added coverage at 20 MHz | Outcome in both functional models | Pin results |
+| --- | --- | --- |
+| UART RX, 8N1 at 9,600, 57,600 and 115,200 baud | 8 correct bytes, one framing fault and one timeout | [10 cases](evidence/3551ad5/uart-trace.json) |
+| SPI controller, modes 0–3 at 500 kHz | 16 correct full-duplex transfers, 8 bits each | [16 cases](evidence/3551ad5/spi-trace.json) |
+| I²C controller, 100 and 400 kHz, 1–2 byte register access | 13 successful reads or writes, 5 expected NACK faults and one stuck-clock timeout | [19 cases](evidence/3551ad5/i2c-trace.json) |
+
+These are **45 scenarios inside three tests**. UART RX handles one byte per
+start. The tests do not cover continuous barcode streams or SPI/I²C target
+roles. A successful output means the chip sent a pulse. It does not confirm
+that a camera captured an image or a pusher moved.
 
 ## Verification of post-fabrication programmability
 
@@ -25,7 +43,7 @@ This is evidence of a firmware-only extension on a frozen design in
 simulation. It does not establish compatibility with every new interface.
 See the [waveform checks and timing assumptions](../examples/hx711/README.md).
 
-[Reproduce the original 13 tests, the new test or all 14](reproducing-verification.md).
+[Reproduce all 17 tests or select a smaller suite](reproducing-verification.md).
 
 ## Results
 
@@ -39,13 +57,18 @@ See the [waveform checks and timing assumptions](../examples/hx711/README.md).
 | Hosted gate-level simulation | 5/5 passed | [Gate-level job](https://github.com/Chloe-2312/protocol-event-asic/actions/runs/49738750153/job/153240316507) |
 | Original local gate regression | 13/13 passed, none skipped | [Gate results](evidence/3551ad5/gates-original.xml) |
 | New HX711 test on the same routed netlist | 1/1 passed, seven transactions | [Gate results](evidence/3551ad5/gates-hx711.xml) |
-| Extended local RTL regression | 14/14 passed, none skipped | [RTL results](evidence/3551ad5/rtl-full.xml) |
-| Extended local gate regression | 14/14 passed in one run, none skipped | [Gate results](evidence/3551ad5/gates-full.xml) |
+| Prior local RTL regression | 14/14 passed, none skipped | [RTL results](evidence/3551ad5/rtl-full.xml) |
+| Prior local gate regression | 14/14 passed in one run, none skipped | [Gate results](evidence/3551ad5/gates-full.xml) |
+| Current local RTL regression | 17/17 passed, none skipped | [RTL results](evidence/3551ad5/rtl-17.xml) |
+| Additional protocol tests on the routed netlist | 3/3 passed, none skipped | [Gate results](evidence/3551ad5/gates-protocols.xml) |
 | Independent GitHub rerun of HX711 | Passed on RTL and gates with Icarus 13.0. Both traces matched the archived JSON. | [HX711 job](https://github.com/Chloe-2312/protocol-event-asic/actions/runs/49867944681/job/153670104902) |
 
-The five hosted gate scenarios are a subset of the original 13. The new
-experiment adds one test to the suite. It does not change the original
-GDS or its [ten precheck results](evidence/3551ad5/precheck.md).
+The current suite contains 17 unique tests. The five hosted Tiny Tapeout
+scenarios are a subset of the original 13. HX711 added one test and the
+new programs added three. We ran the complete suite on RTL and verified
+the same set on the frozen gate model in two groups (14 + 3). All eight
+JSON traces matched byte for byte. The GDS and [precheck](evidence/3551ad5/precheck.md)
+are unchanged.
 
 ## Verification approach
 
@@ -65,6 +88,7 @@ The extended suite runs on both RTL and the routed netlist.
 | [`test_batch_pins.py`](../test/test_batch_pins.py) | 2 | Four-round replay, result history and interlocks |
 | [`test_overlap.py`](../test/test_overlap.py) | 1 | 27 combinations of input pulse width and ready-signal timing during linked actions |
 | [`test_hx711.py`](../examples/hx711/test_hx711.py) | 1 | UART-to-HX711 reload, 24-bit data, clock widths, all three pulse counts, timeout and scheduled outputs |
+| [`test_protocols.py`](../examples/protocols/test_protocols.py) | 3 | UART reception, all four SPI modes, I²C data, repeated START, final NACK and clock stretching |
 
 The hosted gate job runs a [five-scenario subset](../test/test_gate_smoke.py):
 the two stall cases, four slots with both outputs, program reload and SPI.
@@ -157,7 +181,7 @@ the connections described in the
 
 ## AI assistance
 
-OpenAI Codex helped develop the design, write the HX711 firmware and
+OpenAI Codex helped develop the design, write the HX711 firmware, UART/SPI/I²C examples and
 reproduction runner, prepare test cases, interpret timing and routing
 reports, debug the GitHub Actions flow and edit the
 documentation. Anthropic's Claude helped revise this verification record and

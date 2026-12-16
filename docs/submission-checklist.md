@@ -11,7 +11,8 @@ four linked-task rounds, packed task upload, two timed output lanes, and a
 - [x] RTL in [`src`](../src) and tests in [`test`](../test)
 - [x] [GDS, precheck and gate tests](https://github.com/Chloe-2312/protocol-event-asic/actions/runs/49738750153) pass
 - [x] [RTL, fixture and synthesis checks](https://github.com/Chloe-2312/protocol-event-asic/actions/runs/49738750184) pass
-- [x] [All 14 pin tests](evidence/3551ad5/gates-full.xml) pass together on the routed netlist, including the original 13
+- [x] [17 RTL tests](evidence/3551ad5/rtl-17.xml) and the same tests on the routed netlist in two groups ([14 prior](evidence/3551ad5/gates-full.xml), [3 new](evidence/3551ad5/gates-protocols.xml))
+- [x] [UART RX, SPI modes 0–3, I²C register reads and writes](../examples/protocols/README.md) with 45 pin scenarios
 - [x] [Post-layout HX711 program](../examples/hx711/README.md) tested on RTL and the frozen routed netlist
 - [x] [GitHub verification](https://github.com/Chloe-2312/protocol-event-asic/actions/runs/49867944681) reproduced the HX711 trace on both models and passed the original test workflow
 - [x] [Reproduction commands, pinned models and gate evidence](reproducing-verification.md)
@@ -30,7 +31,7 @@ that date.
    wait for new [GDS](https://github.com/Chloe-2312/protocol-event-asic/actions/workflows/gds.yaml)
    and [test](https://github.com/Chloe-2312/protocol-event-asic/actions/workflows/test.yaml)
    runs, then update the verification record.
-2. The supplementary program in `examples/hx711` and its test use the
+2. The programs in `examples/hx711` and `examples/protocols` use the
    existing netlist. They run in the test workflow without rebuilding GDS.
    If a new layout is made, update the archived netlist and hashes before
    claiming that the release runner covers that layout.

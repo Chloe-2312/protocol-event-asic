@@ -50,16 +50,19 @@ def gate_inputs(args, work):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("mode", choices=["rtl", "gates"])
-    ap.add_argument("--suite", choices=["original", "hx711", "full"], default="full")
+    ap.add_argument("--suite", choices=["original", "hx711", "protocols", "full"], default="full")
     ap.add_argument("--netlist", type=Path, default=EVIDENCE / "tt_um_chloe2312_event_control.v.gz")
     ap.add_argument("--pdk", type=Path, default=ROOT / ".cache/pdk")
     ap.add_argument("--fetch-models", action="store_true", help="Fetch missing pinned IHP models")
     args = ap.parse_args()
-    modules = [] if args.suite == "hx711" else ORIGINAL.copy()
+    modules = ORIGINAL.copy() if args.suite in ("original", "full") else []
     count = 13 if modules else 0
-    if args.suite != "original":
+    if args.suite in ("hx711", "full"):
         modules.append("test_hx711")
         count += 1
+    if args.suite in ("protocols", "full"):
+        modules.append("test_protocols")
+        count += 3
     output = ROOT / "output" / "release-checks" / f"{args.mode}-{args.suite}"
     output.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="pin-check-") as tmp:
@@ -73,9 +76,12 @@ def main():
             for f in (ROOT / "test").glob(pattern):
                 shutil.copy2(f, work)
         shutil.copytree(ROOT / "test/sram_model", work / "sram_model")
-        if args.suite != "original":
+        if "test_hx711" in modules:
             for name in ("test_hx711.py", "hx711.asm"):
                 shutil.copy2(ROOT / "examples/hx711" / name, work)
+        if "test_protocols" in modules:
+            for name in ("test_protocols.py", "programs.py"):
+                shutil.copy2(ROOT / "examples/protocols" / name, work)
         flags = ["COCOTB_TEST_MODULES=" + ",".join(modules), "COCOTB_TEST_FILTER=", "TEST_DEPTH=4"]
         if args.mode == "gates":
             gate_inputs(args, work)
@@ -89,7 +95,14 @@ def main():
         cases = ET.parse(work / "results.xml").findall(".//testcase")
         if len(cases) != count:
             raise SystemExit(f"Expected {count} tests, got {len(cases)}")
-        for f in [work / "results.xml", *work.glob("*-trace.json")]:
+        expected = set()
+        if "test_event" in modules:
+            expected.update(("timing", "branch", "batch", "overlap"))
+        if "test_hx711" in modules:
+            expected.add("hx711")
+        if "test_protocols" in modules:
+            expected.update(("uart", "spi", "i2c"))
+        for f in [work / "results.xml", *(work / f"{name}-trace.json" for name in sorted(expected))]:
             shutil.copy2(f, output)
         print(f"{args.mode} {args.suite} passed {count}/{count}. Evidence in {output}")
 
