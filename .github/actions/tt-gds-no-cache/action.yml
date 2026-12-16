@@ -96,7 +96,8 @@ runs:
         cat > /tmp/Dockerfile.librelane-patched <<'EOF'
         ARG BASE_IMAGE
         FROM ${BASE_IMAGE}
-        RUN python3 -c 'from pathlib import Path; import librelane; p=Path(librelane.__file__).parent / "scripts" / "pyosys" / "synthesize.py"; s=p.read_text(); old="d.run_pass(\\"share\\")"; new="d.run_pass(\\"share -fast\\")"; assert old in s, p; p.write_text(s.replace(old,new,1)); print("patched",p)'
+        RUN p=$(python3 -c 'import librelane; from pathlib import Path; print(Path(librelane.__file__).parent / "scripts/pyosys/synthesize.py")') && \
+            sed -i 's/d.run_pass("share")/d.run_pass("share -fast")/' "$p"
         EOF
         docker build --pull=false \
           --build-arg BASE_IMAGE="ghcr.io/librelane/librelane:$LIBRELANE_VERSION" \
