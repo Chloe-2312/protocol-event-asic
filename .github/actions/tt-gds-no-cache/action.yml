@@ -45,11 +45,13 @@ runs:
         command -v ghdl >/dev/null 2>&1 || echo "optional ghdl not present"
 
     - name: Checkout tt-support-tools repo
-      uses: actions/checkout@v7
+      uses: actions/checkout@v4
       with:
         repository: ${{ inputs.tools-repo }}
         ref: ${{ inputs.tools-ref }}
         path: tt
+        fetch-depth: 1
+        submodules: false
 
     - name: Set up Python without pip cache
       uses: actions/setup-python@v7
