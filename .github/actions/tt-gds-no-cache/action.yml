@@ -74,6 +74,7 @@ runs:
         mistune==3.1.3
         numpy==1.26.4
         PyYAML==6.0.2
+        requests==2.32.4
         yowasp-yosys==0.55.0.0.post944
         EOF
         export PIP_DISABLE_PIP_VERSION_CHECK=1
