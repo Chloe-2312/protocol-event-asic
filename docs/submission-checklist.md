@@ -4,7 +4,15 @@
 operation slots, four linked-task rounds, packed task upload, two timed output
 lanes, and a 512-byte IHP SRAM program store at 20 MHz.
 
-## Completed locally
+## How to verify a release
+
+Use the same commit for [GDS, precheck and gate tests](https://github.com/Chloe-2312/protocol-event-asic/actions/workflows/gds.yaml)
+and the [RTL and fixture tests](https://github.com/Chloe-2312/protocol-event-asic/actions/workflows/test.yaml).
+Check the commit in `tt_submission/commit_id.json` before quoting
+`tt_submission/stats/metrics.csv`. The hosted gate suite now includes a
+four-slot overlap check alongside the four original scenarios.
+
+## Earlier local checkpoint (15 December 2026)
 
 - [x] RTL pin-level regression: 13/13 tests pass with the submission defaults.
 - [x] FPGA fixture regression: 1/1 constant/variable-speed test passes.
@@ -19,7 +27,7 @@ lanes, and a 512-byte IHP SRAM program store at 20 MHz.
       with `GATES=yes`.
 - [x] Submission artifacts are retained in `output/submit-batch4/final/`.
 
-## Current physical record
+## Physical record for that local checkpoint
 
 At the configured 50 ns clock constraint, the local depth-4 candidate reports
 worst setup slack **+24.603 ns**, worst hold slack **+0.0458 ns**, die/core
@@ -29,16 +37,9 @@ routing and LVS report zero errors. The local LibreLane speed configuration
 does not run its own Magic/KLayout DRC, but the separate official Tiny Tapeout
 precheck rule deck has now passed all 10 checks.
 
-## Remaining external gate
+## Scope of comparison
 
-Run the repository's official Tiny Tapeout workflow. It is the authority for
-the competition wrapper, precheck rule deck, and official gate-level test:
-
-```text
-.github/workflows/gds.yaml
-```
-
-No remote branch is changed by the local work in this directory. The PIO
+The PIO
 comparison is still a matched architectural model, not a fabricated RP2350
 measurement; its supported claim is bounded host-independent scheduling after
 task admission, not universally lower raw edge latency.

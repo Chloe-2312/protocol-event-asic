@@ -24,7 +24,10 @@ documentation. The evidence for each result comes from simulation,
 synthesis or the physical design reports. Comparisons against a PIO model
 are identified separately from hardware measurements.
 
-## Current submission candidate (2026-12-15)
+## Local checkpoint before the reset changes (2026-12-15)
+
+These figures describe the earlier local netlist. The [iteration log](design-iteration-log.md)
+explains the subsequent reset changes and expanded hosted gate tests.
 
 The submission defaults are now explicit in the top-level RTL and test flow:
 20 MHz clock, width-aware lookahead arbitration (policy 6), four linked-task

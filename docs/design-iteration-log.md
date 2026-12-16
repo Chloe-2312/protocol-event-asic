@@ -442,3 +442,19 @@ then observed pending, running with UO0 high, and complete with UO0 low.
 The new layout must pass the original two stall tests with the 4200-count
 target. The workflow timeout was raised to 100 minutes to allow for
 routing variability without changing the clock or signoff criteria.
+
+## Resetting position windows before replay
+
+[9d7313d](https://github.com/Chloe-2312/protocol-event-asic/actions/runs/49730462042)
+passed the four hosted gate tests, including the two stall cases. Running
+the full 13-test suite on its downloaded netlist exposed six further
+failures. In the overlap test, bit 7 of slot 2's target remained unknown
+during reset. Tracing the gate inputs showed reconverging paths from Q
+and its inverse through the replay adder and synchronous clear logic.
+Four-state simulation could not resolve the bit. This is a simulation
+finding, not evidence of a measured silicon failure.
+
+The target and latest-position registers now use their clear pins. The
+wrapper drives reset from the second synchroniser stage to avoid a direct
+external deassertion path. All four slots and both pulse outputs are now
+exercised in the hosted gate job. The clock target remains 20 MHz.

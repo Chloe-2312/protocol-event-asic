@@ -32,7 +32,9 @@ module tt_um_chloe2312_event_control #(
         end
     end
 
-    wire reset_n = external_reset_n && reset_release;
+    // The second synchronizer stage asserts asynchronously. Use its Q
+    // directly so the raw external input has no parallel release path.
+    wire reset_n = reset_release;
     wire miso, miso_oe, command_valid, packet_error, protocol_busy, capture_pending;
     wire [7:0] command, address, data;
     wire [31:0] response;

@@ -338,6 +338,28 @@ module event_scheduler #(
         end
     endgenerate
 
+    // The window feeds back through an adder on replay. A synchronous
+    // clear folded into that logic can leave Q & ~Q reconvergence in the
+    // mapped reset path. Use the flops' clear pins for these fields only.
+    // The ASIC wrapper synchronizes reset release to clk.
+    integer w;
+    always @(posedge clk or negedge rst_n) begin
+        if (!rst_n) begin
+            for (w=0; w<4; w=w+1) begin
+                targets[w] <= 0;
+                limits[w] <= 0;
+            end
+        end else if (advance_batch) begin
+            for (w=0; w<4; w=w+1) begin
+                targets[w] <= targets[w] + {24'b0,stride};
+                limits[w] <= limits[w] + {24'b0,stride};
+            end
+        end else if (submit) begin
+            targets[host_slot] <= target;
+            limits[host_slot] <= latest;
+        end
+    end
+
     integer i;
     always @(posedge clk) begin
         if (!rst_n) begin
@@ -352,13 +374,8 @@ module event_scheduler #(
                 remaining[i] <= 0;
                 owner[i] <= 0;
             end
-            // Replay increments the previous window in the same datapath
-            // used for first admission. Give that feedback a known value,
-            // including for slots that have never received a task.
             for (i=0; i<4; i=i+1) begin
                 state[i] <= FREE;
-                targets[i] <= 0;
-                limits[i] <= 0;
                 widths[i] <= 0;
                 starts[i] <= 0;
                 ids[i] <= 0;
@@ -400,8 +417,6 @@ module event_scheduler #(
                 dependent <= original_links;
                 for (i=0; i<4; i=i+1) begin
                     state[i] <= PENDING;
-                    targets[i] <= targets[i] + {24'b0,stride};
-                    limits[i] <= limits[i] + {24'b0,stride};
                     starts[i] <= 0;
                 end
             end else if (submit) begin
@@ -410,8 +425,6 @@ module event_scheduler #(
                 parents[host_slot] <= parent;
                 failure_branch[host_slot] <= on_failure;
                 ids[host_slot] <= task_id;
-                targets[host_slot] <= target;
-                limits[host_slot] <= latest;
                 widths[host_slot] <= width_cycles;
                 outputs[host_slot] <= output_select;
                 ready_required[host_slot] <= require_ready;
