@@ -99,6 +99,26 @@ runs:
         export PIP_RETRIES=2
         timeout 300s python -m pip install --no-cache-dir --prefer-binary --progress-bar off -v librelane==$LIBRELANE_VERSION
 
+    - name: Avoid slow Yosys SAT sharing pass
+      shell: bash
+      run: |
+        python - <<'PY'
+        from pathlib import Path
+        import librelane.scripts.pyosys.synthesize as synth
+
+        path = Path(synth.__file__)
+        source = path.read_text()
+        old = '    d.run_pass("share")  # Share logic across the design'
+        if old not in source:
+            raise SystemExit(f"Expected Yosys share pass not found in {path}")
+        path.write_text(source.replace(
+            old,
+            '    # Disabled for this design: SAT-based sharing can become intractable '
+            'on the scheduler control logic.'
+        ))
+        print(f"Patched LibreLane synthesis script: {path}")
+        PY
+
     - name: Make GDS with LibreLane
       shell: bash
       run: ./tt/tt_tool.py --harden $TT_ARGS
