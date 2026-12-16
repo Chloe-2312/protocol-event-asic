@@ -85,6 +85,30 @@ runs:
         export PIP_RETRIES=2
         timeout 300s python -m pip install --no-cache-dir --prefer-binary --progress-bar off -v librelane==$LIBRELANE_VERSION
 
+    - name: Make synthesis resource sharing deterministic
+      shell: bash
+      run: |
+        # The current LibreLane synthesis script always invokes Yosys' SAT-based
+        # `share` pass.  On the hosted runner that pass can occasionally spend an
+        # unbounded amount of time exploring equivalent expressions.  Use Yosys'
+        # bounded fast mode instead; resource sharing is retained, but the build
+        # has a predictable completion path.  The patched host package is mounted
+        # into the LibreLane container by _MOUNT_HOST_LIBRELANE.
+        python - <<'PY'
+        from pathlib import Path
+        import librelane
+
+        path = Path(librelane.__file__).parent / "scripts" / "pyosys" / "synthesize.py"
+        text = path.read_text()
+        old = 'd.run_pass("share")'
+        new = 'd.run_pass("share -fast")'
+        if old not in text:
+            raise SystemExit(f"Expected synthesis share pass not found in {path}")
+        path.write_text(text.replace(old, new, 1))
+        print(f"Patched {path} to use bounded Yosys share -fast")
+        PY
+        echo "_MOUNT_HOST_LIBRELANE=1" >> "$GITHUB_ENV"
+
     - name: Make GDS with LibreLane
       shell: bash
       run: ./tt/tt_tool.py --harden $TT_ARGS
