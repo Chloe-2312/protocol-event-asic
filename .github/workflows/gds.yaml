@@ -12,6 +12,7 @@ on:
       - "info.yaml"
       - "librelane_plugin_sram_pdn.py"
       - "odb_stripes.py"
+      - ".github/actions/**"
       - ".github/workflows/gds.yaml"
   workflow_dispatch:
 
