@@ -34,16 +34,6 @@ runs:
           echo "LIBRELANE_VERSION=$LIBRELANE_VERSION"
         } >> "$GITHUB_ENV"
 
-    - name: Check optional image tools
-      shell: bash
-      run: |
-        # These helpers are only used for optional PNG rendering and local
-        # HDL examples.  They are not needed to produce the GDS.  Do not make
-        # the hardening path depend on an Ubuntu mirror or dpkg state.
-        command -v rsvg-convert >/dev/null 2>&1 || echo "optional rsvg-convert not present"
-        command -v pngquant >/dev/null 2>&1 || echo "optional pngquant not present"
-        command -v ghdl >/dev/null 2>&1 || echo "optional ghdl not present"
-
     - name: Download tt-support-tools repo
       shell: bash
       run: |
