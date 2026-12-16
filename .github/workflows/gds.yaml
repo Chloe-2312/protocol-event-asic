@@ -18,6 +18,7 @@ on:
 jobs:
   gds:
     runs-on: ubuntu-24.04
+    timeout-minutes: 60
     steps:
       - name: checkout repo
         uses: actions/checkout@v6
@@ -25,7 +26,7 @@ jobs:
           submodules: recursive
 
       - name: Build GDS
-        uses: TinyTapeout/tt-gds-action@ttihp27a
+        uses: ./.github/actions/tt-gds-no-cache
         with:
           pdk: ihp-sg13cmos5l
 

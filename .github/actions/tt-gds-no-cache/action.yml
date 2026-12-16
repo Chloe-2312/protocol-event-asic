@@ -1,0 +1,123 @@
+name: Tiny Tapeout GDS Action (no cache)
+description: Build the Tiny Tapeout GDS without GitHub apt/pip caches
+inputs:
+  tools-repo:
+    default: TinyTapeout/tt-support-tools
+  tools-ref:
+    default: main
+  pdk:
+    required: true
+  librelane-version:
+    default: ''
+runs:
+  using: composite
+  steps:
+    - name: Set up environment variables
+      shell: bash
+      run: |
+        PDK="${{ inputs.pdk }}"
+        PDK_ROOT=/home/runner/pdk
+        LIBRELANE_VERSION="${{ inputs.librelane-version }}"
+        if [ "$PDK" = "sky130" ]; then PDK=sky130A; fi
+        if [ "$PDK" = "ihp" ]; then PDK=ihp-sg13g2; fi
+        if [ -z "$LIBRELANE_VERSION" ]; then
+          if [ "$PDK" = "ihp-sg13cmos5l" ]; then
+            LIBRELANE_VERSION=3.1.0rc1
+          else
+            LIBRELANE_VERSION=3.0.17
+          fi
+        fi
+        {
+          echo "PDK=$PDK"
+          echo "PDK_ROOT=$PDK_ROOT"
+          echo "TT_ARGS=--pdk $PDK"
+          echo "LIBRELANE_VERSION=$LIBRELANE_VERSION"
+        } >> "$GITHUB_ENV"
+
+    - name: Install prerequisites without cache
+      shell: bash
+      run: |
+        sudo apt-get update -y
+        sudo apt-get install -y librsvg2-bin pngquant ghdl-llvm
+
+    - name: Checkout tt-support-tools repo
+      uses: actions/checkout@v7
+      with:
+        repository: ${{ inputs.tools-repo }}
+        ref: ${{ inputs.tools-ref }}
+        path: tt
+
+    - name: Set up Python without pip cache
+      uses: actions/setup-python@v7
+      with:
+        python-version: '3.11'
+
+    - name: Install tt-support-tools dependencies
+      shell: bash
+      run: python -m pip install --no-cache-dir -r tt/requirements.txt
+
+    - name: Fetch verilog and build config
+      shell: bash
+      run: ./tt/tt_tool.py --create-user-config $TT_ARGS
+
+    - name: Install LibreLane
+      shell: bash
+      run: python -m pip install --no-cache-dir librelane==$LIBRELANE_VERSION
+
+    - name: Make GDS with LibreLane
+      shell: bash
+      run: ./tt/tt_tool.py --harden $TT_ARGS
+
+    - name: Show build files
+      if: always()
+      shell: bash
+      run: find runs/wokwi/ -maxdepth 3 -type f | sort || true
+
+    - name: Yosys warnings
+      if: always()
+      shell: bash
+      run: ./tt/tt_tool.py --print-warnings $TT_ARGS || true
+
+    - name: Routing summary
+      if: always()
+      shell: bash
+      run: ./tt/tt_tool.py --print-stats $TT_ARGS || true
+
+    - name: Cell usage summary
+      if: always()
+      shell: bash
+      run: ./tt/tt_tool.py --print-cell-category $TT_ARGS || true
+
+    - name: Publish build logs
+      if: success() || failure()
+      uses: actions/upload-artifact@v7
+      with:
+        name: GDS_logs
+        path: |
+          src/*
+          runs/wokwi/*
+
+    - name: Prepare tt_submission artifact
+      shell: bash
+      run: ./tt/tt_tool.py --create-tt-submission $TT_ARGS
+
+    - name: Publish tt_submission artifact
+      uses: actions/upload-artifact@v7
+      with:
+        name: tt_submission
+        path: |
+          src/*
+          docs/*
+          tt_submission/*
+          info.yaml
+          LICENSE
+
+    - name: Render PNG from GDS
+      shell: bash
+      run: './tt/tt_tool.py --create-png $TT_ARGS 2>&1 || echo "WARNING: Failed to render PNG preview"'
+
+    - name: Upload GDS render
+      uses: actions/upload-artifact@v7
+      with:
+        name: gds_render
+        path: gds_render.png
