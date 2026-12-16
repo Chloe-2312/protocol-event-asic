@@ -410,3 +410,17 @@ Tiny Tapeout GDS/precheck action is still the required final gate. The PIO
 comparison remains a matched architectural/board model, not a fabricated
 RP2350 measurement; its strongest result is the conditional host-busy benefit,
 while pre-armed PIO remains faster in raw edge latency.
+
+## Hosted build and hold repair (2026-12-16 UTC)
+
+The [first routed hosted build](https://github.com/Chloe-2312/protocol-event-asic/actions/runs/49707437735)
+reported three hold violations, worst slack −0.030 ns. The placement
+and global routing hold repair margins were increased from 0.10/0.05 ns
+to 0.25/0.20 ns. The clock constraint remains 50 ns.
+
+The live log stopped updating during Yosys resource sharing. The archived
+[job log](https://github.com/Chloe-2312/protocol-event-asic/actions/runs/49718640120/job/153156528098)
+shows synthesis completed and detailed routing had begun before cancellation.
+The release uses the unmodified LibreLane image. An experimental fast
+sharing option was removed because the log delay did not establish a
+synthesis bottleneck.

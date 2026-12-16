@@ -85,39 +85,6 @@ runs:
         export PIP_RETRIES=2
         timeout 300s python -m pip install --no-cache-dir --prefer-binary --progress-bar off -v librelane==$LIBRELANE_VERSION
 
-    - name: Build patched LibreLane container
-      shell: bash
-      run: |
-        # Limit the logic considered by SAT sharing. This can miss some merges
-        # and does not impose a wall-clock timeout. Keep all timing checks.
-        build_dir=$(mktemp -d)
-        cat > "$build_dir/patch_librelane.py" <<'PY'
-        from pathlib import Path
-        import librelane
-
-        path = Path(librelane.__file__).parent / "scripts" / "pyosys" / "synthesize.py"
-        text = path.read_text()
-        old = 'd.run_pass("share")'
-        new = 'd.run_pass("share", "-fast")'
-        if text.count(old) != 1:
-            raise SystemExit(f"Expected synthesis share pass not found in {path}")
-        updated = text.replace(old, new, 1)
-        compile(updated, str(path), "exec")
-        path.write_text(updated)
-        print(f"Patched {path} to use {new}")
-        PY
-        cat > "$build_dir/Dockerfile" <<'EOF'
-        ARG BASE_IMAGE
-        FROM ${BASE_IMAGE}
-        COPY patch_librelane.py /tmp/patch_librelane.py
-        RUN python3 /tmp/patch_librelane.py
-        EOF
-        docker build --pull=false \
-          --build-arg BASE_IMAGE="ghcr.io/librelane/librelane:$LIBRELANE_VERSION" \
-          -t "local/librelane-patched:$LIBRELANE_VERSION" \
-          "$build_dir"
-        echo "LIBRELANE_IMAGE_OVERRIDE=local/librelane-patched:$LIBRELANE_VERSION" >> "$GITHUB_ENV"
-
     - name: Make GDS with LibreLane
       shell: bash
       run: ./tt/tt_tool.py --harden $TT_ARGS

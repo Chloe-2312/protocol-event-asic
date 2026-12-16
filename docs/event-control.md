@@ -7,8 +7,10 @@ position, an inclusive latest position, a pulse length, and an output number.
 A task can additionally require the action-ready input to be high.
 
 The scheduler checks all four task records in parallel. Each record computes
-its earliest and latest position tests at the same time; a small priority
-selector chooses the first eligible task on each output lane. Both output
+its earliest and latest position tests at the same time. Policy 6 prioritises
+the earliest closing window on each output, then shorter pulses and slot
+order. Set a nonzero nominal step interval with 0x25 to enable one-step
+[lookahead](lookahead-and-chains.md#what-the-circuit-does). Both output
 counters run independently. A launch consumes the slot until the pulse ends,
 and the result occupies the slot until the host releases it.
 An eligible task can wait for its output to become free. If the position
@@ -69,9 +71,15 @@ design target, host SCK is at most 2.5 MHz.
 
 The 15 staged task bytes are little-endian: ID (2), earliest position (4),
 latest position (4), pulse clocks (4), and flags (1). Flag bit 0 selects the
-output. Flag bit 1 requires the readiness input. Other bits are reserved.
+output. Flag bit 1 requires the readiness input. For linked tasks, bit 4
+enables the link, bits 3:2 select a previously submitted parent slot, and
+bit 5 selects its failure branch. Use zero for unused bits. Commands 0x40–0x46
+stage two consecutive bytes per frame (address field first), then 0x47
+stages the flags in the address field with data zero. Submit with 0x21.
+See [chain and replay commands](lookahead-and-chains.md#spi-commands-and-reproduction)
+for 0x25–0x2A.
 State values are 0 free, 1 pending, 2 running, 3 complete, 4 expired, 5 waiting
-for a busy output, and 6 conflict. Protocol states are 0 idle, 1 executing,
+for a busy output, 6 conflict, and 7 skipped. Protocol states are 0 idle, 1 executing,
 2 complete, 3 fault, and 4 timeout. Commands that do not return a register
 value return 0xA5000000 plus a code: 0 success, 1 packet error, 2 unknown
 command, 3 invalid argument, 4 engine busy, 5 upload sequence error,
@@ -92,6 +100,9 @@ same pin-level testbench exercises the RTL and the routed gate-level netlist.
 Comparison with an optimised RP2350 implementation is a separate measurement.
 
 ## Local results
+
+This section describes the earlier v0.2 implementation. For the four-round
+candidate, see the [verification record](verification-status.md).
 
 All six pin-level Icarus/cocotb test cases passed. The normal I²C probe transmitted
 address byte 0xA0 and received an ACK from the modelled device. When the

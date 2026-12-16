@@ -37,9 +37,11 @@ positions are 4200 and 4204, its pulse width is 200 clocks, and it drives
 output 0. At the target clock this produces a 10 µs pulse.
 
 - [Architecture, host commands, and acceptance limits](docs/event-control.md)
+- [Instruction set, timing and program loading](docs/isa.md)
 - [Protocol examples and wiring](firmware/README.md)
 - [Verification results and official flow](docs/verification-status.md)
-- [Submission checklist and remaining official gate](docs/submission-checklist.md)
+- [Submission checklist](docs/submission-checklist.md)
+- [Lookahead, linked actions and replay](docs/lookahead-and-chains.md)
 - [Matched ASIC and PIO timing comparison](docs/timing-comparison.md)
 - [Scheduling and task admission experiments](docs/scheduler-experiments.md)
 - [Design iteration log and timing optimization history](docs/design-iteration-log.md)

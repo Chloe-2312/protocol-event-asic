@@ -142,9 +142,9 @@ ideal DMA service, not an RP2350 board test. See the
 
 ## SPI commands and reproduction
 
-Use a staged build with CHAINS=1, PACKED_TASK_UPLOAD=1, BATCH_DEPTH=8,
-and the chosen ARBITRATION. The release configuration leaves the options
-disabled. The CLI below prints frames, including a trailing response clock.
+The submission uses policy 6 with chains and packed upload enabled. It
+supports two to four rounds. The eight-round experiments above used a
+separate build with BATCH_DEPTH=8. The CLI below prints frames, including a trailing response clock.
 It does not transmit them. Load this recipe with the belt stopped, check
 each acknowledgement and start the motion only after a successful arm.
 
@@ -154,7 +154,7 @@ python3 scripts/event_host.py task 0 1 1 1 4 0 --packed --require-ready
 python3 scripts/event_host.py task 1 2 2 2 6 1 --packed --parent 0
 python3 scripts/event_host.py task 2 3 2 2 8 1 --packed --parent 0 --on-failure
 python3 scripts/event_host.py task 3 4 3 3 3 0 --packed --parent 1
-python3 scripts/event_host.py arm 8 4
+python3 scripts/event_host.py arm 4 4
 python3 scripts/event_host.py history 0
 python3 scripts/event_host.py history 0 --slot 1
 ~~~

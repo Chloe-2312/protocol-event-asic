@@ -1,6 +1,28 @@
 # Verification status
 
-Updated: 2026-12-15
+## How to review the entry
+
+Start with the [protocol ISA](isa.md) and [host interface](event-control.md).
+The central test asks whether an admitted pulse still starts at the same
+encoder count when a separate serial program stalls. A simulated I²C peer
+either acknowledges a probe or holds SCL low. The testbench observes the pins
+and checks the trigger count, delay, pulse length and eventual GPIO release.
+The host traffic test adds SPI reads across the trigger. Other RTL tests cover
+overlap, chain outcomes and replay. See [the regression](../test/Makefile).
+
+The pin tests check digital events. They cannot establish physical camera
+exposure, actuator travel or timing through the board. Post-route timing
+analysis checks the clock constraint, and the separate Tiny Tapeout precheck
+checks the layout. The [submission checklist](submission-checklist.md)
+distinguishes local results from the hosted build.
+
+### AI assistance
+
+OpenAI Codex helped develop the design, prepare test cases, interpret
+timing and routing reports, debug the GitHub Actions flow and edit the
+documentation. The evidence for each result comes from simulation,
+synthesis or the physical design reports. Comparisons against a PIO model
+are identified separately from hardware measurements.
 
 ## Current submission candidate (2026-12-15)
 
