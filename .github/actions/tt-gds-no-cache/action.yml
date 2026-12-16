@@ -61,10 +61,26 @@ runs:
     - name: Install tt-support-tools dependencies
       shell: bash
       run: |
+        # The upstream requirements file also installs optional documentation,
+        # plotting, pre-commit, and board-programming tools.  They are not
+        # imported by tt_tool.py during create-user-config, harden, or
+        # submission generation.  Keep the CI dependency set small so a slow
+        # optional package cannot hide the actual ASIC build.
+        cat > /tmp/tt-gds-requirements.txt <<'EOF'
+        CairoSVG==2.8.2
+        chevron==0.14.0
+        GitPython==3.1.45
+        klayout==0.29.12
+        mistune==3.1.3
+        numpy==1.26.4
+        PyYAML==6.0.2
+        yowasp-yosys==0.55.0.0.post944
+        EOF
         export PIP_DISABLE_PIP_VERSION_CHECK=1
         export PIP_DEFAULT_TIMEOUT=30
         export PIP_RETRIES=2
-        timeout 300s python -m pip install --no-cache-dir --prefer-binary --progress-bar off -v -r tt/requirements.txt
+        echo "Installing minimal tt-support-tools runtime dependencies"
+        timeout 300s python -m pip install --no-cache-dir --prefer-binary --progress-bar off -v -r /tmp/tt-gds-requirements.txt
 
     - name: Fetch verilog and build config
       shell: bash
