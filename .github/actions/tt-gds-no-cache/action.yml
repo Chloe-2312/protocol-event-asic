@@ -77,20 +77,6 @@ runs:
       shell: bash
       run: ./tt/tt_tool.py --create-user-config $TT_ARGS
 
-    - name: Disable slow synthesis resource sharing
-      shell: bash
-      run: |
-        python - <<'PY'
-        import json
-        from pathlib import Path
-
-        path = Path("src/config_merged.json")
-        config = json.loads(path.read_text())
-        config["SYNTH_SHARE_RESOURCES"] = 0
-        path.write_text(json.dumps(config, indent=2) + "\n")
-        print("SYNTH_SHARE_RESOURCES=0")
-        PY
-
     - name: Install LibreLane
       shell: bash
       run: |
@@ -99,29 +85,9 @@ runs:
         export PIP_RETRIES=2
         timeout 300s python -m pip install --no-cache-dir --prefer-binary --progress-bar off -v librelane==$LIBRELANE_VERSION
 
-    - name: Avoid slow Yosys SAT sharing pass
-      shell: bash
-      run: |
-        python - <<'PY'
-        from pathlib import Path
-        import librelane
-
-        path = Path(librelane.__file__).parent / "scripts" / "pyosys" / "synthesize.py"
-        source = path.read_text()
-        old = '    d.run_pass("share")  # Share logic across the design'
-        if old not in source:
-            raise SystemExit(f"Expected Yosys share pass not found in {path}")
-        path.write_text(source.replace(
-            old,
-            '    # Disabled for this design: SAT-based sharing can become intractable '
-            'on the scheduler control logic.'
-        ))
-        print(f"Patched LibreLane synthesis script: {path}")
-        PY
-
     - name: Make GDS with LibreLane
       shell: bash
-      run: ./tt/tt_tool.py --harden --no-docker $TT_ARGS
+      run: ./tt/tt_tool.py --harden $TT_ARGS
 
     - name: Show build files
       if: always()
