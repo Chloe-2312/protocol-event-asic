@@ -37,8 +37,24 @@ runs:
     - name: Install prerequisites without cache
       shell: bash
       run: |
-        sudo apt-get update -y
-        sudo apt-get install -y librsvg2-bin pngquant ghdl-llvm
+        if command -v rsvg-convert >/dev/null 2>&1 && \
+           command -v pngquant >/dev/null 2>&1 && \
+           command -v ghdl >/dev/null 2>&1; then
+          echo "Tiny Tapeout image already provides the required tools."
+        else
+          # Bound mirror failures explicitly.  This avoids an unbounded wait
+          # when an Ubuntu mirror is reachable but stops sending progress.
+          timeout 300s sudo apt-get \
+            -o Acquire::Retries=3 \
+            -o Acquire::http::Timeout=30 \
+            -o Acquire::https::Timeout=30 \
+            update -y
+          timeout 300s sudo apt-get \
+            -o Acquire::Retries=3 \
+            -o Acquire::http::Timeout=30 \
+            -o Acquire::https::Timeout=30 \
+            install -y librsvg2-bin pngquant ghdl-llvm
+        fi
 
     - name: Checkout tt-support-tools repo
       uses: actions/checkout@v7
