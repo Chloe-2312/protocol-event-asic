@@ -458,3 +458,18 @@ The target and latest-position registers now use their clear pins. The
 wrapper drives reset from the second synchroniser stage to avoid a direct
 external deassertion path. All four slots and both pulse outputs are now
 exercised in the hosted gate job. The clock target remains 20 MHz.
+
+## Demonstrating a new interface after layout (16 December 2026)
+
+Revision [3551ad5](https://github.com/Chloe-2312/protocol-event-asic/actions/runs/49738750153)
+passed the five hosted gate scenarios and all ten prechecks. The complete
+original suite then passed on its routed netlist, including the six cases
+that failed on the previous layout. The worst setup and hold margins at
+20 MHz were +24.519 ns and +0.140 ns.
+
+We froze that netlist and used the existing assembler to add a two-wire
+[HX711 scale reader](../examples/hx711/README.md). Switching from UART to the
+new program required a host SPI upload. The 24-bit samples, clock counts,
+timeout and concurrent camera triggers agreed between RTL and gates. The
+[release runner](reproducing-verification.md) checks the netlist digest and
+uses a temporary simulation directory to keep prior results intact.

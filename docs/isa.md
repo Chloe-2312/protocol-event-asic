@@ -5,6 +5,9 @@ or an SPI exchange by loading a different program. The host SPI port and
 two scheduled pulse outputs use separate pins. The four task slots are
 independent of the program store.
 
+The [HX711 weighing example](../examples/hx711/README.md) was added after
+the layout was frozen. It uses this same instruction set and host interface.
+
 ## Load a program
 
 From the repository root, assemble the request/ready example and generate

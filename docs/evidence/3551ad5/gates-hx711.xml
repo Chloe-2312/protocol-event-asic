@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1797443915" />
+    <testcase name="read_scale_without_changing_hardware" classname="test_hx711" file="examples/hx711/test_hx711.py" lineno="72" time="71.65463781356812" sim_time_ns="13752350.0" ratio_time="191925.46944108527" />
+  </testsuite>
+</testsuites>

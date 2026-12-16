@@ -1,0 +1,79 @@
+# Reproducing the pin-level results
+
+Use a checkout containing [the release runner](../scripts/verify_release.py)
+and [the HX711 extension](../examples/hx711/). The original hardware commit
+`3551ad5` predates both. The tests below use its existing routed design,
+so they do not need synthesis, routing, Docker, a GitHub login or an FPGA.
+
+## Quick start
+
+Run from the repository root with Python 3.11, [uv](https://docs.astral.sh/uv/),
+GNU Make, Bash and Icarus Verilog (`iverilog` and `vvp`) on PATH. The local
+run used Icarus 13.0 and cocotb 2.0.1. The launcher installs
+[test dependencies](../test/requirements.txt) in a temporary environment.
+
+```sh
+python3 scripts/verify_release.py rtl
+python3 scripts/verify_release.py gates --fetch-models
+cmp output/release-checks/rtl-full/hx711-trace.json output/release-checks/gates-full/hx711-trace.json
+```
+
+Each run must report **14 passed, zero failures and zero skips**. The final
+command exits successfully with no output when the traces are byte-identical.
+Each run writes `results.xml` and JSON traces under `output/release-checks/`
+in a directory named for the mode and suite. A failed run returns a nonzero
+exit code. Check the exit code before using any previously saved output.
+
+To use an existing Python environment instead of uv, install the dependencies
+in it and set `export FORG_TEST_PYTHON="$(command -v python3)"` first.
+
+## Choose a smaller suite
+
+| Question | Command from the repository root | Expected |
+| --- | --- | --- |
+| Can I reproduce the original routed regression? | `python3 scripts/verify_release.py gates --suite original --fetch-models` | 13 passes |
+| Does a new program work on RTL? | `python3 scripts/verify_release.py rtl --suite hx711` | 1 pass, seven transactions |
+| Does that program work on the routed design? | `python3 scripts/verify_release.py gates --suite hx711 --fetch-models` | 1 pass, seven transactions |
+
+The original [Tiny Tapeout gate job](https://github.com/Chloe-2312/protocol-event-asic/actions/runs/49738750153/job/153240316507)
+runs a five-test subset. A plain `GATES=yes` selects that subset in the
+[Makefile](../test/Makefile). The runner explicitly sets the test modules and
+clears the smoke filter, so these counts are separate. The additional
+[CI job](../.github/workflows/test.yaml) repeats the HX711 test on both
+models and compares the traces with the recorded result.
+
+## Which hardware is being tested?
+
+The [compressed netlist](evidence/3551ad5/tt_um_chloe2312_event_control.v.gz)
+contains the Verilog file from the original [Tiny Tapeout GDS build](https://github.com/Chloe-2312/protocol-event-asic/actions/runs/49738750153).
+See its [commit record](evidence/3551ad5/commit_id.json) and
+[PDK record](evidence/3551ad5/pdk.json). The runner verifies the decompressed
+SHA-256 before compiling. An independently downloaded copy can be supplied
+with `--netlist /path/to/tt_um_chloe2312_event_control.v`.
+
+```text
+e46498dc55548b904e1baac63c2aa8af88617609660132b1d394bbcd81c180de
+```
+
+The first `--fetch-models` run downloads two missing Verilog models from
+[IHP-Open-PDK at e73adb4](https://github.com/IHP-GmbH/IHP-Open-PDK/tree/e73adb4045731ddec21634146d536380057f6a26/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/verilog).
+It verifies both SHA-256 values and caches the files under `.cache/pdk`.
+To work offline, preinstall the Python dependencies, omit `--fetch-models`
+and use the cache or pass `--pdk /path/to/root`. That directory must contain
+`ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/verilog/` with
+`sg13cmos5l_udp.v` and `sg13cmos5l_stdcell.v` at the pinned revision.
+
+The simulation uses the repository's [behavioural SRAM](../test/sram_model/).
+It checks digital pin behaviour without SDF. For timing margins use the
+[post-route metrics](evidence/3551ad5/metrics.csv) and
+[verification record](verification-status.md). A future RTL revision must
+be matched to its own routed netlist before claiming hardware equivalence.
+
+## Evidence from the local runs
+
+The [RTL results](evidence/3551ad5/rtl-full.xml) cover all 14 tests. The
+gate results are provided separately for the [13 original tests](evidence/3551ad5/gates-original.xml)
+and the [new HX711 test](evidence/3551ad5/gates-hx711.xml). The XML file
+attributes use repository-relative test paths in place of temporary paths.
+The batch, branch, overlap, timing and HX711 JSON traces all matched byte
+for byte across the two models. Per-run seeds and wall times can differ.

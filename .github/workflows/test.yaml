@@ -2,6 +2,32 @@ name: event-control tests
 on: [push, pull_request, workflow_dispatch]
 
 jobs:
+  hx711:
+    name: HX711 on RTL and the frozen 3551ad5 netlist
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Install simulation dependencies
+        run: |
+          sudo apt-get update && sudo apt-get install -y iverilog
+          python -m pip install -r test/requirements.txt
+      - name: Check the new program on both models and compare the traces
+        run: |
+          export FORG_TEST_PYTHON="$(command -v python)"
+          python scripts/verify_release.py rtl --suite hx711
+          python scripts/verify_release.py gates --suite hx711 --fetch-models
+          cmp output/release-checks/rtl-hx711/hx711-trace.json output/release-checks/gates-hx711/hx711-trace.json
+          cmp output/release-checks/gates-hx711/hx711-trace.json docs/evidence/3551ad5/hx711-trace.json
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: hx711-pin-results
+          path: output/release-checks/
+
   test:
     runs-on: ubuntu-24.04
     steps:

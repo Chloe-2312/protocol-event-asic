@@ -12,6 +12,19 @@ actions through a separate SPI port. The default Tiny Tapeout configuration
 targets IHP CMOS5L, 8 × 4 tiles, a 20 MHz clock, and the chain/replay features
 enabled in the top-level defaults.
 
+## Can the same chip read a new sensor?
+
+After layout we added a [weighing station example](examples/hx711/README.md).
+The host replaces the UART program with a 109-word HX711 reader over SPI,
+without resetting the chip. The new program reads 24-bit samples and selects
+the next conversion by pulse count. Even when the scale never signalled
+ready, a scheduled camera pulse began two clocks after the target encoder
+edge in simulation. The RTL and the frozen routed netlist produced identical
+[HX711 traces](docs/evidence/3551ad5/hx711-trace.json).
+
+[Reproduce the 14 tests](docs/reproducing-verification.md) or run just
+the new example with `python3 scripts/verify_release.py rtl --suite hx711`.
+
 ## Run the first acceptance test
 
 ```bash
@@ -49,11 +62,10 @@ output 0. At the target clock this produces a 10 µs pulse.
 - [Tiny Tapeout pinout](docs/info.md)
 - [FoRG source attribution](third_party/forg/README.md)
 
-Local RTL tests passed for the parallel-scheduler prototype. Under identical
-host and encoder inputs, the camera pulse decision occurred two clocks after
-the target encoder edge in both the normal and stalled I²C runs, and the pulse
-lasted 200 clocks. The full test and synthesis scope is recorded in the
-[prototype results](docs/event-control.md#local-results).
+In the original I²C test, the camera pulse began two clocks after the
+target encoder edge in both the normal and stalled runs and lasted 200
+clocks. See the [verification record for hardware 3551ad5](docs/verification-status.md)
+for the test conditions and limits.
 
 The ASIC uses a 512-byte single-port IHP SRAM for protocol programs. The
 portable FPGA top uses inferred memory with the same read and write behavior.

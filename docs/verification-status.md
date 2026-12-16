@@ -1,129 +1,163 @@
 # Verification status
 
-## How to review the entry
+**Verified hardware revision:**
+[`3551ad5`](https://github.com/Chloe-2312/protocol-event-asic/tree/3551ad5b5b7978b1c5d178d673bdc422736d2b85),
+16 December 2026. IHP CMOS5L, 8 × 4 tiles, 20 MHz.
 
-Start with the [protocol ISA](isa.md) and [host interface](event-control.md).
+The [Tiny Tapeout artifact](evidence/3551ad5/commit_id.json) identifies the
+hardware revision. The HX711 program and its pin test were added after layout.
+They use the same instruction set, RTL and routed netlist.
+
+## Verification of post-fabrication programmability
+
+Could an inspection machine add a weighing station after the chip design was
+frozen? The test first decodes a UART transmission, then loads an HX711
+reader over host SPI without a reset. The 109-word program reads six
+24-bit values, including both signed limits, and uses 25, 26 or 27 clock
+pulses to select the next conversion. A seventh transaction exercises a
+missing ready signal. It issues no clock pulses, times out after 2,048
+cycles and releases the pins. The following read succeeds without a reset.
+
+All four camera triggers scheduled during a wait began two clocks after
+their target encoder edges and lasted 20 clocks. The RTL and the archived
+gate model produced identical [traces](evidence/3551ad5/hx711-trace.json).
+This is evidence of a firmware-only extension on a frozen design in
+simulation. It does not establish compatibility with every new interface.
+See the [waveform checks and timing assumptions](../examples/hx711/README.md).
+
+[Reproduce the original 13 tests, the new test or all 14](reproducing-verification.md).
+
+## Results
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Pin-level RTL regression | 13/13 passed | [Test workflow](https://github.com/Chloe-2312/protocol-event-asic/actions/runs/49738750184) |
+| FPGA fixture simulation | 1/1 passed, constant and variable encoder speed | Same workflow |
+| Yosys hierarchy, `check -assert` and SCC | Zero problems | Same workflow |
+| GDS build | Passed. Final routing, antenna and LVS error counts are zero. | [GDS job](https://github.com/Chloe-2312/protocol-event-asic/actions/runs/49738750153/job/153222093667) |
+| Tiny Tapeout precheck | 10/10 passed, including CMOS5L DRC, boundary and pin checks | [Precheck job](https://github.com/Chloe-2312/protocol-event-asic/actions/runs/49738750153/job/153240316526) |
+| Hosted gate-level simulation | 5/5 passed | [Gate-level job](https://github.com/Chloe-2312/protocol-event-asic/actions/runs/49738750153/job/153240316507) |
+| Original local gate regression | 13/13 passed, none skipped | [Gate results](evidence/3551ad5/gates-original.xml) |
+| New HX711 test on the same routed netlist | 1/1 passed, seven transactions | [Gate results](evidence/3551ad5/gates-hx711.xml) |
+| Extended local RTL regression | 14/14 passed, none skipped | [RTL results](evidence/3551ad5/rtl-full.xml) |
+
+The five hosted gate scenarios are a subset of the original 13. The new
+experiment adds one test to the suite. It does not change the original
+GDS or its [ten precheck results](evidence/3551ad5/precheck.md).
+
+## Verification approach
+
 The central test asks whether an admitted pulse still starts at the same
 encoder count when a separate serial program stalls. A simulated I²C peer
-either acknowledges a probe or holds SCL low. The testbench observes the pins
-and checks the trigger count, delay, pulse length and eventual GPIO release.
-The host traffic test adds SPI reads across the trigger. Other RTL tests cover
-overlap, chain outcomes and replay. See [the regression](../test/Makefile).
+either acknowledges a probe or holds SCL low. The testbench drives and
+observes only the chip pins. It checks the trigger count, delay, pulse length
+and eventual GPIO release.
 
-The pin tests check digital events. They cannot establish physical camera
-exposure, actuator travel or timing through the board. Post-route timing
-analysis checks the clock constraint, and the separate Tiny Tapeout precheck
-checks the layout. The [submission checklist](submission-checklist.md)
-distinguishes local results from the hosted build.
+The extended suite runs on both RTL and the routed netlist.
 
-### AI assistance
+| Tests | Count | What they cover |
+| --- | ---: | --- |
+| [`test_event.py`](../test/test_event.py) | 6 | Camera pulse during an I²C stall, host SPI traffic during the stall, four task slots and independent outputs, input capture, full program upload with UART TX, and an SPI mode-0 exchange with an independent target |
+| [`test_timing_benchmark.py`](../test/test_timing_benchmark.py) | 1 | Timing workloads, including expected misses |
+| [`test_chain_pins.py`](../test/test_chain_pins.py) | 3 | Linked tasks, branch outcomes, invalid links and slot reuse |
+| [`test_batch_pins.py`](../test/test_batch_pins.py) | 2 | Four-round replay, result history and interlocks |
+| [`test_overlap.py`](../test/test_overlap.py) | 1 | 27 combinations of input pulse width and ready-signal timing during linked actions |
+| [`test_hx711.py`](../examples/hx711/test_hx711.py) | 1 | UART-to-HX711 reload, 24-bit data, clock widths, all three pulse counts, timeout and scheduled outputs |
 
-OpenAI Codex helped develop the design, prepare test cases, interpret
-timing and routing reports, debug the GitHub Actions flow and edit the
-documentation. The evidence for each result comes from simulation,
-synthesis or the physical design reports. Comparisons against a PIO model
-are identified separately from hardware measurements.
+The hosted gate job runs a [five-scenario subset](../test/test_gate_smoke.py):
+the two stall cases, four slots with both outputs, program reload and SPI.
+The pin monitor fails if an output sample is unresolved, so an unknown value
+cannot pass as an unchanged pin.
 
-## Local checkpoint before the reset changes (2026-12-15)
+### A fault found at gate level
 
-These figures describe the earlier local netlist. The [iteration log](design-iteration-log.md)
-explains the subsequent reset changes and expanded hosted gate tests.
+An earlier netlist passed timing and the hosted tests of that time, but the
+full regression on it failed six tests. Unknown bits in the stored position
+windows survived reset in four-state simulation. Those registers now use their
+reset pins, and the overlap scenario was added to the hosted job. The
+[iteration log](design-iteration-log.md#resetting-position-windows-before-replay)
+gives the trace. This was a simulation finding, not a measured silicon failure.
 
-The submission defaults are now explicit in the top-level RTL and test flow:
-20 MHz clock, width-aware lookahead arbitration (policy 6), four linked-task
-rounds, packed task upload, and the 512-byte IHP SRAM program store.
+### Scheduling behaviour
 
-- **RTL regression:** 13/13 pass with the same defaults. This includes the
-  original communication and stall tests, synchronized capture, UART/I²C/SPI
-  program reload, linked-task branches, four-round replay, queue/interlock
-  checks, and overlapping outputs.
-- **Routed gate smoke:** 4/4 pass against the depth-4 final routed netlist
-  (camera timing during an I²C stall, host traffic during a stall, program
-  reload, and a peripheral-facing SPI exchange). The complete routed
-  no-SDF regression is not used as signoff because the available 4-state
-  SRAM/clock-tree model produces X values in additional reset/status paths;
-  the four-test smoke is the stable routed subset. The same `GATES=yes`
-  procedure used by Tiny Tapeout `gl_test` passes locally; the remote action
-  remains the final hosted authority.
-- **Official precheck rule deck:** 10/10 checks pass locally against the final
-  GDS, including SG13CMOS5L DRC, pin labels, boundary, layer, cell-name, and
-  Verilog syntax checks. The report is retained under
-  `output/submit-batch4/precheck/`.
-- **FPGA fixture:** 1/1 pass for constant and variable encoder speed.
-- **Full local LibreLane physical flow:** completed through GDS, LEF, DEF,
-  netlist, RC extraction, LVS, and final timing checks. Detailed routing ended
-  with zero routing violations; LVS reports zero errors; setup and hold
-  violation counts are zero at all three checked corners.
-- **Physical timing at the 50 ns (20 MHz) constraint:** worst setup slack
-  +24.603 ns and worst hold slack +0.0458 ns. The final die/core area is
-  1.22526/1.20817 mm² in the 8×4 wrapper; standard-cell instance area is
-  362,504 µm² and the SRAM macro is 28,127 µm². Reported total power is
-  3.21 mW in the configured activity model.
-- **Connectivity:** VPWR and VGND IR-drop reports show connected grids, and
-  the final LVS comparison matches. The local config intentionally disables
-  Magic/KLayout DRC for speed; the separate official Tiny Tapeout precheck
-  above is the DRC result used for submission.
-- **Scheduler equivalence:** Yosys `equiv_simple` plus `equiv_induct` proves
-  the current scheduler equivalent to the checked policy-6, depth-8 snapshot
-  for 2,576 compare points (0 unproven). This is a structural regression
-  check; the submission default remains depth 4 for the smaller physical
-  candidate.
+- **Stall independence.** The camera trigger started two cycles after the
+  target encoder edge at count 4200, both with a responsive I²C peer and with
+  SCL held low. The [acceptance test](event-control.md#first-acceptance-workload)
+  allows up to 40 cycles and requires equal delays. The observed pulse
+  lasted 200 cycles. At 20 MHz these simulated
+  intervals correspond to 100 ns and 10 µs.
+- **Host traffic.** For the four-round workload, hardware replay reduced host
+  SPI traffic from 172 to 50 frames, including setup and result retrieval.
+  During execution the count fell from 129 frames to zero, with matching output
+  edges. The baseline resubmits the same actions to the same ASIC each round.
+  See the [batch test](../test/test_batch_pins.py) and
+  [trace](../test/batch-trace.json).
 
-The routed artifacts are retained under `output/submit-batch4/final/` (the
-generated output directory is ignored by Git). The SRAM behavioural model now
-initializes simulation-only contents to zero so that gate-level reset tests do
-not treat uninitialized macro read data as a design failure.
+## Post-route timing
 
-## Local experiments after the release
+Slack is in ns under a 50 ns clock constraint. Setup and hold violation counts
+are zero at all three reported corners, as are the final slew, capacitance and
+fanout violation counts.
 
-The [scheduler experiments](scheduler-experiments.md) record the new
-20/40 MHz local layouts, 9/9 routed-netlist regression, two extra gate tests
-and comparisons with stronger queue models. The default local RTL passed
-7/7 including the new timing workloads. The host-ranked alternative is
-mapped only. Keep the official release precheck separate from these results.
+| Corner | Setup | Hold | Recovery | Removal |
+| --- | ---: | ---: | ---: | ---: |
+| Fast, 1.32 V, −40 °C | +36.255 | +0.140 | +39.798 | +0.458 |
+| Typical, 1.20 V, 25 °C | +33.926 | +0.346 | +39.780 | +0.857 |
+| Slow, 1.08 V, 125 °C | +24.519 | +0.699 | +39.737 | +1.513 |
 
-## Original release evidence
+Recovery and removal are the minimum asynchronous path slacks in each corner's
+`max.rpt` and `min.rpt` under `57-openroad-stapostpnr` in the GDS logs.
 
-| Check | Result | What it establishes |
-| --- | --- | --- |
-| Pin-level RTL regression | **6/6 pass** | Task scheduling, pulse width, I²C timeout, queue handling, program reload, UART TX, and an SPI transfer with an independent simulated target |
-| Gate-level regression rerun locally | **6/6 pass** | The same tests pass against both the local routed v0.2 netlist and the official routed reference netlist. |
-| Host traffic + stalled I²C | **pass** | The camera pulse started inside an active host SPI status frame while I²C was stalled, lasted 200 clocks, and the protocol later timed out |
-| Variable-speed fixture | **1/1 pass** | Constant and variable encoder speed both produced position 4200, two-clock delay, and 200-clock pulse |
-| Host-busy comparison model | **pass** | ASIC launch bound remains fixed in the model; CPU-managed PIO delay grows with host service time |
-| Yosys hierarchy/check/SCC | **pass** | No hierarchy errors, combinational loops, or `check -assert` failures. See the [public RTL, fixture and synthesis workflow](https://github.com/Chloe-2312/protocol-event-asic/actions/workflows/test.yaml) for current CI results. |
-| Routed physical checkpoint | **pass for reported setup, hold, DRC and LVS** | Positive setup/hold slack at all three reported corners and zero reported routed DRC/LVS differences |
-| Official Tiny Tapeout flow | **Reference GDS, 10/10 prechecks and gate-level passed** | The reference run built the same RTL and physical configuration. The [public GDS workflow](https://github.com/Chloe-2312/protocol-event-asic/actions/workflows/gds.yaml) runs the current release, including the SPI example and updated tests. |
+## Physical results
 
-The reference build used the 50 ns (20 MHz) clock constraint. Its
-worst reported setup and hold slacks were +25.127 ns and +0.108 ns. Detailed
-routing reported zero DRC errors and LVS matched. The final power-grid report
-confirms that all VPWR and VGND shapes are connected after the stripe
-extension and routing. The aggregate metrics also retain a diagnostic from
-the earlier, pre-extension power-grid step. The flow reports zero final
-slew, capacitance and fanout limit violations at the checked corners.
+| Metric | Value |
+| --- | ---: |
+| Die / core area | 1.22526 / 1.20817 mm² |
+| Standard-cell area | 386,924 µm² |
+| SRAM macro area | 28,127 µm² |
+| Estimated total power, typical corner | 3.30 mW |
+| Non-critical disconnected pins | 2 |
+| Critical disconnected pins | 0 |
 
-The direct RTL test is in [`test/test_event.py`](../test/test_event.py), the
-architectural comparison is in [`scripts/compare_host_busy.py`](../scripts/compare_host_busy.py),
-and the detailed evidence chain is in [`host-busy-evidence.md`](host-busy-evidence.md).
+The final power-grid report confirms that all VPWR and VGND shapes are
+connected. [The exported metrics](evidence/3551ad5/metrics.csv) also show a nonzero `design__power_grid_violation`
+count. It is retained from an earlier power-grid step, before routing completes
+the connections described in the
+[ASIC physical implementation](event-control.md#asic-physical-implementation).
 
-## Not yet proven
+## Additional checks
 
-1. **Physical RP2350 comparison.** The PIO comparison is an instruction-cycle
-   model plus official PIO documentation. A real board test still needs to
-   measure CPU-busy intervals, FIFO/DMA service, trigger jitter, and missed
-   windows with a logic analyser.
-2. **Fabricated-ASIC measurement.** Pad, package,
-   voltage, temperature, and board-level timing remain estimates.
-3. **Additional electrical characterization.** The local report still contains fanout
-   and capacitance warnings, and its IR-drop run lacks `VSRC_LOC_FILES`; these
-   are not silently treated as clean signoff.
+- **Scheduler equivalence, 15 December.** Yosys `equiv_simple` and
+  `equiv_induct` proved the scheduler RTL of that date equivalent to the checked
+  policy-6, depth-8 snapshot at 2,576 compare points, with none unproven. The
+  reset changes came later, so this result does not cover `3551ad5`.
+- **Cloud FPGA, earlier v0.2 design.** The fixture ran on an ECP5 at 20 MHz with
+  the encoder and I²C target modelled on the same FPGA. All four runs triggered
+  at count 4200 with a two-clock delay and 200-clock pulse. See the
+  [FPGA results](event-control.md#cloud-fpga-result).
+- **Scheduler experiments.** Alternative policies, 40 MHz layouts and stronger
+  queue models are recorded [separately](scheduler-experiments.md). They are not
+  evidence for the submitted layout.
 
-## Final claim supported now
+## Limits of the evidence
 
-The project can claim that the RTL scheduler and protocol engine are functionally
-separated. In the acceptance workload, an admitted task generated its scheduled
-output during an active host SPI transfer and a stalled I²C transaction. The
-same programmable engine passed UART, I²C and peripheral-facing SPI tests
-through its GPIO pins. The PIO comparison remains a model and the ASIC results are
-pre-silicon.
+1. **No fabricated chip has been measured.** Pad, package and board delays,
+   physical camera exposure and actuator travel remain unmeasured.
+2. **Gate tests are functional and do not use SDF.** Static timing analysis
+   covers physical delays separately.
+3. **The PIO comparison is a model.** It combines an instruction-cycle model
+   with official PIO documentation. A board test still needs to measure host
+   service time, trigger jitter and missed windows on a physical RP2350. The
+   model supports host-independent scheduling after task admission. It does not
+   show lower raw edge latency, where pre-armed PIO is faster. See the
+   [timing comparison](timing-comparison.md) and
+   [host-busy model](host-busy-evidence.md).
+
+## AI assistance
+
+OpenAI Codex helped develop the design, write the HX711 firmware and
+reproduction runner, prepare test cases, interpret timing and routing
+reports, debug the GitHub Actions flow and edit the
+documentation. Anthropic's Claude helped revise this verification record and
+the submission checklist. The evidence for each result comes from simulation,
+synthesis or the physical design reports.

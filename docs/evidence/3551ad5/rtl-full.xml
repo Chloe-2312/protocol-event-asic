@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1797443925" />
+    <testcase name="camera_pulse_meets_the_same_window_during_a_stall" classname="test_event" file="test/test_event.py" lineno="161" time="5.5900719165802" sim_time_ns="7917500.0" ratio_time="1416350.2935474995" />
+    <testcase name="scheduled_output_survives_host_traffic_while_i2c_stalls" classname="test_event" file="test/test_event.py" lineno="200" time="3.259308099746704" sim_time_ns="4624800.0" ratio_time="1418951.464072824" />
+    <testcase name="task_slots_keep_results_and_independent_outputs_can_overlap" classname="test_event" file="test/test_event.py" lineno="236" time="1.1020622253417969" sim_time_ns="1665450.0" ratio_time="1511212.308799961" />
+    <testcase name="position_capture_and_ready_condition_use_synchronized_inputs" classname="test_event" file="test/test_event.py" lineno="267" time="0.33980584144592285" sim_time_ns="528850.0" ratio_time="1556329.925788406" />
+    <testcase name="program_store_accepts_the_full_image_and_runs_a_reloaded_uart" classname="test_event" file="test/test_event.py" lineno="297" time="5.825786828994751" sim_time_ns="8797100.0" ratio_time="1510027.7882151678" />
+    <testcase name="reprogrammed_engine_exchanges_a_byte_with_an_spi_peer" classname="test_event" file="test/test_event.py" lineno="330" time="0.6988773345947266" sim_time_ns="1018800.0" ratio_time="1457766.5486759476" />
+    <testcase name="replay_timing_workloads" classname="test_timing_benchmark" file="test/test_timing_benchmark.py" lineno="125" time="12.908643007278442" sim_time_ns="18533649.999999996" ratio_time="1435755.097538133" />
+    <testcase name="reserve_and_release" classname="test_chain_pins" file="test/test_chain_pins.py" lineno="30" time="0.5297951698303223" sim_time_ns="392700.0" ratio_time="741229.8608267233" />
+    <testcase name="invalid_links_and_safe_reuse" classname="test_chain_pins" file="test/test_chain_pins.py" lineno="48" time="0.8072199821472168" sim_time_ns="582400.0" ratio_time="721488.5816513209" />
+    <testcase name="branch_histories" classname="test_chain_pins" file="test/test_chain_pins.py" lineno="71" time="10.667726993560791" sim_time_ns="7620000.0" ratio_time="714303.9941497896" />
+    <testcase name="compare_rearming" classname="test_batch_pins" file="test/test_batch_pins.py" lineno="78" time="2.346909999847412" sim_time_ns="1741200.0" ratio_time="741911.7052265347" />
+    <testcase name="history_and_interlocks" classname="test_batch_pins" file="test/test_batch_pins.py" lineno="88" time="0.8244850635528564" sim_time_ns="603050.0" ratio_time="731426.2279068436" />
+    <testcase name="overlap" classname="test_overlap" file="test/test_overlap.py" lineno="12" time="10.770295143127441" sim_time_ns="7948800.0" ratio_time="738029.9141636944" />
+    <testcase name="read_scale_without_changing_hardware" classname="test_hx711" file="examples/hx711/test_hx711.py" lineno="72" time="9.308452844619751" sim_time_ns="13752350.0" ratio_time="1477404.4870355446" />
+  </testsuite>
+</testsuites>

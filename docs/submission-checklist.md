@@ -1,45 +1,42 @@
 # Submission checklist
 
-**Candidate:** policy-6 lookahead, one programmable protocol engine, four
-operation slots, four linked-task rounds, packed task upload, two timed output
-lanes, and a 512-byte IHP SRAM program store at 20 MHz.
+**Candidate:** hardware revision
+[`3551ad5`](https://github.com/Chloe-2312/protocol-event-asic/tree/3551ad5b5b7978b1c5d178d673bdc422736d2b85).
+Policy-6 lookahead, one programmable protocol engine, four operation slots,
+four linked-task rounds, packed task upload, two timed output lanes, and a
+512-byte IHP SRAM program store at 20 MHz.
 
-## How to verify a release
+## Entry contents
 
-Use the same commit for [GDS, precheck and gate tests](https://github.com/Chloe-2312/protocol-event-asic/actions/workflows/gds.yaml)
-and the [RTL and fixture tests](https://github.com/Chloe-2312/protocol-event-asic/actions/workflows/test.yaml).
-Check the commit in `tt_submission/commit_id.json` before quoting
-`tt_submission/stats/metrics.csv`. The hosted gate suite now includes a
-four-slot overlap check alongside the four original scenarios.
+- [x] RTL in [`src`](../src) and tests in [`test`](../test)
+- [x] [GDS, precheck and gate tests](https://github.com/Chloe-2312/protocol-event-asic/actions/runs/49738750153) pass
+- [x] [RTL, fixture and synthesis checks](https://github.com/Chloe-2312/protocol-event-asic/actions/runs/49738750184) pass
+- [x] Original 13 tests pass on the routed netlist
+- [x] [Post-layout HX711 program](../examples/hx711/README.md) tested on RTL and the frozen routed netlist
+- [x] [Reproduction commands, pinned models and gate evidence](reproducing-verification.md)
+- [x] [Architecture and host interface](event-control.md) and [instruction set](isa.md)
+- [x] Assembler and [protocol examples](../firmware/README.md)
+- [x] [Verification write-up](verification-status.md), including AI assistance
+- [ ] Contest entry form
 
-## Earlier local checkpoint (15 December 2026)
+The [competition page](https://www.tinytapeout.com/competitions/jane-street-tt-protocol-emulator/)
+gives a deadline of 18 January 2027 and says the form will be added closer to
+that date.
 
-- [x] RTL pin-level regression: 13/13 tests pass with the submission defaults.
-- [x] FPGA fixture regression: 1/1 constant/variable-speed test passes.
-- [x] Yosys hierarchy, `check -assert`, SCC, and scheduler equivalence pass.
-- [x] Full local LibreLane flow reaches GDS, LEF, DEF, routed netlist, RC,
-      timing, and LVS.
-- [x] Routed gate smoke: 4/4 stable scenarios pass against the final depth-4
-      netlist.
-- [x] Official Tiny Tapeout precheck rule deck: 10/10 checks pass locally
-      against the final GDS.
-- [x] Tiny Tapeout `gl_test` procedure: 4/4 routed-netlist smoke tests pass
-      with `GATES=yes`.
-- [x] Submission artifacts are retained in `output/submit-batch4/final/`.
+## Before submitting
 
-## Physical record for that local checkpoint
+1. If `src`, `test`, `firmware` or `info.yaml` has changed since `3551ad5`,
+   wait for new [GDS](https://github.com/Chloe-2312/protocol-event-asic/actions/workflows/gds.yaml)
+   and [test](https://github.com/Chloe-2312/protocol-event-asic/actions/workflows/test.yaml)
+   runs, then update the verification record.
+2. The supplementary program in `examples/hx711` and its test use the
+   existing netlist. They run in the test workflow without rebuilding GDS.
+   If a new layout is made, update the archived netlist and hashes before
+   claiming that the release runner covers that layout.
+3. Match `tt_submission/commit_id.json` to the revision being quoted before
+   using figures from `tt_submission/stats/metrics.csv`.
 
-At the configured 50 ns clock constraint, the local depth-4 candidate reports
-worst setup slack **+24.603 ns**, worst hold slack **+0.0458 ns**, die/core
-area **1.22526/1.20817 mm²**, standard-cell instance area **362,504 µm²**,
-SRAM macro area **28,127 µm²**, and vectorless total power **3.21 mW**. Final
-routing and LVS report zero errors. The local LibreLane speed configuration
-does not run its own Magic/KLayout DRC, but the separate official Tiny Tapeout
-precheck rule deck has now passed all 10 checks.
+## Earlier candidate
 
-## Scope of comparison
-
-The PIO
-comparison is still a matched architectural model, not a fabricated RP2350
-measurement; its supported claim is bounded host-independent scheduling after
-task admission, not universally lower raw edge latency.
+The local layout of 15 December is superseded. Its figures remain in the
+[iteration log](design-iteration-log.md#submission-candidate-policy-6-lookahead-with-bounded-chains-and-replay).
