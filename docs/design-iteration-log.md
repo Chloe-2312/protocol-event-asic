@@ -82,8 +82,10 @@ remain an explicit fixture assumption.
 - Electrical capacitance/slew warnings remain and are recorded in the timing
   report; they are not silently treated as closed.
 
-The full physical and board-model evidence is in
-[`output/timing-pio-benchmark/board/onchip/ONCHIP-TIMING.md`](../output/timing-pio-benchmark/board/onchip/ONCHIP-TIMING.md).
+The historical board study is archived locally at
+`output/timing-pio-benchmark/board/onchip/ONCHIP-TIMING.md`.
+It uses an earlier design. For the 20 MHz release, use the
+[scheduler comparison](timing-comparison.md) and [verification record](verification-status.md).
 The functional interface and local acceptance workload are in
 [`event-control.md`](event-control.md).
 

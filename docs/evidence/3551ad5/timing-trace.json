@@ -1,0 +1,595 @@
+[
+  {
+    "name": "ordered_steady",
+    "tasks": [
+      {
+        "lane": 0,
+        "target": 1,
+        "latest": 1,
+        "width": 10,
+        "ready": false,
+        "expected": 3,
+        "launch": 1
+      },
+      {
+        "lane": 1,
+        "target": 2,
+        "latest": 2,
+        "width": 11,
+        "ready": false,
+        "expected": 3,
+        "launch": 2
+      },
+      {
+        "lane": 0,
+        "target": 3,
+        "latest": 3,
+        "width": 12,
+        "ready": false,
+        "expected": 3,
+        "launch": 3
+      },
+      {
+        "lane": 1,
+        "target": 4,
+        "latest": 4,
+        "width": 13,
+        "ready": false,
+        "expected": 3,
+        "launch": 4
+      }
+    ],
+    "encoder_ns": [
+      0,
+      1200,
+      2400,
+      3600,
+      4800,
+      6000
+    ],
+    "ready_ns": null,
+    "end_ns": 9650,
+    "i2c": null,
+    "host": null,
+    "asic_launch_ns": [
+      100,
+      1300,
+      2500,
+      3700
+    ]
+  },
+  {
+    "name": "variable_speed_dual_output",
+    "tasks": [
+      {
+        "lane": 0,
+        "target": 1,
+        "latest": 1,
+        "width": 5,
+        "ready": false,
+        "expected": 3,
+        "launch": 1
+      },
+      {
+        "lane": 1,
+        "target": 1,
+        "latest": 1,
+        "width": 6,
+        "ready": false,
+        "expected": 3,
+        "launch": 1
+      },
+      {
+        "lane": 0,
+        "target": 2,
+        "latest": 2,
+        "width": 7,
+        "ready": false,
+        "expected": 3,
+        "launch": 2
+      },
+      {
+        "lane": 1,
+        "target": 2,
+        "latest": 2,
+        "width": 8,
+        "ready": false,
+        "expected": 3,
+        "launch": 2
+      }
+    ],
+    "encoder_ns": [
+      0,
+      400,
+      1300,
+      1800
+    ],
+    "ready_ns": null,
+    "end_ns": 5350,
+    "i2c": null,
+    "host": null,
+    "asic_launch_ns": [
+      100,
+      100,
+      500,
+      500
+    ]
+  },
+  {
+    "name": "ready_already_high",
+    "tasks": [
+      {
+        "lane": 0,
+        "target": 1,
+        "latest": 4,
+        "width": 4,
+        "ready": true,
+        "expected": 3,
+        "launch": 1
+      },
+      {
+        "lane": 0,
+        "target": 2,
+        "latest": 2,
+        "width": 6,
+        "ready": false,
+        "expected": 3,
+        "launch": 2
+      },
+      {
+        "lane": 1,
+        "target": 2,
+        "latest": 2,
+        "width": 7,
+        "ready": false,
+        "expected": 3,
+        "launch": 2
+      }
+    ],
+    "encoder_ns": [
+      250,
+      1250,
+      2250,
+      3250,
+      4250,
+      5250
+    ],
+    "ready_ns": 0,
+    "end_ns": 8700,
+    "i2c": null,
+    "host": null,
+    "asic_launch_ns": [
+      350,
+      1350,
+      1350
+    ]
+  },
+  {
+    "name": "ready_never_asserts",
+    "tasks": [
+      {
+        "lane": 0,
+        "target": 1,
+        "latest": 4,
+        "width": 4,
+        "ready": true,
+        "expected": 4,
+        "launch": 1
+      },
+      {
+        "lane": 0,
+        "target": 2,
+        "latest": 2,
+        "width": 6,
+        "ready": false,
+        "expected": 3,
+        "launch": 2
+      },
+      {
+        "lane": 1,
+        "target": 2,
+        "latest": 2,
+        "width": 7,
+        "ready": false,
+        "expected": 3,
+        "launch": 2
+      }
+    ],
+    "encoder_ns": [
+      0,
+      1000,
+      2000,
+      3000,
+      4000,
+      5000
+    ],
+    "ready_ns": null,
+    "end_ns": 8450,
+    "i2c": null,
+    "host": null,
+    "asic_launch_ns": [
+      null,
+      1100,
+      1100
+    ]
+  },
+  {
+    "name": "ready_arrives_late",
+    "tasks": [
+      {
+        "lane": 0,
+        "target": 1,
+        "latest": 4,
+        "width": 4,
+        "ready": true,
+        "expected": 3,
+        "launch": 3
+      },
+      {
+        "lane": 0,
+        "target": 2,
+        "latest": 2,
+        "width": 6,
+        "ready": false,
+        "expected": 3,
+        "launch": 2
+      },
+      {
+        "lane": 1,
+        "target": 2,
+        "latest": 2,
+        "width": 7,
+        "ready": false,
+        "expected": 3,
+        "launch": 2
+      }
+    ],
+    "encoder_ns": [
+      0,
+      1000,
+      2000,
+      3000,
+      4000,
+      5000
+    ],
+    "ready_ns": 2400,
+    "end_ns": 8450,
+    "i2c": null,
+    "host": null,
+    "asic_launch_ns": [
+      2500,
+      1100,
+      1100
+    ]
+  },
+  {
+    "name": "same_output_conflict",
+    "tasks": [
+      {
+        "lane": 0,
+        "target": 1,
+        "latest": 1,
+        "width": 32,
+        "ready": false,
+        "expected": 3,
+        "launch": 1
+      },
+      {
+        "lane": 0,
+        "target": 2,
+        "latest": 2,
+        "width": 5,
+        "ready": false,
+        "expected": 6,
+        "launch": 2
+      },
+      {
+        "lane": 1,
+        "target": 2,
+        "latest": 2,
+        "width": 6,
+        "ready": false,
+        "expected": 3,
+        "launch": 2
+      }
+    ],
+    "encoder_ns": [
+      0,
+      400,
+      800,
+      1200,
+      1600,
+      2000
+    ],
+    "ready_ns": null,
+    "end_ns": 4850,
+    "i2c": null,
+    "host": null,
+    "asic_launch_ns": [
+      100,
+      null,
+      500
+    ]
+  },
+  {
+    "name": "same_output_retry",
+    "tasks": [
+      {
+        "lane": 0,
+        "target": 1,
+        "latest": 1,
+        "width": 17,
+        "ready": false,
+        "expected": 3,
+        "launch": 1
+      },
+      {
+        "lane": 0,
+        "target": 2,
+        "latest": 3,
+        "width": 5,
+        "ready": false,
+        "expected": 3,
+        "launch": 2
+      },
+      {
+        "lane": 1,
+        "target": 2,
+        "latest": 2,
+        "width": 6,
+        "ready": false,
+        "expected": 3,
+        "launch": 2
+      }
+    ],
+    "encoder_ns": [
+      0,
+      400,
+      1400,
+      2000
+    ],
+    "ready_ns": null,
+    "end_ns": 5050,
+    "i2c": null,
+    "host": null,
+    "asic_launch_ns": [
+      100,
+      1000,
+      500
+    ]
+  },
+  {
+    "name": "four_due_two_outputs",
+    "tasks": [
+      {
+        "lane": 0,
+        "target": 1,
+        "latest": 1,
+        "width": 5,
+        "ready": false,
+        "expected": 3,
+        "launch": 1
+      },
+      {
+        "lane": 1,
+        "target": 1,
+        "latest": 1,
+        "width": 6,
+        "ready": false,
+        "expected": 3,
+        "launch": 1
+      },
+      {
+        "lane": 0,
+        "target": 1,
+        "latest": 1,
+        "width": 7,
+        "ready": false,
+        "expected": 3,
+        "launch": 1
+      },
+      {
+        "lane": 1,
+        "target": 1,
+        "latest": 1,
+        "width": 8,
+        "ready": false,
+        "expected": 3,
+        "launch": 1
+      }
+    ],
+    "encoder_ns": [
+      0,
+      1200,
+      2400,
+      3600
+    ],
+    "ready_ns": null,
+    "end_ns": 7250,
+    "i2c": null,
+    "host": null,
+    "asic_launch_ns": [
+      100,
+      100,
+      400,
+      450
+    ]
+  },
+  {
+    "name": "i2c_normal",
+    "tasks": [
+      {
+        "lane": 0,
+        "target": 1,
+        "latest": 1,
+        "width": 10,
+        "ready": false,
+        "expected": 3,
+        "launch": 1
+      },
+      {
+        "lane": 1,
+        "target": 2,
+        "latest": 2,
+        "width": 11,
+        "ready": false,
+        "expected": 3,
+        "launch": 2
+      },
+      {
+        "lane": 0,
+        "target": 3,
+        "latest": 3,
+        "width": 12,
+        "ready": false,
+        "expected": 3,
+        "launch": 3
+      },
+      {
+        "lane": 1,
+        "target": 4,
+        "latest": 4,
+        "width": 13,
+        "ready": false,
+        "expected": 3,
+        "launch": 4
+      }
+    ],
+    "encoder_ns": [
+      0,
+      1200,
+      2400,
+      3600,
+      4800,
+      6000
+    ],
+    "ready_ns": null,
+    "end_ns": 9650,
+    "i2c": "normal",
+    "host": null,
+    "asic_launch_ns": [
+      100,
+      1300,
+      2500,
+      3700
+    ]
+  },
+  {
+    "name": "i2c_stalled",
+    "tasks": [
+      {
+        "lane": 0,
+        "target": 1,
+        "latest": 1,
+        "width": 10,
+        "ready": false,
+        "expected": 3,
+        "launch": 1
+      },
+      {
+        "lane": 1,
+        "target": 2,
+        "latest": 2,
+        "width": 11,
+        "ready": false,
+        "expected": 3,
+        "launch": 2
+      },
+      {
+        "lane": 0,
+        "target": 3,
+        "latest": 3,
+        "width": 12,
+        "ready": false,
+        "expected": 3,
+        "launch": 3
+      },
+      {
+        "lane": 1,
+        "target": 4,
+        "latest": 4,
+        "width": 13,
+        "ready": false,
+        "expected": 3,
+        "launch": 4
+      }
+    ],
+    "encoder_ns": [
+      0,
+      1200,
+      2400,
+      3600,
+      4800,
+      6000
+    ],
+    "ready_ns": null,
+    "end_ns": 9650,
+    "i2c": "stalled",
+    "host": null,
+    "asic_launch_ns": [
+      100,
+      1300,
+      2500,
+      3700
+    ]
+  },
+  {
+    "name": "status_frame_and_i2c_stall",
+    "tasks": [
+      {
+        "lane": 0,
+        "target": 1,
+        "latest": 1,
+        "width": 10,
+        "ready": false,
+        "expected": 3,
+        "launch": 1
+      },
+      {
+        "lane": 1,
+        "target": 2,
+        "latest": 2,
+        "width": 11,
+        "ready": false,
+        "expected": 3,
+        "launch": 2
+      },
+      {
+        "lane": 0,
+        "target": 3,
+        "latest": 3,
+        "width": 12,
+        "ready": false,
+        "expected": 3,
+        "launch": 3
+      },
+      {
+        "lane": 1,
+        "target": 4,
+        "latest": 4,
+        "width": 13,
+        "ready": false,
+        "expected": 3,
+        "launch": 4
+      }
+    ],
+    "encoder_ns": [
+      3850,
+      15300,
+      16500,
+      17700,
+      18900,
+      20100
+    ],
+    "ready_ns": null,
+    "end_ns": 23750,
+    "i2c": "stalled",
+    "host": "spi",
+    "asic_launch_ns": [
+      3950,
+      15400,
+      16600,
+      17800
+    ]
+  }
+]

@@ -20,11 +20,16 @@ The test still requires defined output values from the first cycle.
 ```sh
 python3 scripts/verify_release.py rtl
 python3 scripts/verify_release.py gates --fetch-models
-cmp output/release-checks/rtl-full/hx711-trace.json output/release-checks/gates-full/hx711-trace.json
+(
+  set -e
+  for name in batch branch overlap timing hx711; do
+    cmp "output/release-checks/rtl-full/$name-trace.json" "output/release-checks/gates-full/$name-trace.json"
+  done
+)
 ```
 
 Each run must report **14 passed, zero failures and zero skips**. The final
-command exits successfully with no output when the traces are byte-identical.
+loop prints nothing when all five trace pairs are byte-identical.
 Each run writes `results.xml` and JSON traces under `output/release-checks/`
 in a directory named for the mode and suite. A failed run returns a nonzero
 exit code. Check the exit code before using any previously saved output.
@@ -81,5 +86,7 @@ The [RTL results](evidence/3551ad5/rtl-full.xml) and
 Separate gate runs also cover the [13 original tests](evidence/3551ad5/gates-original.xml)
 and the [new HX711 test](evidence/3551ad5/gates-hx711.xml). The XML file
 attributes use repository-relative test paths in place of temporary paths.
-The batch, branch, overlap, timing and HX711 JSON traces all matched byte
-for byte across the two models. Per-run seeds and wall times can differ.
+The [batch](../test/batch-trace.json), [branch](../test/branch-trace.json),
+[overlap](../test/overlap-trace.json), [timing](evidence/3551ad5/timing-trace.json)
+and [HX711](evidence/3551ad5/hx711-trace.json) traces matched byte for byte
+across the two models. Per-run seeds and wall times can differ.
