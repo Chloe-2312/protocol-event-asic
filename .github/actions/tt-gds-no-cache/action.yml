@@ -44,14 +44,14 @@ runs:
         command -v pngquant >/dev/null 2>&1 || echo "optional pngquant not present"
         command -v ghdl >/dev/null 2>&1 || echo "optional ghdl not present"
 
-    - name: Checkout tt-support-tools repo
-      uses: actions/checkout@v4
-      with:
-        repository: ${{ inputs.tools-repo }}
-        ref: ${{ inputs.tools-ref }}
-        path: tt
-        fetch-depth: 1
-        submodules: false
+    - name: Download tt-support-tools repo
+      shell: bash
+      run: |
+        rm -rf tt
+        export GIT_TERMINAL_PROMPT=0
+        timeout 300s git clone --depth 1 --filter=blob:none --no-tags \
+          --branch "${{ inputs.tools-ref }}" \
+          "https://github.com/${{ inputs.tools-repo }}.git" tt
 
     - name: Set up Python without pip cache
       uses: actions/setup-python@v7
