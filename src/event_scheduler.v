@@ -94,8 +94,12 @@ module event_scheduler #(
         for (g = 0; g < 4; g = g + 1) begin : distance_terms
             assign target_distance[g] = position - targets[g];
             assign limit_distance[g] = position - limits[g];
-            if (ARBITRATION < 8) assign bypass[g] = 4'b0;
-            if (ARBITRATION == 0) assign precedes[g] = 4'b0;
+            if (ARBITRATION < 8) begin : no_bypass
+                assign bypass[g] = 4'b0;
+            end
+            if (ARBITRATION == 0) begin : no_precedes
+                assign precedes[g] = 4'b0;
+            end
             assign waiting[g] = state[g] == PENDING || state[g] == BLOCKED;
             assign failed[g] = state[g] == EXPIRED || state[g] == CONFLICT;
             assign ended[g] = failed[g] || state[g] == COMPLETE || state[g] == SKIPPED;
@@ -149,7 +153,9 @@ module event_scheduler #(
             for (a=0; a<4; a=a+1) begin : left_slot
                 if (ARBITRATION >= 8) begin : shorter_neighbor
                     for (b=0; b<4; b=b+1) begin : candidate
-                        if (a == b) assign bypass[a][b] = 0;
+                        if (a == b) begin : self_candidate
+                            assign bypass[a][b] = 0;
+                        end
                         else begin : different
                             // Can b run ahead of a? Compute on submission while the
                             // configured interval is stable, outside the launch path.
@@ -160,7 +166,7 @@ module event_scheduler #(
                                     can_pass <= step_budget != 0 &&
                                         incoming_minus_limit[b] == 32'hffffffff &&
                                         {1'b0,widths[b]} + {17'b0,step_budget} <= {1'b0,width_cycles};
-                                else if (submit && host_slot == b)
+                                else if (submit && host_slot == b[1:0])
                                     can_pass <= step_budget != 0 &&
                                         incoming_minus_limit[a] == 1 &&
                                         {1'b0,width_cycles} + {17'b0,step_budget} <= {1'b0,widths[a]};
@@ -184,7 +190,7 @@ module event_scheduler #(
                             else if (submit && host_slot == a)
                                 a_first <= incoming_minus_limit[b][31] ||
                                            (incoming_minus_limit[b] == 0 && old_tie);
-                            else if (submit && host_slot == b)
+                            else if (submit && host_slot == b[1:0])
                                 a_first <= !incoming_minus_limit[a][31] &&
                                            (incoming_minus_limit[a] != 0 || new_tie);
                         end
@@ -254,7 +260,7 @@ module event_scheduler #(
                     (ARBITRATION != 9 || targets[c] != limits[c]))
                     for (other = 0; other < 4; other = other + 1)
                         if (eligible[other] && outputs[other] == outputs[c] &&
-                            bypass[c][other] && (winner == c || precedes[other][winner]))
+                            bypass[c][other] && (winner == c[1:0] || precedes[other][winner]))
                             winner = other[1:0];
 
                 if (preferred && !outputs[c] && !lane_taken0) begin
@@ -303,7 +309,7 @@ module event_scheduler #(
             assign advance_batch = batch_active && (&ended) && count + 1'b1 < requested;
             assign stride = pitch;
             assign original_links = links;
-            assign history_valid = batch_address < count;
+            assign history_valid = batch_address < {4'b0, count};
             assign batch_status = {11'b0,batch_active,requested,count,
                                    history_valid ? history[batch_address[$clog2(BATCH_DEPTH)-1:0]] : 12'b0};
             wire [127:0] slice = launches[batch_address[$clog2(BATCH_DEPTH)-1:0]];

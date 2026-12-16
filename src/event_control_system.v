@@ -250,22 +250,22 @@ module event_control_system #(
                     end
                 end
                 BATCH_ARM: begin
-                    if (!BATCH_DEPTH) response <= BAD_COMMAND;
+                    if (BATCH_DEPTH == 0) response <= BAD_COMMAND;
                     else if (batch_locked) response <= BUSY;
                     else if (!can_arm) response <= BAD_ARGUMENT;
                 end
                 BATCH_STATE: begin
-                    if (!BATCH_DEPTH) response <= BAD_COMMAND;
+                    if (BATCH_DEPTH == 0) response <= BAD_COMMAND;
                     else if (address >= BATCH_DEPTH || data != 0) response <= BAD_ARGUMENT;
                     else response <= batch_status;
                 end
                 BATCH_START: begin
-                    if (!BATCH_DEPTH) response <= BAD_COMMAND;
+                    if (BATCH_DEPTH == 0) response <= BAD_COMMAND;
                     else if (!history_valid || data >= 4) response <= BAD_ARGUMENT;
                     else response <= history_position;
                 end
                 BATCH_CLEAR: begin
-                    if (!BATCH_DEPTH) response <= BAD_COMMAND;
+                    if (BATCH_DEPTH == 0) response <= BAD_COMMAND;
                     else if (batch_active) response <= BUSY;
                     else if (!clear_batch) response <= BAD_ARGUMENT;
                 end
