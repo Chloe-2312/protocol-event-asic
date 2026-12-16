@@ -424,3 +424,21 @@ shows synthesis completed and detailed routing had begun before cancellation.
 The release uses the unmodified LibreLane image. An experimental fast
 sharing option was removed because the log delay did not establish a
 synthesis bottleneck.
+
+## First action after reset (2026-12-16 UTC)
+
+The [hosted build at 259f37f](https://github.com/Chloe-2312/protocol-event-asic/actions/runs/49722467464)
+closed timing, but both gate tests that required a camera pulse failed.
+In a reduced simulation of the downloaded netlist, a single task was
+accepted in slot zero with a start window of counts 2–6 and a width of
+200 clocks. At count 2, unknown bits in the stored target propagated
+into the launch decision. The testbench had treated unresolved UO samples
+as unchanged, so the reported symptom was a missing edge.
+
+Reset now initialises the staging register and all four task records,
+including the position fields used by replay. The pin monitor fails on
+an unresolved UO sample. The reduced test on a locally mapped netlist
+then observed pending, running with UO0 high, and complete with UO0 low.
+The new layout must pass the original two stall tests with the 4200-count
+target. The workflow timeout was raised to 100 minutes to allow for
+routing variability without changing the clock or signoff criteria.

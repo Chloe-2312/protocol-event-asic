@@ -42,12 +42,11 @@ class Board:
             self.dut.clk.value = 1
             await Timer(self.clock_half_ps, unit="ps")
             self.cycle += 1
-            # Post-route gate models can briefly expose X/Z while an SRAM
-            # read or a timing primitive is settling.  Treat an unresolved
-            # observable pin as holding its previous sampled value; a real
-            # 0/1 transition is still recorded normally.
+            # Sample half a clock after the active edge. An unknown output
+            # here must not silently turn into a missed camera pulse.
             output_value = self.dut.uo_out.value
-            outputs = int(output_value) if output_value.is_resolvable else self.previous
+            assert output_value.is_resolvable, f"Unresolved UO at cycle {self.cycle}: {output_value}"
+            outputs = int(output_value)
             for lane in range(2):
                 if (outputs ^ self.previous) & (1 << lane):
                     self.edges[lane].append((self.cycle, (outputs >> lane) & 1, bool(outputs & 8)))

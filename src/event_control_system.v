@@ -164,6 +164,7 @@ module event_control_system #(
         if (!rst_n) begin
             response <= OK;
             task_written <= 0;
+            task_staging <= 0;
             uploading <= 0;
             low_present <= 0;
             program_valid <= 0;

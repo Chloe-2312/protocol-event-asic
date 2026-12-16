@@ -343,13 +343,27 @@ module event_scheduler #(
         if (!rst_n) begin
             pulses <= 0;
             dependent <= 0;
+            outputs <= 0;
+            ready_required <= 0;
+            failure_branch <= 0;
             // Initialize output-lane feedback before the first pulse.
             // The mapped decrement/hold logic can otherwise propagate X.
             for (i=0; i<2; i=i+1) begin
                 remaining[i] <= 0;
                 owner[i] <= 0;
             end
-            for (i=0; i<4; i=i+1) state[i] <= FREE;
+            // Replay increments the previous window in the same datapath
+            // used for first admission. Give that feedback a known value,
+            // including for slots that have never received a task.
+            for (i=0; i<4; i=i+1) begin
+                state[i] <= FREE;
+                targets[i] <= 0;
+                limits[i] <= 0;
+                widths[i] <= 0;
+                starts[i] <= 0;
+                ids[i] <= 0;
+                parents[i] <= 0;
+            end
         end else begin
             for (i=0; i<4; i=i+1) begin
                 if (CHAINS && dependent[i] && ended[parents[i]]) dependent[i] <= 0;
