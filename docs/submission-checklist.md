@@ -11,7 +11,7 @@ four linked-task rounds, packed task upload, two timed output lanes, and a
 - [x] RTL in [`src`](../src) and tests in [`test`](../test)
 - [x] [GDS, precheck and gate tests](https://github.com/Chloe-2312/protocol-event-asic/actions/runs/49738750153) pass
 - [x] [RTL, fixture and synthesis checks](https://github.com/Chloe-2312/protocol-event-asic/actions/runs/49738750184) pass
-- [x] Original 13 tests pass on the routed netlist
+- [x] [All 14 pin tests](evidence/3551ad5/gates-full.xml) pass together on the routed netlist, including the original 13
 - [x] [Post-layout HX711 program](../examples/hx711/README.md) tested on RTL and the frozen routed netlist
 - [x] [Reproduction commands, pinned models and gate evidence](reproducing-verification.md)
 - [x] [Architecture and host interface](event-control.md) and [instruction set](isa.md)

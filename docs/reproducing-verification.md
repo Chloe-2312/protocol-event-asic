@@ -8,9 +8,14 @@ so they do not need synthesis, routing, Docker, a GitHub login or an FPGA.
 ## Quick start
 
 Run from the repository root with Python 3.11, [uv](https://docs.astral.sh/uv/),
-GNU Make, Bash and Icarus Verilog (`iverilog` and `vvp`) on PATH. The local
-run used Icarus 13.0 and cocotb 2.0.1. The launcher installs
+GNU Make, Bash and Icarus Verilog **13.0** (`iverilog` and `vvp`) on PATH.
+The local run used cocotb 2.0.1. The launcher installs
 [test dependencies](../test/requirements.txt) in a temporary environment.
+
+Use the [pinned Icarus build in CI](../.github/workflows/test.yaml) for gate
+simulation. The Ubuntu Icarus 12.0 build [reported unresolved outputs on
+the first reset cycle](https://github.com/Chloe-2312/protocol-event-asic/actions/runs/49867031703/job/153666885281).
+The test still requires defined output values from the first cycle.
 
 ```sh
 python3 scripts/verify_release.py rtl
@@ -71,8 +76,9 @@ be matched to its own routed netlist before claiming hardware equivalence.
 
 ## Evidence from the local runs
 
-The [RTL results](evidence/3551ad5/rtl-full.xml) cover all 14 tests. The
-gate results are provided separately for the [13 original tests](evidence/3551ad5/gates-original.xml)
+The [RTL results](evidence/3551ad5/rtl-full.xml) and
+[gate results](evidence/3551ad5/gates-full.xml) each cover all 14 tests.
+Separate gate runs also cover the [13 original tests](evidence/3551ad5/gates-original.xml)
 and the [new HX711 test](evidence/3551ad5/gates-hx711.xml). The XML file
 attributes use repository-relative test paths in place of temporary paths.
 The batch, branch, overlap, timing and HX711 JSON traces all matched byte

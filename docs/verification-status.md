@@ -40,6 +40,7 @@ See the [waveform checks and timing assumptions](../examples/hx711/README.md).
 | Original local gate regression | 13/13 passed, none skipped | [Gate results](evidence/3551ad5/gates-original.xml) |
 | New HX711 test on the same routed netlist | 1/1 passed, seven transactions | [Gate results](evidence/3551ad5/gates-hx711.xml) |
 | Extended local RTL regression | 14/14 passed, none skipped | [RTL results](evidence/3551ad5/rtl-full.xml) |
+| Extended local gate regression | 14/14 passed in one run, none skipped | [Gate results](evidence/3551ad5/gates-full.xml) |
 
 The five hosted gate scenarios are a subset of the original 13. The new
 experiment adds one test to the suite. It does not change the original

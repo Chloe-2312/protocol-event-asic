@@ -11,9 +11,23 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
+      - name: Build the same Icarus 13.0 release used for local gate verification
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y autoconf gperf make gcc g++ bison flex zlib1g-dev
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 https://codeload.github.com/steveicarus/iverilog/tar.gz/refs/tags/v13_0 -o iverilog.tar.gz
+          echo "c897bbfa9848688982c6d5c30529fc29d68df0b9ff22ffa73bad89db73a7ce49  iverilog.tar.gz" | sha256sum -c -
+          tar -xzf iverilog.tar.gz
+          cd iverilog-13_0
+          sh autoconf.sh
+          CXXFLAGS=-O1 CFLAGS=-O1 ./configure --prefix="$RUNNER_TEMP/icarus"
+          make -j"$(nproc)" -s
+          make -s install
+          echo "$RUNNER_TEMP/icarus/bin" >> "$GITHUB_PATH"
       - name: Install simulation dependencies
         run: |
-          sudo apt-get update && sudo apt-get install -y iverilog
+          iverilog -V
           python -m pip install -r test/requirements.txt
       - name: Check the new program on both models and compare the traces
         run: |
