@@ -77,6 +77,20 @@ runs:
       shell: bash
       run: ./tt/tt_tool.py --create-user-config $TT_ARGS
 
+    - name: Disable slow synthesis resource sharing
+      shell: bash
+      run: |
+        python - <<'PY'
+        import json
+        from pathlib import Path
+
+        path = Path("src/config_merged.json")
+        config = json.loads(path.read_text())
+        config["SYNTH_SHARE_RESOURCES"] = 0
+        path.write_text(json.dumps(config, indent=2) + "\n")
+        print("SYNTH_SHARE_RESOURCES=0")
+        PY
+
     - name: Install LibreLane
       shell: bash
       run: |
