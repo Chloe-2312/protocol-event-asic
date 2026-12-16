@@ -93,11 +93,24 @@ runs:
         # an unpredictable amount of time exploring equivalent expressions.  Build
         # a local image from the official one and patch that copy inside the image,
         # so the Dockerized harden step definitely uses the bounded pass.
+        cat > /tmp/patch_librelane.py <<'PY'
+        from pathlib import Path
+        import librelane
+
+        path = Path(librelane.__file__).parent / "scripts" / "pyosys" / "synthesize.py"
+        text = path.read_text()
+        old = 'd.run_pass("share")'
+        new = 'd.run_pass("share -fast")'
+        if old not in text:
+            raise SystemExit(f"Expected synthesis share pass not found in {path}")
+        path.write_text(text.replace(old, new, 1))
+        print(f"Patched {path} to use bounded Yosys share -fast")
+        PY
         cat > /tmp/Dockerfile.librelane-patched <<'EOF'
         ARG BASE_IMAGE
         FROM ${BASE_IMAGE}
-        RUN p=$(python3 -c 'import librelane; from pathlib import Path; print(Path(librelane.__file__).parent / "scripts/pyosys/synthesize.py")') && \
-            sed -i 's/d.run_pass("share")/d.run_pass("share -fast")/' "$p"
+        COPY patch_librelane.py /tmp/patch_librelane.py
+        RUN python3 /tmp/patch_librelane.py
         EOF
         docker build --pull=false \
           --build-arg BASE_IMAGE="ghcr.io/librelane/librelane:$LIBRELANE_VERSION" \
