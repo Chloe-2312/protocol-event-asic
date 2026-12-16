@@ -121,7 +121,7 @@ runs:
 
     - name: Make GDS with LibreLane
       shell: bash
-      run: ./tt/tt_tool.py --harden $TT_ARGS
+      run: ./tt/tt_tool.py --harden --no-docker $TT_ARGS
 
     - name: Show build files
       if: always()
