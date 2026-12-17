@@ -1,0 +1,1202 @@
+[
+ {
+  "trigger": "encoder",
+  "host": "silent",
+  "busy_ns": 0,
+  "phase_ns": 1,
+  "latency_ns": 149.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "silent",
+  "busy_ns": 0,
+  "phase_ns": 3,
+  "latency_ns": 147.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "silent",
+  "busy_ns": 0,
+  "phase_ns": 5,
+  "latency_ns": 145.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "silent",
+  "busy_ns": 0,
+  "phase_ns": 7,
+  "latency_ns": 143.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "silent",
+  "busy_ns": 0,
+  "phase_ns": 9,
+  "latency_ns": 141.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "silent",
+  "busy_ns": 0,
+  "phase_ns": 11,
+  "latency_ns": 139.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "silent",
+  "busy_ns": 0,
+  "phase_ns": 13,
+  "latency_ns": 137.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "silent",
+  "busy_ns": 0,
+  "phase_ns": 15,
+  "latency_ns": 135.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "silent",
+  "busy_ns": 0,
+  "phase_ns": 17,
+  "latency_ns": 133.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "silent",
+  "busy_ns": 0,
+  "phase_ns": 19,
+  "latency_ns": 131.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "silent",
+  "busy_ns": 0,
+  "phase_ns": 21,
+  "latency_ns": 129.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "silent",
+  "busy_ns": 0,
+  "phase_ns": 23,
+  "latency_ns": 127.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "silent",
+  "busy_ns": 0,
+  "phase_ns": 25,
+  "latency_ns": 125.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "silent",
+  "busy_ns": 0,
+  "phase_ns": 27,
+  "latency_ns": 123.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "silent",
+  "busy_ns": 0,
+  "phase_ns": 29,
+  "latency_ns": 121.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "silent",
+  "busy_ns": 0,
+  "phase_ns": 31,
+  "latency_ns": 119.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "silent",
+  "busy_ns": 0,
+  "phase_ns": 33,
+  "latency_ns": 117.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "silent",
+  "busy_ns": 0,
+  "phase_ns": 35,
+  "latency_ns": 115.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "silent",
+  "busy_ns": 0,
+  "phase_ns": 37,
+  "latency_ns": 113.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "silent",
+  "busy_ns": 0,
+  "phase_ns": 39,
+  "latency_ns": 111.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "silent",
+  "busy_ns": 0,
+  "phase_ns": 41,
+  "latency_ns": 109.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "silent",
+  "busy_ns": 0,
+  "phase_ns": 43,
+  "latency_ns": 107.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "silent",
+  "busy_ns": 0,
+  "phase_ns": 45,
+  "latency_ns": 105.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "silent",
+  "busy_ns": 0,
+  "phase_ns": 47,
+  "latency_ns": 103.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "silent",
+  "busy_ns": 0,
+  "phase_ns": 49,
+  "latency_ns": 101.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "bad frames",
+  "busy_ns": 0,
+  "phase_ns": 1,
+  "latency_ns": 149.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "bad frames",
+  "busy_ns": 0,
+  "phase_ns": 3,
+  "latency_ns": 147.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "bad frames",
+  "busy_ns": 0,
+  "phase_ns": 5,
+  "latency_ns": 145.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "bad frames",
+  "busy_ns": 0,
+  "phase_ns": 7,
+  "latency_ns": 143.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "bad frames",
+  "busy_ns": 0,
+  "phase_ns": 9,
+  "latency_ns": 141.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "bad frames",
+  "busy_ns": 0,
+  "phase_ns": 11,
+  "latency_ns": 139.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "bad frames",
+  "busy_ns": 0,
+  "phase_ns": 13,
+  "latency_ns": 137.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "bad frames",
+  "busy_ns": 0,
+  "phase_ns": 15,
+  "latency_ns": 135.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "bad frames",
+  "busy_ns": 0,
+  "phase_ns": 17,
+  "latency_ns": 133.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "bad frames",
+  "busy_ns": 0,
+  "phase_ns": 19,
+  "latency_ns": 131.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "bad frames",
+  "busy_ns": 0,
+  "phase_ns": 21,
+  "latency_ns": 129.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "bad frames",
+  "busy_ns": 0,
+  "phase_ns": 23,
+  "latency_ns": 127.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "bad frames",
+  "busy_ns": 0,
+  "phase_ns": 25,
+  "latency_ns": 125.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "bad frames",
+  "busy_ns": 0,
+  "phase_ns": 27,
+  "latency_ns": 123.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "bad frames",
+  "busy_ns": 0,
+  "phase_ns": 29,
+  "latency_ns": 121.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "bad frames",
+  "busy_ns": 0,
+  "phase_ns": 31,
+  "latency_ns": 119.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "bad frames",
+  "busy_ns": 0,
+  "phase_ns": 33,
+  "latency_ns": 117.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "bad frames",
+  "busy_ns": 0,
+  "phase_ns": 35,
+  "latency_ns": 115.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "bad frames",
+  "busy_ns": 0,
+  "phase_ns": 37,
+  "latency_ns": 113.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "bad frames",
+  "busy_ns": 0,
+  "phase_ns": 39,
+  "latency_ns": 111.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "bad frames",
+  "busy_ns": 0,
+  "phase_ns": 41,
+  "latency_ns": 109.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "bad frames",
+  "busy_ns": 0,
+  "phase_ns": 43,
+  "latency_ns": 107.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "bad frames",
+  "busy_ns": 0,
+  "phase_ns": 45,
+  "latency_ns": 105.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "bad frames",
+  "busy_ns": 0,
+  "phase_ns": 47,
+  "latency_ns": 103.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "bad frames",
+  "busy_ns": 0,
+  "phase_ns": 49,
+  "latency_ns": 101.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "new tasks",
+  "busy_ns": 0,
+  "phase_ns": 1,
+  "latency_ns": 149.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "new tasks",
+  "busy_ns": 0,
+  "phase_ns": 3,
+  "latency_ns": 147.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "new tasks",
+  "busy_ns": 0,
+  "phase_ns": 5,
+  "latency_ns": 145.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "new tasks",
+  "busy_ns": 0,
+  "phase_ns": 7,
+  "latency_ns": 143.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "new tasks",
+  "busy_ns": 0,
+  "phase_ns": 9,
+  "latency_ns": 141.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "new tasks",
+  "busy_ns": 0,
+  "phase_ns": 11,
+  "latency_ns": 139.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "new tasks",
+  "busy_ns": 0,
+  "phase_ns": 13,
+  "latency_ns": 137.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "new tasks",
+  "busy_ns": 0,
+  "phase_ns": 15,
+  "latency_ns": 135.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "new tasks",
+  "busy_ns": 0,
+  "phase_ns": 17,
+  "latency_ns": 133.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "new tasks",
+  "busy_ns": 0,
+  "phase_ns": 19,
+  "latency_ns": 131.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "new tasks",
+  "busy_ns": 0,
+  "phase_ns": 21,
+  "latency_ns": 129.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "new tasks",
+  "busy_ns": 0,
+  "phase_ns": 23,
+  "latency_ns": 127.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "new tasks",
+  "busy_ns": 0,
+  "phase_ns": 25,
+  "latency_ns": 125.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "new tasks",
+  "busy_ns": 0,
+  "phase_ns": 27,
+  "latency_ns": 123.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "new tasks",
+  "busy_ns": 0,
+  "phase_ns": 29,
+  "latency_ns": 121.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "new tasks",
+  "busy_ns": 0,
+  "phase_ns": 31,
+  "latency_ns": 119.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "new tasks",
+  "busy_ns": 0,
+  "phase_ns": 33,
+  "latency_ns": 117.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "new tasks",
+  "busy_ns": 0,
+  "phase_ns": 35,
+  "latency_ns": 115.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "new tasks",
+  "busy_ns": 0,
+  "phase_ns": 37,
+  "latency_ns": 113.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "new tasks",
+  "busy_ns": 0,
+  "phase_ns": 39,
+  "latency_ns": 111.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "new tasks",
+  "busy_ns": 0,
+  "phase_ns": 41,
+  "latency_ns": 109.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "new tasks",
+  "busy_ns": 0,
+  "phase_ns": 43,
+  "latency_ns": 107.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "new tasks",
+  "busy_ns": 0,
+  "phase_ns": 45,
+  "latency_ns": 105.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "new tasks",
+  "busy_ns": 0,
+  "phase_ns": 47,
+  "latency_ns": 103.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "new tasks",
+  "busy_ns": 0,
+  "phase_ns": 49,
+  "latency_ns": 101.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "polling, I2C stalled",
+  "busy_ns": 0,
+  "phase_ns": 1,
+  "latency_ns": 149.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "polling, I2C stalled",
+  "busy_ns": 0,
+  "phase_ns": 3,
+  "latency_ns": 147.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "polling, I2C stalled",
+  "busy_ns": 0,
+  "phase_ns": 5,
+  "latency_ns": 145.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "polling, I2C stalled",
+  "busy_ns": 0,
+  "phase_ns": 7,
+  "latency_ns": 143.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "polling, I2C stalled",
+  "busy_ns": 0,
+  "phase_ns": 9,
+  "latency_ns": 141.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "polling, I2C stalled",
+  "busy_ns": 0,
+  "phase_ns": 11,
+  "latency_ns": 139.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "polling, I2C stalled",
+  "busy_ns": 0,
+  "phase_ns": 13,
+  "latency_ns": 137.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "polling, I2C stalled",
+  "busy_ns": 0,
+  "phase_ns": 15,
+  "latency_ns": 135.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "polling, I2C stalled",
+  "busy_ns": 0,
+  "phase_ns": 17,
+  "latency_ns": 133.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "polling, I2C stalled",
+  "busy_ns": 0,
+  "phase_ns": 19,
+  "latency_ns": 131.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "polling, I2C stalled",
+  "busy_ns": 0,
+  "phase_ns": 21,
+  "latency_ns": 129.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "polling, I2C stalled",
+  "busy_ns": 0,
+  "phase_ns": 23,
+  "latency_ns": 127.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "polling, I2C stalled",
+  "busy_ns": 0,
+  "phase_ns": 25,
+  "latency_ns": 125.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "polling, I2C stalled",
+  "busy_ns": 0,
+  "phase_ns": 27,
+  "latency_ns": 123.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "polling, I2C stalled",
+  "busy_ns": 0,
+  "phase_ns": 29,
+  "latency_ns": 121.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "polling, I2C stalled",
+  "busy_ns": 0,
+  "phase_ns": 31,
+  "latency_ns": 119.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "polling, I2C stalled",
+  "busy_ns": 0,
+  "phase_ns": 33,
+  "latency_ns": 117.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "polling, I2C stalled",
+  "busy_ns": 0,
+  "phase_ns": 35,
+  "latency_ns": 115.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "polling, I2C stalled",
+  "busy_ns": 0,
+  "phase_ns": 37,
+  "latency_ns": 113.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "polling, I2C stalled",
+  "busy_ns": 0,
+  "phase_ns": 39,
+  "latency_ns": 111.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "polling, I2C stalled",
+  "busy_ns": 0,
+  "phase_ns": 41,
+  "latency_ns": 109.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "polling, I2C stalled",
+  "busy_ns": 0,
+  "phase_ns": 43,
+  "latency_ns": 107.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "polling, I2C stalled",
+  "busy_ns": 0,
+  "phase_ns": 45,
+  "latency_ns": 105.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "polling, I2C stalled",
+  "busy_ns": 0,
+  "phase_ns": 47,
+  "latency_ns": 103.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "encoder",
+  "host": "polling, I2C stalled",
+  "busy_ns": 0,
+  "phase_ns": 49,
+  "latency_ns": 101.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "ready",
+  "host": "silent",
+  "busy_ns": 0,
+  "phase_ns": 1,
+  "latency_ns": 149.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "ready",
+  "host": "silent",
+  "busy_ns": 0,
+  "phase_ns": 3,
+  "latency_ns": 147.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "ready",
+  "host": "silent",
+  "busy_ns": 0,
+  "phase_ns": 5,
+  "latency_ns": 145.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "ready",
+  "host": "silent",
+  "busy_ns": 0,
+  "phase_ns": 7,
+  "latency_ns": 143.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "ready",
+  "host": "silent",
+  "busy_ns": 0,
+  "phase_ns": 9,
+  "latency_ns": 141.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "ready",
+  "host": "silent",
+  "busy_ns": 0,
+  "phase_ns": 11,
+  "latency_ns": 139.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "ready",
+  "host": "silent",
+  "busy_ns": 0,
+  "phase_ns": 13,
+  "latency_ns": 137.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "ready",
+  "host": "silent",
+  "busy_ns": 0,
+  "phase_ns": 15,
+  "latency_ns": 135.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "ready",
+  "host": "silent",
+  "busy_ns": 0,
+  "phase_ns": 17,
+  "latency_ns": 133.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "ready",
+  "host": "silent",
+  "busy_ns": 0,
+  "phase_ns": 19,
+  "latency_ns": 131.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "ready",
+  "host": "silent",
+  "busy_ns": 0,
+  "phase_ns": 21,
+  "latency_ns": 129.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "ready",
+  "host": "silent",
+  "busy_ns": 0,
+  "phase_ns": 23,
+  "latency_ns": 127.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "ready",
+  "host": "silent",
+  "busy_ns": 0,
+  "phase_ns": 25,
+  "latency_ns": 125.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "ready",
+  "host": "silent",
+  "busy_ns": 0,
+  "phase_ns": 27,
+  "latency_ns": 123.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "ready",
+  "host": "silent",
+  "busy_ns": 0,
+  "phase_ns": 29,
+  "latency_ns": 121.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "ready",
+  "host": "silent",
+  "busy_ns": 0,
+  "phase_ns": 31,
+  "latency_ns": 119.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "ready",
+  "host": "silent",
+  "busy_ns": 0,
+  "phase_ns": 33,
+  "latency_ns": 117.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "ready",
+  "host": "silent",
+  "busy_ns": 0,
+  "phase_ns": 35,
+  "latency_ns": 115.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "ready",
+  "host": "silent",
+  "busy_ns": 0,
+  "phase_ns": 37,
+  "latency_ns": 113.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "ready",
+  "host": "silent",
+  "busy_ns": 0,
+  "phase_ns": 39,
+  "latency_ns": 111.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "ready",
+  "host": "silent",
+  "busy_ns": 0,
+  "phase_ns": 41,
+  "latency_ns": 109.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "ready",
+  "host": "silent",
+  "busy_ns": 0,
+  "phase_ns": 43,
+  "latency_ns": 107.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "ready",
+  "host": "silent",
+  "busy_ns": 0,
+  "phase_ns": 45,
+  "latency_ns": 105.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "ready",
+  "host": "silent",
+  "busy_ns": 0,
+  "phase_ns": 47,
+  "latency_ns": 103.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "ready",
+  "host": "silent",
+  "busy_ns": 0,
+  "phase_ns": 49,
+  "latency_ns": 101.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "ready",
+  "host": "polling",
+  "busy_ns": 0,
+  "phase_ns": 1,
+  "latency_ns": 149.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "ready",
+  "host": "polling",
+  "busy_ns": 0,
+  "phase_ns": 3,
+  "latency_ns": 147.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "ready",
+  "host": "polling",
+  "busy_ns": 0,
+  "phase_ns": 5,
+  "latency_ns": 145.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "ready",
+  "host": "polling",
+  "busy_ns": 0,
+  "phase_ns": 7,
+  "latency_ns": 143.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "ready",
+  "host": "polling",
+  "busy_ns": 0,
+  "phase_ns": 9,
+  "latency_ns": 141.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "ready",
+  "host": "polling",
+  "busy_ns": 0,
+  "phase_ns": 11,
+  "latency_ns": 139.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "ready",
+  "host": "polling",
+  "busy_ns": 0,
+  "phase_ns": 13,
+  "latency_ns": 137.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "ready",
+  "host": "polling",
+  "busy_ns": 0,
+  "phase_ns": 15,
+  "latency_ns": 135.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "ready",
+  "host": "polling",
+  "busy_ns": 0,
+  "phase_ns": 17,
+  "latency_ns": 133.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "ready",
+  "host": "polling",
+  "busy_ns": 0,
+  "phase_ns": 19,
+  "latency_ns": 131.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "ready",
+  "host": "polling",
+  "busy_ns": 0,
+  "phase_ns": 21,
+  "latency_ns": 129.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "ready",
+  "host": "polling",
+  "busy_ns": 0,
+  "phase_ns": 23,
+  "latency_ns": 127.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "ready",
+  "host": "polling",
+  "busy_ns": 0,
+  "phase_ns": 25,
+  "latency_ns": 125.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "ready",
+  "host": "polling",
+  "busy_ns": 0,
+  "phase_ns": 27,
+  "latency_ns": 123.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "ready",
+  "host": "polling",
+  "busy_ns": 0,
+  "phase_ns": 29,
+  "latency_ns": 121.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "ready",
+  "host": "polling",
+  "busy_ns": 0,
+  "phase_ns": 31,
+  "latency_ns": 119.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "ready",
+  "host": "polling",
+  "busy_ns": 0,
+  "phase_ns": 33,
+  "latency_ns": 117.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "ready",
+  "host": "polling",
+  "busy_ns": 0,
+  "phase_ns": 35,
+  "latency_ns": 115.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "ready",
+  "host": "polling",
+  "busy_ns": 0,
+  "phase_ns": 37,
+  "latency_ns": 113.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "ready",
+  "host": "polling",
+  "busy_ns": 0,
+  "phase_ns": 39,
+  "latency_ns": 111.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "ready",
+  "host": "polling",
+  "busy_ns": 0,
+  "phase_ns": 41,
+  "latency_ns": 109.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "ready",
+  "host": "polling",
+  "busy_ns": 0,
+  "phase_ns": 43,
+  "latency_ns": 107.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "ready",
+  "host": "polling",
+  "busy_ns": 0,
+  "phase_ns": 45,
+  "latency_ns": 105.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "ready",
+  "host": "polling",
+  "busy_ns": 0,
+  "phase_ns": 47,
+  "latency_ns": 103.0,
+  "after_sample_ns": 100.0
+ },
+ {
+  "trigger": "ready",
+  "host": "polling",
+  "busy_ns": 0,
+  "phase_ns": 49,
+  "latency_ns": 101.0,
+  "after_sample_ns": 100.0
+ }
+]

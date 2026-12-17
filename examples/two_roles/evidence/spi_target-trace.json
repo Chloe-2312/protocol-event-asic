@@ -1,0 +1,146 @@
+[
+ {
+  "case": "two chips",
+  "mode": 0,
+  "target_words": 169,
+  "controller_sent": 166,
+  "target_read": 166,
+  "target_sent": 105,
+  "controller_read": 105
+ },
+ {
+  "case": "controller model",
+  "mode": 0,
+  "half_period_clocks": 40,
+  "correct": 5,
+  "of": 5
+ },
+ {
+  "case": "controller model",
+  "mode": 0,
+  "half_period_clocks": 20,
+  "correct": 5,
+  "of": 5
+ },
+ {
+  "case": "controller model",
+  "mode": 0,
+  "half_period_clocks": 16,
+  "correct": 5,
+  "of": 5
+ },
+ {
+  "case": "deselected after three bits",
+  "mode": 0,
+  "status": 3
+ },
+ {
+  "case": "two chips",
+  "mode": 1,
+  "target_words": 176,
+  "controller_sent": 129,
+  "target_read": 129,
+  "target_sent": 126,
+  "controller_read": 126
+ },
+ {
+  "case": "controller model",
+  "mode": 1,
+  "half_period_clocks": 40,
+  "correct": 5,
+  "of": 5
+ },
+ {
+  "case": "controller model",
+  "mode": 1,
+  "half_period_clocks": 20,
+  "correct": 5,
+  "of": 5
+ },
+ {
+  "case": "controller model",
+  "mode": 1,
+  "half_period_clocks": 16,
+  "correct": 5,
+  "of": 5
+ },
+ {
+  "case": "deselected after three bits",
+  "mode": 1,
+  "status": 3
+ },
+ {
+  "case": "two chips",
+  "mode": 2,
+  "target_words": 168,
+  "controller_sent": 60,
+  "target_read": 60,
+  "target_sent": 197,
+  "controller_read": 197
+ },
+ {
+  "case": "controller model",
+  "mode": 2,
+  "half_period_clocks": 40,
+  "correct": 5,
+  "of": 5
+ },
+ {
+  "case": "controller model",
+  "mode": 2,
+  "half_period_clocks": 20,
+  "correct": 5,
+  "of": 5
+ },
+ {
+  "case": "controller model",
+  "mode": 2,
+  "half_period_clocks": 16,
+  "correct": 5,
+  "of": 5
+ },
+ {
+  "case": "deselected after three bits",
+  "mode": 2,
+  "status": 3
+ },
+ {
+  "case": "two chips",
+  "mode": 3,
+  "target_words": 176,
+  "controller_sent": 91,
+  "target_read": 91,
+  "target_sent": 154,
+  "controller_read": 154
+ },
+ {
+  "case": "controller model",
+  "mode": 3,
+  "half_period_clocks": 40,
+  "correct": 5,
+  "of": 5
+ },
+ {
+  "case": "controller model",
+  "mode": 3,
+  "half_period_clocks": 20,
+  "correct": 5,
+  "of": 5
+ },
+ {
+  "case": "controller model",
+  "mode": 3,
+  "half_period_clocks": 16,
+  "correct": 5,
+  "of": 5
+ },
+ {
+  "case": "deselected after three bits",
+  "mode": 3,
+  "status": 3
+ },
+ {
+  "case": "no reply",
+  "controller_read": 255
+ }
+]

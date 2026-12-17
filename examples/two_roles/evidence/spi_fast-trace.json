@@ -1,0 +1,86 @@
+[
+ {
+  "mode": 0,
+  "target_words": 235,
+  "half_period_clocks": 20,
+  "correct": 12,
+  "of": 12
+ },
+ {
+  "mode": 0,
+  "target_words": 235,
+  "half_period_clocks": 10,
+  "correct": 12,
+  "of": 12
+ },
+ {
+  "mode": 0,
+  "target_words": 235,
+  "half_period_clocks": 9,
+  "correct": 12,
+  "of": 12
+ },
+ {
+  "mode": 1,
+  "target_words": 239,
+  "half_period_clocks": 20,
+  "correct": 12,
+  "of": 12
+ },
+ {
+  "mode": 1,
+  "target_words": 239,
+  "half_period_clocks": 10,
+  "correct": 12,
+  "of": 12
+ },
+ {
+  "mode": 1,
+  "target_words": 239,
+  "half_period_clocks": 9,
+  "correct": 8,
+  "of": 12
+ },
+ {
+  "mode": 2,
+  "target_words": 234,
+  "half_period_clocks": 20,
+  "correct": 12,
+  "of": 12
+ },
+ {
+  "mode": 2,
+  "target_words": 234,
+  "half_period_clocks": 10,
+  "correct": 12,
+  "of": 12
+ },
+ {
+  "mode": 2,
+  "target_words": 234,
+  "half_period_clocks": 9,
+  "correct": 12,
+  "of": 12
+ },
+ {
+  "mode": 3,
+  "target_words": 239,
+  "half_period_clocks": 20,
+  "correct": 12,
+  "of": 12
+ },
+ {
+  "mode": 3,
+  "target_words": 239,
+  "half_period_clocks": 10,
+  "correct": 12,
+  "of": 12
+ },
+ {
+  "mode": 3,
+  "target_words": 239,
+  "half_period_clocks": 9,
+  "correct": 12,
+  "of": 12
+ }
+]

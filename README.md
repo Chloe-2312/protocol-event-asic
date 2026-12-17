@@ -35,6 +35,20 @@ edge in simulation. The RTL and the frozen routed netlist produced identical
 [Reproduce the 17 tests](docs/reproducing-verification.md) or run just
 the new example with `python3 scripts/verify_release.py rtl --suite hx711`.
 
+## Can the chip also emulate a device?
+
+The [One chip, two roles examples](examples/two_roles/README.md) follow two
+cartons on a variable-speed conveyor, then use new programs to emulate a
+UART code reader, an HX711 scale, and SPI and I²C targets. Run the seven additional simulations
+with `python3 scripts/verify_release.py rtl --suite two-roles`.
+
+## Does a busy host delay a scheduled trigger?
+
+The [trigger latency experiment](examples/latency/README.md) covers 300
+triggers at 20 MHz. With a task already accepted and its output free, the
+simulated delay was 101–149 ns across all 12 conditions. These measurements
+exclude physical pad and board delays.
+
 ## Run the first acceptance test
 
 ```bash

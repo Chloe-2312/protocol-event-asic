@@ -1,0 +1,68 @@
+[
+ {
+  "case": "normal",
+  "device_words": 69,
+  "status": 2,
+  "received": "A07",
+  "first_start": 8,
+  "controller_clocks": 5495,
+  "camera_lag": 2,
+  "asked": 172007,
+  "begin": 171657
+ },
+ {
+  "case": "wrong ID",
+  "device_words": 69,
+  "status": 2,
+  "received": "Z99",
+  "first_start": 8,
+  "controller_clocks": 5495,
+  "camera_lag": 2,
+  "asked": 227863,
+  "begin": 227513
+ },
+ {
+  "case": "broken frame",
+  "device_words": 69,
+  "status": 3,
+  "received": null,
+  "first_start": 8,
+  "controller_clocks": 3755,
+  "camera_lag": 2,
+  "asked": 283719,
+  "begin": 283369
+ },
+ {
+  "case": "late",
+  "device_words": 73,
+  "status": 4,
+  "received": null,
+  "first_start": 25809,
+  "controller_clocks": 20000,
+  "camera_lag": 2,
+  "asked": 340219,
+  "begin": 339869
+ },
+ {
+  "case": "silent",
+  "device_words": 8,
+  "status": 4,
+  "received": null,
+  "first_start": null,
+  "controller_clocks": 20000,
+  "camera_lag": 2,
+  "asked": 383271,
+  "begin": 382921
+ },
+ {
+  "case": "normal again",
+  "device_words": 69,
+  "status": 2,
+  "received": "A07",
+  "first_start": 8,
+  "controller_clocks": 5495,
+  "camera_lag": 2,
+  "asked": 510652,
+  "begin": 510302
+ }
+]

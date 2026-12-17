@@ -1,0 +1,32 @@
+[
+ {
+  "case": "normal",
+  "device_words": 64,
+  "read": 74565,
+  "waited": 0
+ },
+ {
+  "case": "out of range",
+  "device_words": 64,
+  "read": 8388607,
+  "waited": 0
+ },
+ {
+  "case": "negative limit",
+  "device_words": 64,
+  "read": 8388608,
+  "waited": 0
+ },
+ {
+  "case": "late",
+  "device_words": 68,
+  "read": 74565,
+  "waited": 10024
+ },
+ {
+  "case": "silent",
+  "device_words": 4,
+  "read": null,
+  "waited": 20000
+ }
+]

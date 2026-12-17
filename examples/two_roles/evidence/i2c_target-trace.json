@@ -1,0 +1,140 @@
+[
+ {
+  "case": "two chips, write",
+  "controller_khz": 100,
+  "bus": "S A0A 12A 3CA 81A P",
+  "target_status": 2,
+  "controller_status": 2,
+  "shortest_period_clocks": 200
+ },
+ {
+  "case": "two chips, read",
+  "controller_khz": 100,
+  "bus": "S A0A 12A S A1A 96A 69N P",
+  "target_status": 2,
+  "controller_status": 2,
+  "shortest_period_clocks": 200
+ },
+ {
+  "case": "controller model, write",
+  "controller_khz": 100,
+  "bus": "S A0A 12A 00A P",
+  "target_status": 2,
+  "target_words": 125
+ },
+ {
+  "case": "controller model, write",
+  "controller_khz": 100,
+  "bus": "S A0A 12A FFA P",
+  "target_status": 2,
+  "target_words": 125
+ },
+ {
+  "case": "controller model, write",
+  "controller_khz": 100,
+  "bus": "S A0A 12A 80A 01A P",
+  "target_status": 2,
+  "target_words": 125
+ },
+ {
+  "case": "controller model, read",
+  "controller_khz": 100,
+  "bus": "S A0A 12A S A1A 96N P",
+  "target_status": 2,
+  "target_words": 125
+ },
+ {
+  "case": "controller model, read",
+  "controller_khz": 100,
+  "bus": "S A0A 12A S A1A 96A 69N P",
+  "target_status": 2,
+  "target_words": 125
+ },
+ {
+  "case": "controller model, unknown register",
+  "controller_khz": 100,
+  "bus": "S A0A 13N P",
+  "target_status": 3,
+  "target_words": 125
+ },
+ {
+  "case": "controller model, another address, then ours",
+  "controller_khz": 100,
+  "bus": "S 5AN P S A0A 12A S A1A 96A 69N P",
+  "target_status": 2,
+  "target_words": 125
+ },
+ {
+  "case": "two chips, clock held low",
+  "controller_khz": 100,
+  "bus": "S",
+  "target_status": 4,
+  "controller_status": 4,
+  "shortest_period_clocks": 200
+ },
+ {
+  "case": "two chips, write",
+  "controller_khz": 400,
+  "bus": "S A0A 12A 3CA 81A P",
+  "target_status": 2,
+  "controller_status": 2,
+  "shortest_period_clocks": 50
+ },
+ {
+  "case": "two chips, read",
+  "controller_khz": 400,
+  "bus": "S A0A 12A S A1A 96A 69N P",
+  "target_status": 2,
+  "controller_status": 2,
+  "shortest_period_clocks": 50
+ },
+ {
+  "case": "controller model, write",
+  "controller_khz": 400,
+  "bus": "S A0A 12A 00A P",
+  "target_status": 2,
+  "target_words": 134
+ },
+ {
+  "case": "controller model, write",
+  "controller_khz": 400,
+  "bus": "S A0A 12A FFA P",
+  "target_status": 2,
+  "target_words": 134
+ },
+ {
+  "case": "controller model, write",
+  "controller_khz": 400,
+  "bus": "S A0A 12A 80A 01A P",
+  "target_status": 2,
+  "target_words": 134
+ },
+ {
+  "case": "controller model, read",
+  "controller_khz": 400,
+  "bus": "S A0A 12A S A1A 96N P",
+  "target_status": 2,
+  "target_words": 134
+ },
+ {
+  "case": "controller model, read",
+  "controller_khz": 400,
+  "bus": "S A0A 12A S A1A 96A 69N P",
+  "target_status": 2,
+  "target_words": 134
+ },
+ {
+  "case": "controller model, unknown register",
+  "controller_khz": 400,
+  "bus": "S A0A 13N P",
+  "target_status": 3,
+  "target_words": 134
+ },
+ {
+  "case": "controller model, another address, then ours",
+  "controller_khz": 400,
+  "bus": "S 5AN P S A0A 12A S A1A 96A 69N P",
+  "target_status": 2,
+  "target_words": 134
+ }
+]

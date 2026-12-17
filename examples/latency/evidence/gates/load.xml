@@ -1,0 +1,6 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1797454156" />
+    <testcase name="trigger_latency_is_bounded" classname="test_latency" file="/tmp/tmp.B5RytAGbkG/test/test_latency.py" lineno="83" time="1232.9075193405151" sim_time_ns="42011800.0" ratio_time="34075.38630510762" />
+  </testsuite>
+</testsuites>

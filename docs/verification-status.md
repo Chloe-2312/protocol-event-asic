@@ -22,9 +22,37 @@ words through the host SPI pins. Device models check the peripheral pins.
 | I²C controller, 100 and 400 kHz, 1–2 byte register access | 13 successful reads or writes, 5 expected NACK faults and one stuck-clock timeout | [19 cases](evidence/3551ad5/i2c-trace.json) |
 
 These are **45 scenarios inside three tests**. UART RX handles one byte per
-start. The tests do not cover continuous barcode streams or SPI/I²C target
-roles. A successful output means the chip sent a pulse. It does not confirm
+start. These three tests cover the controller side of SPI and I²C. The target
+side is tested separately below. They do not cover continuous barcode streams. A successful output means the chip sent a pulse. It does not confirm
 that a camera captured an image or a pusher moved.
+
+## Additional application simulations
+
+The [seven paper demos](../examples/two_roles/README.md) are separate from
+the 17 release tests. They cover a three-byte UART ID per start on a moving
+line, a reader emulator connected to a second chip instance, and an HX711
+emulator connected to a simulated controller. The host still decides which
+carton to reject. The tests observe the chip's output pins.
+
+Two further demos wire two instances of the chip pin to pin. One runs the
+existing SPI or I²C controller program and the other plays the target. An
+independent controller model repeats the transfers with other data and phases.
+The SPI target exchanges one byte in modes 0–3 at 500 kHz. The I²C target
+serves one register at 100 kHz, and at 400 kHz with clock stretching. It
+ignores other addresses, refuses unknown registers and can hold SCL low.
+
+A faster SPI target exchanges two bytes per selection at 1 MHz in all four
+modes. It was tested against the controller model only and does not detect an
+aborted byte. A serving I²C target answered eight transfers, from the second
+chip and the model in turn, on one program start. The host read the written
+bytes while the program was running.
+
+The [trigger latency test](../examples/latency/README.md) applies 300 triggers
+between clock edges while the host is silent, stopped or busy. Every accepted
+task with a free output fired 101 to 149 ns after the trigger at 20 MHz.
+
+All of these demos pass on RTL and on the frozen routed netlist with
+identical traces.
 
 ## Verification of post-fabrication programmability
 
@@ -185,5 +213,6 @@ OpenAI Codex helped develop the design, write the HX711 firmware, UART/SPI/I²C 
 reproduction runner, prepare test cases, interpret timing and routing
 reports, debug the GitHub Actions flow and edit the
 documentation. Anthropic's Claude helped revise this verification record and
-the submission checklist. The evidence for each result comes from simulation,
+the submission checklist, wrote the programs and tests in `examples/two_roles`
+and the test in `examples/latency`, and helped draft the paper. The evidence for each result comes from simulation,
 synthesis or the physical design reports.

@@ -21,6 +21,10 @@ MODELS = {
 NETLIST_SHA = "e46498dc55548b904e1baac63c2aa8af88617609660132b1d394bbcd81c180de"
 EVIDENCE = ROOT / "docs/evidence/3551ad5"
 ORIGINAL = ["test_event", "test_timing_benchmark", "test_chain_pins", "test_batch_pins", "test_overlap"]
+TARGETS = ("spi_target", "i2c_target", "spi_fast", "i2c_serve")
+DEMOS = ("line", "bench", "scale", *TARGETS)
+TWO_CHIPS = ("bench", *TARGETS)
+DEMO_DIR = ROOT / "examples/two_roles"
 
 
 def checked(data, expected, name):
@@ -50,20 +54,30 @@ def gate_inputs(args, work):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("mode", choices=["rtl", "gates"])
-    ap.add_argument("--suite", choices=["original", "hx711", "protocols", "full"], default="full")
+    ap.add_argument("--suite", choices=["original", "hx711", "protocols", "full", "two-roles", *DEMOS],
+                    default="full", help="full runs the release regression. two-roles runs all seven paper demos.")
     ap.add_argument("--netlist", type=Path, default=EVIDENCE / "tt_um_chloe2312_event_control.v.gz")
     ap.add_argument("--pdk", type=Path, default=ROOT / ".cache/pdk")
     ap.add_argument("--fetch-models", action="store_true", help="Fetch missing pinned IHP models")
     args = ap.parse_args()
-    modules = ORIGINAL.copy() if args.suite in ("original", "full") else []
+    suites = DEMOS if args.suite == "two-roles" else (args.suite,)
+    for suite in suites:
+        run_suite(args, suite)
+
+
+def run_suite(args, suite):
+    modules = ORIGINAL.copy() if suite in ("original", "full") else []
     count = 13 if modules else 0
-    if args.suite in ("hx711", "full"):
+    if suite in ("hx711", "full"):
         modules.append("test_hx711")
         count += 1
-    if args.suite in ("protocols", "full"):
+    if suite in ("protocols", "full"):
         modules.append("test_protocols")
         count += 3
-    output = ROOT / "output" / "release-checks" / f"{args.mode}-{args.suite}"
+    if suite in DEMOS:
+        modules = [f"test_{suite}"]
+        count = 1
+    output = ROOT / "output" / "release-checks" / f"{args.mode}-{suite}"
     output.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="pin-check-") as tmp:
         repo = Path(tmp)
@@ -82,13 +96,26 @@ def main():
         if "test_protocols" in modules:
             for name in ("test_protocols.py", "programs.py"):
                 shutil.copy2(ROOT / "examples/protocols" / name, work)
+        if suite in DEMOS:
+            for name in ("role_programs.py", f"test_{suite}.py", "tb_pair.v"):
+                shutil.copy2(DEMO_DIR / name, work)
+            if suite in TARGETS:
+                for name in ("bus_targets.py", "target_bench.py", "i2c_bus.py"):
+                    shutil.copy2(DEMO_DIR / name, work)
+                shutil.copy2(ROOT / "examples/protocols/programs.py", work)
         flags = ["COCOTB_TEST_MODULES=" + ",".join(modules), "COCOTB_TEST_FILTER=", "TEST_DEPTH=4"]
+        top_file = "tb_event.v"
+        if suite in TWO_CHIPS:
+            top_file = "tb_pair.v"
+            flags += ["TOPLEVEL=tb_pair", "TESTBENCH=" + top_file]
+            if args.mode == "rtl":
+                flags.append("COMPILE_ARGS=-DSIM -DFUNCTIONAL -I$(SRC_DIR)")
         if args.mode == "gates":
             gate_inputs(args, work)
             # The project netlist has no pad ring. Only the UDP and standard cells
             # are required in addition to the repository's behavioural SRAM.
             flags += ["GATES=yes", "VERILOG_SOURCES=$(SRAM_MODEL) " +
-                      " ".join("$(PWD)/" + f for f in [*MODELS, "gate_level_netlist.v", "tb_event.v"])]
+                      " ".join("$(PWD)/" + f for f in [*MODELS, "gate_level_netlist.v", top_file])]
         env = os.environ.copy()
         env.setdefault("UV_CACHE_DIR", str(ROOT / ".cache/uv"))
         subprocess.run(["bash", "scripts/test-local.sh", *flags], cwd=repo, check=True, env=env)
@@ -96,6 +123,11 @@ def main():
         if len(cases) != count:
             raise SystemExit(f"Expected {count} tests, got {len(cases)}")
         expected = set()
+        if suite in DEMOS:
+            trace = f"{suite}-trace.json"
+            if (work / trace).read_bytes() != (DEMO_DIR / "evidence" / trace).read_bytes():
+                raise SystemExit(f"{args.mode} {suite} trace differs from the archived result")
+            expected.add(suite)
         if "test_event" in modules:
             expected.update(("timing", "branch", "batch", "overlap"))
         if "test_hx711" in modules:
@@ -104,7 +136,7 @@ def main():
             expected.update(("uart", "spi", "i2c"))
         for f in [work / "results.xml", *(work / f"{name}-trace.json" for name in sorted(expected))]:
             shutil.copy2(f, output)
-        print(f"{args.mode} {args.suite} passed {count}/{count}. Evidence in {output}")
+        print(f"{args.mode} {suite} passed {count}/{count}. Evidence in {output}")
 
 
 if __name__ == "__main__":
