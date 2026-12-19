@@ -1,0 +1,86 @@
+<testsuites name="gates">
+  <testsuite name="bench" package="all" tests="1">
+    <property name="random_seed" value="1797707386" />
+    <testcase name="rehearse_reader_faults" classname="test_bench" file="examples/two_roles/test_bench.py" lineno="67" time="620.5748302936554" sim_time_ns="25909050.0" ratio_time="41750.08191637399" />
+  </testsuite>
+  <testsuite name="busy" package="all" tests="1">
+    <property name="random_seed" value="1797706912" />
+    <testcase name="trigger_latency_is_bounded" classname="test_latency" file="examples/latency/test_latency.py" lineno="83" time="308.7653021812439" sim_time_ns="38725650.0" ratio_time="125420.99039764582" />
+  </testsuite>
+  <testsuite name="full" package="all" tests="17">
+    <property name="random_seed" value="1797706912" />
+    <testcase name="camera_pulse_meets_the_same_window_during_a_stall" classname="test_event" file="test/test_event.py" lineno="161" time="68.64848709106445" sim_time_ns="7917500.0" ratio_time="115333.93284395589" />
+    <testcase name="scheduled_output_survives_host_traffic_while_i2c_stalls" classname="test_event" file="test/test_event.py" lineno="200" time="37.648212909698486" sim_time_ns="4624800.0" ratio_time="122842.48421280613" />
+    <testcase name="task_slots_keep_results_and_independent_outputs_can_overlap" classname="test_event" file="test/test_event.py" lineno="236" time="12.682461261749268" sim_time_ns="1665450.0" ratio_time="131319.14741368487" />
+    <testcase name="position_capture_and_ready_condition_use_synchronized_inputs" classname="test_event" file="test/test_event.py" lineno="267" time="4.264086008071899" sim_time_ns="528850.0" ratio_time="124024.23379802585" />
+    <testcase name="program_store_accepts_the_full_image_and_runs_a_reloaded_uart" classname="test_event" file="test/test_event.py" lineno="297" time="70.88919711112976" sim_time_ns="8797100.0" ratio_time="124096.48237670385" />
+    <testcase name="reprogrammed_engine_exchanges_a_byte_with_an_spi_peer" classname="test_event" file="test/test_event.py" lineno="330" time="8.298464059829712" sim_time_ns="1018800.0" ratio_time="122769.70685836846" />
+    <testcase name="replay_timing_workloads" classname="test_timing_benchmark" file="test/test_timing_benchmark.py" lineno="125" time="151.26630210876465" sim_time_ns="18533649.999999996" ratio_time="122523.32305098455" />
+    <testcase name="reserve_and_release" classname="test_chain_pins" file="test/test_chain_pins.py" lineno="30" time="6.352796792984009" sim_time_ns="392700.0" ratio_time="61815.29376694302" />
+    <testcase name="invalid_links_and_safe_reuse" classname="test_chain_pins" file="test/test_chain_pins.py" lineno="48" time="8.894429206848145" sim_time_ns="582400.0" ratio_time="65479.18775401451" />
+    <testcase name="branch_histories" classname="test_chain_pins" file="test/test_chain_pins.py" lineno="71" time="124.51146483421326" sim_time_ns="7620000.0" ratio_time="61199.18362655209" />
+    <testcase name="compare_rearming" classname="test_batch_pins" file="test/test_batch_pins.py" lineno="78" time="34.608882904052734" sim_time_ns="1741200.0" ratio_time="50310.78306766451" />
+    <testcase name="history_and_interlocks" classname="test_batch_pins" file="test/test_batch_pins.py" lineno="88" time="10.094727039337158" sim_time_ns="603050.0" ratio_time="59739.10910617327" />
+    <testcase name="overlap" classname="test_overlap" file="test/test_overlap.py" lineno="12" time="132.4869728088379" sim_time_ns="7948800.0" ratio_time="59996.84219118753" />
+    <testcase name="read_scale_without_changing_hardware" classname="test_hx711" file="examples/hx711/test_hx711.py" lineno="72" time="140.50192189216614" sim_time_ns="13752350.0" ratio_time="97880.15576438018" />
+    <testcase name="receive_uart_frames" classname="test_protocols" file="examples/protocols/test_protocols.py" lineno="88" time="78.80502986907959" sim_time_ns="6318900.0" ratio_time="80183.96808551076" />
+    <testcase name="exchange_all_spi_modes" classname="test_protocols" file="examples/protocols/test_protocols.py" lineno="150" time="67.95913696289062" sim_time_ns="5267500.0" ratio_time="77509.81303479974" />
+    <testcase name="read_write_i2c_registers" classname="test_protocols" file="examples/protocols/test_protocols.py" lineno="271" time="604.5344789028168" sim_time_ns="44264150.0" ratio_time="73220.22406453309" />
+  </testsuite>
+  <testsuite name="i2c_serve" package="all" tests="1">
+    <property name="random_seed" value="1797707527" />
+    <testcase name="i2c_serve" classname="test_i2c_serve" file="examples/two_roles/test_i2c_serve.py" lineno="12" time="1403.6294100284576" sim_time_ns="50562400.0" ratio_time="36022.61368901844" />
+  </testsuite>
+  <testsuite name="i2c_target" package="all" tests="1">
+    <property name="random_seed" value="1797708011" />
+    <testcase name="i2c_target" classname="test_i2c_target" file="examples/two_roles/test_i2c_target.py" lineno="14" time="1091.4596979618073" sim_time_ns="43194950.0" ratio_time="39575.396215418936" />
+  </testsuite>
+  <testsuite name="line" package="all" tests="1">
+    <property name="random_seed" value="1797707225" />
+    <testcase name="follow_box_a" classname="test_line" file="examples/two_roles/test_line.py" lineno="61" time="294.25782585144043" sim_time_ns="28854200.0" ratio_time="98057.54499989879" />
+  </testsuite>
+  <testsuite name="load" package="all" tests="1">
+    <property name="random_seed" value="1797706912" />
+    <testcase name="trigger_latency_is_bounded" classname="test_latency" file="examples/latency/test_latency.py" lineno="83" time="362.0019967556" sim_time_ns="42011800.0" ratio_time="116054.05599009337" />
+  </testsuite>
+  <testsuite name="multi" package="all" tests="7">
+    <property name="random_seed" value="1797706912" />
+    <testcase name="selection_and_pin_ownership" classname="test_multi" file="examples/multi_engine/test_multi.py" lineno="37" time="29.687018394470215" sim_time_ns="2430875.0" ratio_time="81883.4336173281" />
+    <testcase name="extended_instructions" classname="test_multi" file="examples/multi_engine/test_multi.py" lineno="66" time="63.36944007873535" sim_time_ns="8460375.0" ratio_time="133508.7542116222" />
+    <testcase name="host_shares_memory_with_a_busy_program" classname="test_multi" file="examples/multi_engine/test_multi.py" lineno="116" time="89.89027094841003" sim_time_ns="8217475.0" ratio_time="91416.7341281704" />
+    <testcase name="one_image_drives_four_uarts" classname="test_multi" file="examples/multi_engine/test_multi.py" lineno="143" time="162.92579197883606" sim_time_ns="18951875.0" ratio_time="116322.12904916758" />
+    <testcase name="i2c_memory_serves_long_transfers" classname="test_multi" file="examples/multi_engine/test_multi.py" lineno="168" time="312.76202487945557" sim_time_ns="32437049.999999993" ratio_time="103711.59993769016" />
+    <testcase name="four_protocols_and_a_gateway" classname="test_multi" file="examples/multi_engine/test_multi.py" lineno="222" time="99.45293712615967" sim_time_ns="9581675.0" ratio_time="96343.8112224408" />
+    <testcase name="recorder_matches_the_wires" classname="test_multi" file="examples/multi_engine/test_multi.py" lineno="243" time="575.2644419670105" sim_time_ns="31308175.0" ratio_time="54423.970466430146" />
+  </testsuite>
+  <testsuite name="multi_latency" package="all" tests="1">
+    <property name="random_seed" value="1797707114" />
+    <testcase name="trigger_latency_with_everything_running" classname="test_multi_latency" file="examples/multi_engine/test_multi_latency.py" lineno="84" time="1283.4182600975037" sim_time_ns="93765225.0" ratio_time="73058.9768863632" />
+  </testsuite>
+  <testsuite name="scale" package="all" tests="1">
+    <property name="random_seed" value="1797707278" />
+    <testcase name="rehearse_scale_faults" classname="test_scale" file="examples/two_roles/test_scale.py" lineno="10" time="100.91139197349548" sim_time_ns="12409850.0" ratio_time="122977.69119327444" />
+  </testsuite>
+  <testsuite name="shift" package="all" tests="3">
+    <property name="random_seed" value="1797706912" />
+    <testcase name="controller_all_modes" classname="test_shift" file="examples/multi_engine/test_shift.py" lineno="55" time="252.56700801849365" sim_time_ns="29827300.0" ratio_time="118096.58052335941" />
+    <testcase name="target_memory_speed" classname="test_shift" file="examples/multi_engine/test_shift.py" lineno="122" time="455.6783170700073" sim_time_ns="48505700.0" ratio_time="106447.24179963103" />
+    <testcase name="one_chip_plays_both_ends" classname="test_shift" file="examples/multi_engine/test_shift.py" lineno="174" time="376.7002058029175" sim_time_ns="26555700.0" ratio_time="70495.58134272283" />
+  </testsuite>
+  <testsuite name="smoke" package="all" tests="5">
+    <property name="random_seed" value="1797706912" />
+    <testcase name="gate_camera_stall" classname="test_gate_smoke" file="test/test_gate_smoke.py" lineno="35" time="68.40575194358826" sim_time_ns="7917500.0" ratio_time="115743.19081426479" />
+    <testcase name="gate_host_traffic_stall" classname="test_gate_smoke" file="test/test_gate_smoke.py" lineno="40" time="36.949512004852295" sim_time_ns="4624800.0" ratio_time="125165.38782413854" />
+    <testcase name="gate_four_slots_and_both_outputs" classname="test_gate_smoke" file="test/test_gate_smoke.py" lineno="45" time="12.503144979476929" sim_time_ns="1665450.0" ratio_time="133202.4864731013" />
+    <testcase name="gate_program_reload" classname="test_gate_smoke" file="test/test_gate_smoke.py" lineno="50" time="71.62813591957092" sim_time_ns="8797099.999999998" ratio_time="122816.2632890237" />
+    <testcase name="gate_spi_peer" classname="test_gate_smoke" file="test/test_gate_smoke.py" lineno="55" time="8.48671293258667" sim_time_ns="1018800.0" ratio_time="120046.47831177193" />
+  </testsuite>
+  <testsuite name="spi_fast" package="all" tests="1">
+    <property name="random_seed" value="1797708019" />
+    <testcase name="spi_fast" classname="test_spi_fast" file="examples/two_roles/test_spi_fast.py" lineno="36" time="1147.6763889789581" sim_time_ns="49627500.0" ratio_time="43241.71907392083" />
+  </testsuite>
+  <testsuite name="spi_target" package="all" tests="1">
+    <property name="random_seed" value="1797708259" />
+    <testcase name="spi_target" classname="test_spi_target" file="examples/two_roles/test_spi_target.py" lineno="35" time="836.2567789554596" sim_time_ns="36728750.0" ratio_time="43920.42124415022" />
+  </testsuite>
+</testsuites>

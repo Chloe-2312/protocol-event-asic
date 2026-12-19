@@ -1,0 +1,1806 @@
+[
+  {
+    "workload": "ordered_steady",
+    "asic": {
+      "on_time": 4,
+      "misses": 0,
+      "unexpected": 0,
+      "max_latency_ns": 100,
+      "over_250_ns": 0
+    },
+    "pio": {
+      "ordered_dma_120": {
+        "phases": 50,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 33.16666666666674
+      },
+      "full_lookahead_120": {
+        "phases": 50,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 33.16666666666674
+      },
+      "ordered_dma_150": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 26.5
+      },
+      "full_lookahead_150": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 26.5
+      },
+      "cpu_150_busy_0_service_0": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 26.5
+      },
+      "cpu_150_busy_0_service_100": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 126.5
+      },
+      "cpu_150_busy_0_service_500": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 4,
+        "max_latency_ns": 526.5
+      },
+      "cpu_150_busy_250_service_0": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 1,
+        "max_latency_ns": 263.1666666666667
+      },
+      "cpu_150_busy_250_service_100": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 1,
+        "max_latency_ns": 363.1666666666667
+      },
+      "cpu_150_busy_250_service_500": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 4,
+        "max_latency_ns": 763.1666666666666
+      },
+      "cpu_150_busy_500_service_0": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 1,
+        "max_latency_ns": 513.1666666666666
+      },
+      "cpu_150_busy_500_service_100": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 1,
+        "max_latency_ns": 613.1666666666666
+      },
+      "cpu_150_busy_500_service_500": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 4,
+        "max_latency_ns": 1013.1666666666666
+      },
+      "cpu_150_busy_1000_service_0": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 1,
+        "max_latency_ns": 1013.1666666666666
+      },
+      "cpu_150_busy_1000_service_100": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 1,
+        "max_latency_ns": 1113.1666666666667
+      },
+      "cpu_150_busy_1000_service_500": {
+        "phases": 40,
+        "on_time_min": 3,
+        "misses_max": 1,
+        "unexpected_max": 0,
+        "over_250_ns_max": 3,
+        "max_latency_ns": 526.5
+      },
+      "cpu_150_busy_2000_service_0": {
+        "phases": 40,
+        "on_time_min": 3,
+        "misses_max": 1,
+        "unexpected_max": 0,
+        "over_250_ns_max": 1,
+        "max_latency_ns": 813.1666666666667
+      },
+      "cpu_150_busy_2000_service_100": {
+        "phases": 40,
+        "on_time_min": 3,
+        "misses_max": 1,
+        "unexpected_max": 0,
+        "over_250_ns_max": 1,
+        "max_latency_ns": 913.1666666666665
+      },
+      "cpu_150_busy_2000_service_500": {
+        "phases": 40,
+        "on_time_min": 2,
+        "misses_max": 2,
+        "unexpected_max": 0,
+        "over_250_ns_max": 2,
+        "max_latency_ns": 526.5
+      }
+    }
+  },
+  {
+    "workload": "variable_speed_dual_output",
+    "asic": {
+      "on_time": 4,
+      "misses": 0,
+      "unexpected": 0,
+      "max_latency_ns": 100,
+      "over_250_ns": 0
+    },
+    "pio": {
+      "ordered_dma_120": {
+        "phases": 50,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 33.166666666666686
+      },
+      "full_lookahead_120": {
+        "phases": 50,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 33.166666666666686
+      },
+      "ordered_dma_150": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 26.5
+      },
+      "full_lookahead_150": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 26.5
+      },
+      "cpu_150_busy_0_service_0": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 26.5
+      },
+      "cpu_150_busy_0_service_100": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 126.5
+      },
+      "cpu_150_busy_0_service_500": {
+        "phases": 40,
+        "on_time_min": 2,
+        "misses_max": 2,
+        "unexpected_max": 0,
+        "over_250_ns_max": 2,
+        "max_latency_ns": 526.5
+      },
+      "cpu_150_busy_250_service_0": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 2,
+        "max_latency_ns": 263.1666666666667
+      },
+      "cpu_150_busy_250_service_100": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 3,
+        "max_latency_ns": 363.1666666666667
+      },
+      "cpu_150_busy_250_service_500": {
+        "phases": 40,
+        "on_time_min": 2,
+        "misses_max": 2,
+        "unexpected_max": 0,
+        "over_250_ns_max": 2,
+        "max_latency_ns": 526.5
+      },
+      "cpu_150_busy_500_service_0": {
+        "phases": 40,
+        "on_time_min": 2,
+        "misses_max": 2,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 113.16666666666663
+      },
+      "cpu_150_busy_500_service_100": {
+        "phases": 40,
+        "on_time_min": 2,
+        "misses_max": 2,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 213.16666666666663
+      },
+      "cpu_150_busy_500_service_500": {
+        "phases": 40,
+        "on_time_min": 2,
+        "misses_max": 2,
+        "unexpected_max": 0,
+        "over_250_ns_max": 2,
+        "max_latency_ns": 613.1666666666666
+      },
+      "cpu_150_busy_1000_service_0": {
+        "phases": 40,
+        "on_time_min": 2,
+        "misses_max": 2,
+        "unexpected_max": 0,
+        "over_250_ns_max": 2,
+        "max_latency_ns": 613.1666666666666
+      },
+      "cpu_150_busy_1000_service_100": {
+        "phases": 40,
+        "on_time_min": 2,
+        "misses_max": 2,
+        "unexpected_max": 0,
+        "over_250_ns_max": 2,
+        "max_latency_ns": 713.1666666666667
+      },
+      "cpu_150_busy_1000_service_500": {
+        "phases": 40,
+        "on_time_min": 0,
+        "misses_max": 4,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": null
+      },
+      "cpu_150_busy_2000_service_0": {
+        "phases": 40,
+        "on_time_min": 0,
+        "misses_max": 4,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": null
+      },
+      "cpu_150_busy_2000_service_100": {
+        "phases": 40,
+        "on_time_min": 0,
+        "misses_max": 4,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": null
+      },
+      "cpu_150_busy_2000_service_500": {
+        "phases": 40,
+        "on_time_min": 0,
+        "misses_max": 4,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": null
+      }
+    }
+  },
+  {
+    "workload": "ready_already_high",
+    "asic": {
+      "on_time": 3,
+      "misses": 0,
+      "unexpected": 0,
+      "max_latency_ns": 100,
+      "over_250_ns": 0
+    },
+    "pio": {
+      "ordered_dma_120": {
+        "phases": 50,
+        "on_time_min": 3,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 33.16666666666674
+      },
+      "full_lookahead_120": {
+        "phases": 50,
+        "on_time_min": 3,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 33.16666666666674
+      },
+      "ordered_dma_150": {
+        "phases": 40,
+        "on_time_min": 3,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 26.5
+      },
+      "full_lookahead_150": {
+        "phases": 40,
+        "on_time_min": 3,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 26.5
+      },
+      "cpu_150_busy_0_service_0": {
+        "phases": 40,
+        "on_time_min": 3,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 26.5
+      },
+      "cpu_150_busy_0_service_100": {
+        "phases": 40,
+        "on_time_min": 3,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 126.5
+      },
+      "cpu_150_busy_0_service_500": {
+        "phases": 40,
+        "on_time_min": 3,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 3,
+        "max_latency_ns": 526.5
+      },
+      "cpu_150_busy_250_service_0": {
+        "phases": 40,
+        "on_time_min": 3,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 1,
+        "max_latency_ns": 263.16666666666663
+      },
+      "cpu_150_busy_250_service_100": {
+        "phases": 40,
+        "on_time_min": 3,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 1,
+        "max_latency_ns": 363.16666666666663
+      },
+      "cpu_150_busy_250_service_500": {
+        "phases": 40,
+        "on_time_min": 3,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 3,
+        "max_latency_ns": 763.1666666666666
+      },
+      "cpu_150_busy_500_service_0": {
+        "phases": 40,
+        "on_time_min": 3,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 1,
+        "max_latency_ns": 513.1666666666666
+      },
+      "cpu_150_busy_500_service_100": {
+        "phases": 40,
+        "on_time_min": 3,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 1,
+        "max_latency_ns": 613.1666666666666
+      },
+      "cpu_150_busy_500_service_500": {
+        "phases": 40,
+        "on_time_min": 3,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 3,
+        "max_latency_ns": 1013.1666666666667
+      },
+      "cpu_150_busy_1000_service_0": {
+        "phases": 40,
+        "on_time_min": 3,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 1,
+        "max_latency_ns": 1013.1666666666667
+      },
+      "cpu_150_busy_1000_service_100": {
+        "phases": 40,
+        "on_time_min": 3,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 2,
+        "max_latency_ns": 1113.1666666666667
+      },
+      "cpu_150_busy_1000_service_500": {
+        "phases": 40,
+        "on_time_min": 3,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 3,
+        "max_latency_ns": 1513.1666666666667
+      },
+      "cpu_150_busy_2000_service_0": {
+        "phases": 40,
+        "on_time_min": 1,
+        "misses_max": 2,
+        "unexpected_max": 1,
+        "over_250_ns_max": 1,
+        "max_latency_ns": 2013.1666666666665
+      },
+      "cpu_150_busy_2000_service_100": {
+        "phases": 40,
+        "on_time_min": 1,
+        "misses_max": 2,
+        "unexpected_max": 0,
+        "over_250_ns_max": 1,
+        "max_latency_ns": 2113.1666666666665
+      },
+      "cpu_150_busy_2000_service_500": {
+        "phases": 40,
+        "on_time_min": 1,
+        "misses_max": 2,
+        "unexpected_max": 0,
+        "over_250_ns_max": 1,
+        "max_latency_ns": 2513.1666666666665
+      }
+    }
+  },
+  {
+    "workload": "ready_never_asserts",
+    "asic": {
+      "on_time": 2,
+      "misses": 0,
+      "unexpected": 0,
+      "max_latency_ns": 100,
+      "over_250_ns": 0
+    },
+    "pio": {
+      "ordered_dma_120": {
+        "phases": 50,
+        "on_time_min": 1,
+        "misses_max": 1,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 33.16666666666674
+      },
+      "full_lookahead_120": {
+        "phases": 50,
+        "on_time_min": 2,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 33.16666666666674
+      },
+      "ordered_dma_150": {
+        "phases": 40,
+        "on_time_min": 1,
+        "misses_max": 1,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 26.5
+      },
+      "full_lookahead_150": {
+        "phases": 40,
+        "on_time_min": 2,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 26.5
+      },
+      "cpu_150_busy_0_service_0": {
+        "phases": 40,
+        "on_time_min": 2,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 26.5
+      },
+      "cpu_150_busy_0_service_100": {
+        "phases": 40,
+        "on_time_min": 2,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 126.5
+      },
+      "cpu_150_busy_0_service_500": {
+        "phases": 40,
+        "on_time_min": 2,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 2,
+        "max_latency_ns": 526.5
+      },
+      "cpu_150_busy_250_service_0": {
+        "phases": 40,
+        "on_time_min": 2,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 26.5
+      },
+      "cpu_150_busy_250_service_100": {
+        "phases": 40,
+        "on_time_min": 2,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 126.5
+      },
+      "cpu_150_busy_250_service_500": {
+        "phases": 40,
+        "on_time_min": 2,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 2,
+        "max_latency_ns": 526.5
+      },
+      "cpu_150_busy_500_service_0": {
+        "phases": 40,
+        "on_time_min": 2,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 26.5
+      },
+      "cpu_150_busy_500_service_100": {
+        "phases": 40,
+        "on_time_min": 2,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 126.5
+      },
+      "cpu_150_busy_500_service_500": {
+        "phases": 40,
+        "on_time_min": 2,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 2,
+        "max_latency_ns": 526.5
+      },
+      "cpu_150_busy_1000_service_0": {
+        "phases": 40,
+        "on_time_min": 2,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 26.5
+      },
+      "cpu_150_busy_1000_service_100": {
+        "phases": 40,
+        "on_time_min": 2,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 126.5
+      },
+      "cpu_150_busy_1000_service_500": {
+        "phases": 40,
+        "on_time_min": 2,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 2,
+        "max_latency_ns": 526.5
+      },
+      "cpu_150_busy_2000_service_0": {
+        "phases": 40,
+        "on_time_min": 0,
+        "misses_max": 2,
+        "unexpected_max": 2,
+        "over_250_ns_max": 0,
+        "max_latency_ns": null
+      },
+      "cpu_150_busy_2000_service_100": {
+        "phases": 40,
+        "on_time_min": 0,
+        "misses_max": 2,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": null
+      },
+      "cpu_150_busy_2000_service_500": {
+        "phases": 40,
+        "on_time_min": 0,
+        "misses_max": 2,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": null
+      }
+    }
+  },
+  {
+    "workload": "ready_arrives_late",
+    "asic": {
+      "on_time": 3,
+      "misses": 0,
+      "unexpected": 0,
+      "max_latency_ns": 100,
+      "over_250_ns": 0
+    },
+    "pio": {
+      "ordered_dma_120": {
+        "phases": 50,
+        "on_time_min": 2,
+        "misses_max": 1,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 33.16666666666674
+      },
+      "full_lookahead_120": {
+        "phases": 50,
+        "on_time_min": 3,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 33.16666666666674
+      },
+      "ordered_dma_150": {
+        "phases": 40,
+        "on_time_min": 2,
+        "misses_max": 1,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 26.5
+      },
+      "full_lookahead_150": {
+        "phases": 40,
+        "on_time_min": 3,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 26.5
+      },
+      "cpu_150_busy_0_service_0": {
+        "phases": 40,
+        "on_time_min": 3,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 26.5
+      },
+      "cpu_150_busy_0_service_100": {
+        "phases": 40,
+        "on_time_min": 3,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 126.5
+      },
+      "cpu_150_busy_0_service_500": {
+        "phases": 40,
+        "on_time_min": 3,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 3,
+        "max_latency_ns": 526.5
+      },
+      "cpu_150_busy_250_service_0": {
+        "phases": 40,
+        "on_time_min": 3,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 26.5
+      },
+      "cpu_150_busy_250_service_100": {
+        "phases": 40,
+        "on_time_min": 3,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 126.5
+      },
+      "cpu_150_busy_250_service_500": {
+        "phases": 40,
+        "on_time_min": 3,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 3,
+        "max_latency_ns": 526.5
+      },
+      "cpu_150_busy_500_service_0": {
+        "phases": 40,
+        "on_time_min": 3,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 26.5
+      },
+      "cpu_150_busy_500_service_100": {
+        "phases": 40,
+        "on_time_min": 3,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 126.5
+      },
+      "cpu_150_busy_500_service_500": {
+        "phases": 40,
+        "on_time_min": 3,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 3,
+        "max_latency_ns": 526.5
+      },
+      "cpu_150_busy_1000_service_0": {
+        "phases": 40,
+        "on_time_min": 3,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 26.5
+      },
+      "cpu_150_busy_1000_service_100": {
+        "phases": 40,
+        "on_time_min": 3,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 126.5
+      },
+      "cpu_150_busy_1000_service_500": {
+        "phases": 40,
+        "on_time_min": 3,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 3,
+        "max_latency_ns": 526.5
+      },
+      "cpu_150_busy_2000_service_0": {
+        "phases": 40,
+        "on_time_min": 1,
+        "misses_max": 2,
+        "unexpected_max": 2,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 26.5
+      },
+      "cpu_150_busy_2000_service_100": {
+        "phases": 40,
+        "on_time_min": 1,
+        "misses_max": 2,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 126.5
+      },
+      "cpu_150_busy_2000_service_500": {
+        "phases": 40,
+        "on_time_min": 1,
+        "misses_max": 2,
+        "unexpected_max": 0,
+        "over_250_ns_max": 1,
+        "max_latency_ns": 526.5
+      }
+    }
+  },
+  {
+    "workload": "same_output_conflict",
+    "asic": {
+      "on_time": 2,
+      "misses": 0,
+      "unexpected": 0,
+      "max_latency_ns": 100,
+      "over_250_ns": 0
+    },
+    "pio": {
+      "ordered_dma_120": {
+        "phases": 50,
+        "on_time_min": 2,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 33.166666666666686
+      },
+      "full_lookahead_120": {
+        "phases": 50,
+        "on_time_min": 2,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 33.166666666666686
+      },
+      "ordered_dma_150": {
+        "phases": 40,
+        "on_time_min": 2,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 26.5
+      },
+      "full_lookahead_150": {
+        "phases": 40,
+        "on_time_min": 2,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 26.5
+      },
+      "cpu_150_busy_0_service_0": {
+        "phases": 40,
+        "on_time_min": 2,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 26.5
+      },
+      "cpu_150_busy_0_service_100": {
+        "phases": 40,
+        "on_time_min": 2,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 126.5
+      },
+      "cpu_150_busy_0_service_500": {
+        "phases": 40,
+        "on_time_min": 0,
+        "misses_max": 2,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": null
+      },
+      "cpu_150_busy_250_service_0": {
+        "phases": 40,
+        "on_time_min": 2,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 1,
+        "max_latency_ns": 263.1666666666667
+      },
+      "cpu_150_busy_250_service_100": {
+        "phases": 40,
+        "on_time_min": 2,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 1,
+        "max_latency_ns": 363.1666666666667
+      },
+      "cpu_150_busy_250_service_500": {
+        "phases": 40,
+        "on_time_min": 0,
+        "misses_max": 2,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": null
+      },
+      "cpu_150_busy_500_service_0": {
+        "phases": 40,
+        "on_time_min": 1,
+        "misses_max": 1,
+        "unexpected_max": 1,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 113.16666666666663
+      },
+      "cpu_150_busy_500_service_100": {
+        "phases": 40,
+        "on_time_min": 1,
+        "misses_max": 1,
+        "unexpected_max": 1,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 213.16666666666663
+      },
+      "cpu_150_busy_500_service_500": {
+        "phases": 40,
+        "on_time_min": 0,
+        "misses_max": 2,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": null
+      },
+      "cpu_150_busy_1000_service_0": {
+        "phases": 40,
+        "on_time_min": 0,
+        "misses_max": 2,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": null
+      },
+      "cpu_150_busy_1000_service_100": {
+        "phases": 40,
+        "on_time_min": 0,
+        "misses_max": 2,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": null
+      },
+      "cpu_150_busy_1000_service_500": {
+        "phases": 40,
+        "on_time_min": 0,
+        "misses_max": 2,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": null
+      },
+      "cpu_150_busy_2000_service_0": {
+        "phases": 40,
+        "on_time_min": 0,
+        "misses_max": 2,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": null
+      },
+      "cpu_150_busy_2000_service_100": {
+        "phases": 40,
+        "on_time_min": 0,
+        "misses_max": 2,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": null
+      },
+      "cpu_150_busy_2000_service_500": {
+        "phases": 40,
+        "on_time_min": 0,
+        "misses_max": 2,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": null
+      }
+    }
+  },
+  {
+    "workload": "same_output_retry",
+    "asic": {
+      "on_time": 3,
+      "misses": 0,
+      "unexpected": 0,
+      "max_latency_ns": 600,
+      "over_250_ns": 1
+    },
+    "pio": {
+      "ordered_dma_120": {
+        "phases": 50,
+        "on_time_min": 3,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 1,
+        "max_latency_ns": 491.5
+      },
+      "full_lookahead_120": {
+        "phases": 50,
+        "on_time_min": 3,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 1,
+        "max_latency_ns": 491.5
+      },
+      "ordered_dma_150": {
+        "phases": 40,
+        "on_time_min": 3,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 1,
+        "max_latency_ns": 486.5
+      },
+      "full_lookahead_150": {
+        "phases": 40,
+        "on_time_min": 3,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 1,
+        "max_latency_ns": 486.5
+      },
+      "cpu_150_busy_0_service_0": {
+        "phases": 40,
+        "on_time_min": 3,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 1,
+        "max_latency_ns": 486.5
+      },
+      "cpu_150_busy_0_service_100": {
+        "phases": 40,
+        "on_time_min": 3,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 1,
+        "max_latency_ns": 586.5
+      },
+      "cpu_150_busy_0_service_500": {
+        "phases": 40,
+        "on_time_min": 2,
+        "misses_max": 1,
+        "unexpected_max": 0,
+        "over_250_ns_max": 2,
+        "max_latency_ns": 526.5
+      },
+      "cpu_150_busy_250_service_0": {
+        "phases": 40,
+        "on_time_min": 3,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 2,
+        "max_latency_ns": 723.1666666666667
+      },
+      "cpu_150_busy_250_service_100": {
+        "phases": 40,
+        "on_time_min": 3,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 2,
+        "max_latency_ns": 823.1666666666667
+      },
+      "cpu_150_busy_250_service_500": {
+        "phases": 40,
+        "on_time_min": 2,
+        "misses_max": 1,
+        "unexpected_max": 0,
+        "over_250_ns_max": 2,
+        "max_latency_ns": 526.5
+      },
+      "cpu_150_busy_500_service_0": {
+        "phases": 40,
+        "on_time_min": 2,
+        "misses_max": 1,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 113.16666666666663
+      },
+      "cpu_150_busy_500_service_100": {
+        "phases": 40,
+        "on_time_min": 2,
+        "misses_max": 1,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 213.16666666666663
+      },
+      "cpu_150_busy_500_service_500": {
+        "phases": 40,
+        "on_time_min": 2,
+        "misses_max": 1,
+        "unexpected_max": 0,
+        "over_250_ns_max": 2,
+        "max_latency_ns": 613.1666666666666
+      },
+      "cpu_150_busy_1000_service_0": {
+        "phases": 40,
+        "on_time_min": 2,
+        "misses_max": 1,
+        "unexpected_max": 0,
+        "over_250_ns_max": 2,
+        "max_latency_ns": 613.1666666666666
+      },
+      "cpu_150_busy_1000_service_100": {
+        "phases": 40,
+        "on_time_min": 2,
+        "misses_max": 1,
+        "unexpected_max": 0,
+        "over_250_ns_max": 2,
+        "max_latency_ns": 713.1666666666667
+      },
+      "cpu_150_busy_1000_service_500": {
+        "phases": 40,
+        "on_time_min": 1,
+        "misses_max": 2,
+        "unexpected_max": 0,
+        "over_250_ns_max": 1,
+        "max_latency_ns": 1113.1666666666667
+      },
+      "cpu_150_busy_2000_service_0": {
+        "phases": 40,
+        "on_time_min": 0,
+        "misses_max": 3,
+        "unexpected_max": 1,
+        "over_250_ns_max": 0,
+        "max_latency_ns": null
+      },
+      "cpu_150_busy_2000_service_100": {
+        "phases": 40,
+        "on_time_min": 0,
+        "misses_max": 3,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": null
+      },
+      "cpu_150_busy_2000_service_500": {
+        "phases": 40,
+        "on_time_min": 0,
+        "misses_max": 3,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": null
+      }
+    }
+  },
+  {
+    "workload": "four_due_two_outputs",
+    "asic": {
+      "on_time": 4,
+      "misses": 0,
+      "unexpected": 0,
+      "max_latency_ns": 450,
+      "over_250_ns": 2
+    },
+    "pio": {
+      "ordered_dma_120": {
+        "phases": 50,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 2,
+        "max_latency_ns": 341.5
+      },
+      "full_lookahead_120": {
+        "phases": 50,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 2,
+        "max_latency_ns": 341.5
+      },
+      "ordered_dma_150": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 2,
+        "max_latency_ns": 333.1666666666667
+      },
+      "full_lookahead_150": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 2,
+        "max_latency_ns": 333.1666666666667
+      },
+      "cpu_150_busy_0_service_0": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 2,
+        "max_latency_ns": 333.1666666666667
+      },
+      "cpu_150_busy_0_service_100": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 2,
+        "max_latency_ns": 433.1666666666667
+      },
+      "cpu_150_busy_0_service_500": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 4,
+        "max_latency_ns": 833.1666666666666
+      },
+      "cpu_150_busy_250_service_0": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 4,
+        "max_latency_ns": 569.8333333333334
+      },
+      "cpu_150_busy_250_service_100": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 4,
+        "max_latency_ns": 669.8333333333334
+      },
+      "cpu_150_busy_250_service_500": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 4,
+        "max_latency_ns": 1069.8333333333333
+      },
+      "cpu_150_busy_500_service_0": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 4,
+        "max_latency_ns": 819.8333333333334
+      },
+      "cpu_150_busy_500_service_100": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 4,
+        "max_latency_ns": 919.8333333333334
+      },
+      "cpu_150_busy_500_service_500": {
+        "phases": 40,
+        "on_time_min": 2,
+        "misses_max": 2,
+        "unexpected_max": 0,
+        "over_250_ns_max": 2,
+        "max_latency_ns": 1013.1666666666666
+      },
+      "cpu_150_busy_1000_service_0": {
+        "phases": 40,
+        "on_time_min": 2,
+        "misses_max": 2,
+        "unexpected_max": 0,
+        "over_250_ns_max": 2,
+        "max_latency_ns": 1013.1666666666666
+      },
+      "cpu_150_busy_1000_service_100": {
+        "phases": 40,
+        "on_time_min": 2,
+        "misses_max": 2,
+        "unexpected_max": 0,
+        "over_250_ns_max": 2,
+        "max_latency_ns": 1113.1666666666667
+      },
+      "cpu_150_busy_1000_service_500": {
+        "phases": 40,
+        "on_time_min": 0,
+        "misses_max": 4,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": null
+      },
+      "cpu_150_busy_2000_service_0": {
+        "phases": 40,
+        "on_time_min": 0,
+        "misses_max": 4,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": null
+      },
+      "cpu_150_busy_2000_service_100": {
+        "phases": 40,
+        "on_time_min": 0,
+        "misses_max": 4,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": null
+      },
+      "cpu_150_busy_2000_service_500": {
+        "phases": 40,
+        "on_time_min": 0,
+        "misses_max": 4,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": null
+      }
+    }
+  },
+  {
+    "workload": "i2c_normal",
+    "asic": {
+      "on_time": 4,
+      "misses": 0,
+      "unexpected": 0,
+      "max_latency_ns": 100,
+      "over_250_ns": 0
+    },
+    "pio": {
+      "ordered_dma_120": {
+        "phases": 50,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 33.16666666666674
+      },
+      "full_lookahead_120": {
+        "phases": 50,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 33.16666666666674
+      },
+      "ordered_dma_150": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 26.5
+      },
+      "full_lookahead_150": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 26.5
+      },
+      "cpu_150_busy_0_service_0": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 26.5
+      },
+      "cpu_150_busy_0_service_100": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 126.5
+      },
+      "cpu_150_busy_0_service_500": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 4,
+        "max_latency_ns": 526.5
+      },
+      "cpu_150_busy_250_service_0": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 1,
+        "max_latency_ns": 263.1666666666667
+      },
+      "cpu_150_busy_250_service_100": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 1,
+        "max_latency_ns": 363.1666666666667
+      },
+      "cpu_150_busy_250_service_500": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 4,
+        "max_latency_ns": 763.1666666666666
+      },
+      "cpu_150_busy_500_service_0": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 1,
+        "max_latency_ns": 513.1666666666666
+      },
+      "cpu_150_busy_500_service_100": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 1,
+        "max_latency_ns": 613.1666666666666
+      },
+      "cpu_150_busy_500_service_500": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 4,
+        "max_latency_ns": 1013.1666666666666
+      },
+      "cpu_150_busy_1000_service_0": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 1,
+        "max_latency_ns": 1013.1666666666666
+      },
+      "cpu_150_busy_1000_service_100": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 1,
+        "max_latency_ns": 1113.1666666666667
+      },
+      "cpu_150_busy_1000_service_500": {
+        "phases": 40,
+        "on_time_min": 3,
+        "misses_max": 1,
+        "unexpected_max": 0,
+        "over_250_ns_max": 3,
+        "max_latency_ns": 526.5
+      },
+      "cpu_150_busy_2000_service_0": {
+        "phases": 40,
+        "on_time_min": 3,
+        "misses_max": 1,
+        "unexpected_max": 0,
+        "over_250_ns_max": 1,
+        "max_latency_ns": 813.1666666666667
+      },
+      "cpu_150_busy_2000_service_100": {
+        "phases": 40,
+        "on_time_min": 3,
+        "misses_max": 1,
+        "unexpected_max": 0,
+        "over_250_ns_max": 1,
+        "max_latency_ns": 913.1666666666665
+      },
+      "cpu_150_busy_2000_service_500": {
+        "phases": 40,
+        "on_time_min": 2,
+        "misses_max": 2,
+        "unexpected_max": 0,
+        "over_250_ns_max": 2,
+        "max_latency_ns": 526.5
+      }
+    }
+  },
+  {
+    "workload": "i2c_stalled",
+    "asic": {
+      "on_time": 4,
+      "misses": 0,
+      "unexpected": 0,
+      "max_latency_ns": 100,
+      "over_250_ns": 0
+    },
+    "pio": {
+      "ordered_dma_120": {
+        "phases": 50,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 33.16666666666674
+      },
+      "full_lookahead_120": {
+        "phases": 50,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 33.16666666666674
+      },
+      "ordered_dma_150": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 26.5
+      },
+      "full_lookahead_150": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 26.5
+      },
+      "cpu_150_busy_0_service_0": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 26.5
+      },
+      "cpu_150_busy_0_service_100": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 126.5
+      },
+      "cpu_150_busy_0_service_500": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 4,
+        "max_latency_ns": 526.5
+      },
+      "cpu_150_busy_250_service_0": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 1,
+        "max_latency_ns": 263.1666666666667
+      },
+      "cpu_150_busy_250_service_100": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 1,
+        "max_latency_ns": 363.1666666666667
+      },
+      "cpu_150_busy_250_service_500": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 4,
+        "max_latency_ns": 763.1666666666666
+      },
+      "cpu_150_busy_500_service_0": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 1,
+        "max_latency_ns": 513.1666666666666
+      },
+      "cpu_150_busy_500_service_100": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 1,
+        "max_latency_ns": 613.1666666666666
+      },
+      "cpu_150_busy_500_service_500": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 4,
+        "max_latency_ns": 1013.1666666666666
+      },
+      "cpu_150_busy_1000_service_0": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 1,
+        "max_latency_ns": 1013.1666666666666
+      },
+      "cpu_150_busy_1000_service_100": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 1,
+        "max_latency_ns": 1113.1666666666667
+      },
+      "cpu_150_busy_1000_service_500": {
+        "phases": 40,
+        "on_time_min": 3,
+        "misses_max": 1,
+        "unexpected_max": 0,
+        "over_250_ns_max": 3,
+        "max_latency_ns": 526.5
+      },
+      "cpu_150_busy_2000_service_0": {
+        "phases": 40,
+        "on_time_min": 3,
+        "misses_max": 1,
+        "unexpected_max": 0,
+        "over_250_ns_max": 1,
+        "max_latency_ns": 813.1666666666667
+      },
+      "cpu_150_busy_2000_service_100": {
+        "phases": 40,
+        "on_time_min": 3,
+        "misses_max": 1,
+        "unexpected_max": 0,
+        "over_250_ns_max": 1,
+        "max_latency_ns": 913.1666666666665
+      },
+      "cpu_150_busy_2000_service_500": {
+        "phases": 40,
+        "on_time_min": 2,
+        "misses_max": 2,
+        "unexpected_max": 0,
+        "over_250_ns_max": 2,
+        "max_latency_ns": 526.5
+      }
+    }
+  },
+  {
+    "workload": "status_frame_and_i2c_stall",
+    "asic": {
+      "on_time": 4,
+      "misses": 0,
+      "unexpected": 0,
+      "max_latency_ns": 100,
+      "over_250_ns": 0
+    },
+    "pio": {
+      "ordered_dma_120": {
+        "phases": 50,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 33.16666666666788
+      },
+      "full_lookahead_120": {
+        "phases": 50,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 33.16666666666788
+      },
+      "ordered_dma_150": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 26.5
+      },
+      "full_lookahead_150": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 26.5
+      },
+      "cpu_150_busy_0_service_0": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 26.5
+      },
+      "cpu_150_busy_0_service_100": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 0,
+        "max_latency_ns": 126.5
+      },
+      "cpu_150_busy_0_service_500": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 4,
+        "max_latency_ns": 526.5
+      },
+      "cpu_150_busy_250_service_0": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 1,
+        "max_latency_ns": 263.16666666666697
+      },
+      "cpu_150_busy_250_service_100": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 1,
+        "max_latency_ns": 363.16666666666697
+      },
+      "cpu_150_busy_250_service_500": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 4,
+        "max_latency_ns": 763.166666666667
+      },
+      "cpu_150_busy_500_service_0": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 1,
+        "max_latency_ns": 513.166666666667
+      },
+      "cpu_150_busy_500_service_100": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 1,
+        "max_latency_ns": 613.166666666667
+      },
+      "cpu_150_busy_500_service_500": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 4,
+        "max_latency_ns": 1013.166666666667
+      },
+      "cpu_150_busy_1000_service_0": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 1,
+        "max_latency_ns": 1013.166666666667
+      },
+      "cpu_150_busy_1000_service_100": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 1,
+        "max_latency_ns": 1113.166666666667
+      },
+      "cpu_150_busy_1000_service_500": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 4,
+        "max_latency_ns": 1513.166666666667
+      },
+      "cpu_150_busy_2000_service_0": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 1,
+        "max_latency_ns": 2013.166666666667
+      },
+      "cpu_150_busy_2000_service_100": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 1,
+        "max_latency_ns": 2113.166666666667
+      },
+      "cpu_150_busy_2000_service_500": {
+        "phases": 40,
+        "on_time_min": 4,
+        "misses_max": 0,
+        "unexpected_max": 0,
+        "over_250_ns_max": 4,
+        "max_latency_ns": 2513.166666666667
+      }
+    }
+  }
+]

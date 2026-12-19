@@ -1,5 +1,9 @@
 # Adding a weighing station after layout
 
+The [four-engine regression](../../docs/verification-status.md#four-engine-submission-candidate)
+also verified this example on `90c2abc` RTL and routed gates. The original
+single-engine experiment is documented below.
+
 An equipment builder wants to add a load cell to an inspection machine. The
 existing camera still needs its trigger when the carton reaches the inspection
 point. Can the board read a new type of sensor without changing the chip or

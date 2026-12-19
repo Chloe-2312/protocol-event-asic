@@ -1,5 +1,9 @@
 # UART receive, SPI modes 0–3 and I²C register access
 
+The [four-engine regression](../../docs/verification-status.md#four-engine-submission-candidate)
+also verified this example on `90c2abc` RTL and routed gates. The original
+single-engine experiment is documented below.
+
 An inspection machine can use the same eight programmable pins for a UART
 status byte, an SPI peripheral or an I²C register device. The host chooses
 one program at a time. The two position-triggered outputs use separate

@@ -1,6 +1,6 @@
 # Four protocol engines, data memory, shift hardware and a pin recorder
 
-This branch extends hardware 3551ad5. The scheduler and the host SPI port are
+Hardware 90c2abc extends the single-engine design 3551ad5. The scheduler and the host SPI port are
 unchanged. After reset, engine 0 is selected and owns every pin, so host
 software and programs for the earlier chip work without changes.
 
@@ -45,17 +45,18 @@ scheduler to the output pin. A trace of the synthesized logic finds 812
 register bits that can influence the two trigger outputs. None belongs to an
 engine, a mailbox or the recorder, and no protocol pin is among the inputs.
 
-The pin-level measurement agrees. With four programs running, the recorder on
-and the host busy, 175 triggers over seven conditions start 101 to 149 ns after
-the input edge. That is the range measured with one engine.
+At 20 MHz, the [475 phase-sweep observations](verification-status.md#trigger-timing)
+cover host stalls, a blocked I²C peer, concurrent programs and recorder
+activity. For accepted tasks with no arbitration delay and a free output,
+the pulse started two clocks after the first qualifying sample. The
+input-edge-to-pulse interval was 101–149 ns in functional simulation.
 
-## Results so far
+## Four-engine regression
 
-All 17 earlier tests, the seven two-chip examples and the 300-trigger latency
-sweep pass on this RTL. The archived two-chip and latency traces are reproduced
-byte for byte. The seven functional tests, three shift tests and seven latency
-conditions pass on this RTL. All of them also pass on the [routed
-netlist](#routed-layout) with identical traces.
+The [full regression](evidence/90c2abc/README.md) passed 42 test executions
+on RTL and 42 on the hosted netlist. All 20 pin traces matched exactly.
+The [reproduction guide](reproducing-verification.md) uses the archived
+netlist so that rerunning the tests does not require another layout build.
 
 With SFT, a 26-word program serves a 256-byte SPI memory at 2.5 MHz in all four
 modes, over ten clock phases. At 3.3 MHz it fails. The earlier target program
@@ -64,6 +65,11 @@ passes from 38.8 kHz to 3.3 MHz. Two engines on one chip also exchange data as
 controller and target on shared wires, at up to 2.5 MHz.
 
 See [examples/multi_engine](../examples/multi_engine/README.md) for the tests.
+
+## Architecture exploration before routing
+
+The following estimates compare design options before physical repair.
+For final area and timing use the [routed results](#routed-layout).
 
 | Configuration | Mapped cells (µm²) | SRAM macros | Flip-flops |
 | --- | --- | --- | --- |
@@ -85,7 +91,7 @@ The same script ran on the earlier chip as a reference.
 | Setup slack, slow corner | 33.7 ns | 30.4 ns |
 
 The official flow reported 34.4% for the earlier chip, because it inserts more
-buffers. Scaling by that difference puts this design at about 66 to 70%.
+buffers. The projected 66–70% range for the four-engine design is consistent with the final 69.54%.
 
 ## Why there are still four task slots
 
@@ -96,67 +102,27 @@ only synthesized to measure its area. It is not part of this design.
 
 ## Routed layout
 
-The routed layout for this design was built locally on 19 December 2026
-with LibreLane 3.1.0.dev8. It is not a GitHub or Tiny Tapeout artifact and has
-no commit yet. Its [metrics](evidence/multi-engine/metrics.csv),
-[netlist](evidence/multi-engine/tt_um_chloe2312_event_control.v.gz),
-[precheck report](evidence/multi-engine/precheck.md),
-[gate results](evidence/multi-engine/gates.json) and
-[file hashes](evidence/multi-engine/build.json) are archived.
+The four-engine candidate [`90c2abc`](https://github.com/Chloe-2312/protocol-event-asic/tree/90c2abc4ae0d9cde516d5b256f556190b34b7789) was built from source by the [Tiny Tapeout workflow](https://github.com/Chloe-2312/protocol-event-asic/actions/runs/50506559031) using IHP CMOS5L, the 8 × 4 template and a 20 MHz design clock. The same run passed GDS, precheck and the hosted gate-level tests. Download the `tt_submission` artifact from that run. The [commit record](evidence/90c2abc/commit_id.json) and [file hashes](evidence/90c2abc/sha256.json) identify the build and its files.
 
 | Check | Result |
 | --- | --- |
-| Routing design-rule errors | 0 |
-| LVS errors | 0 |
-| Setup and hold violations, three corners | 0 |
-| Worst setup slack, fast / typical / slow | 33.946 / 30.908 / 22.627 ns |
-| Worst hold slack, fast / typical / slow | 0.335 / 0.639 / 1.164 ns |
-| VPWR and VGND connectivity after routing | All shapes connected |
-| Local Tiny Tapeout precheck | 10/10 |
-| Standard cells / SRAM area | 558,690 / 281,271 µm² |
-| Core utilization | 69.5% |
-| Estimated power, typical corner | 5.16 mW |
-| Antenna violations | 0 |
-| Maximum capacitance violations | 0 |
-| **Maximum slew violations, fast / typical / slow** | **0 / 0 / 2** |
-| **Fanout violations** | **5** |
+| Routing DRC, LVS and antenna violations | 0 |
+| Maximum transition, capacitance and fanout violations | 0 across three timing corners |
+| Worst setup slack, fast / typical / slow | 33.944 / 30.904 / 22.679 ns |
+| Worst hold slack, fast / typical / slow | 0.331 / 0.644 / 1.169 ns |
+| VPWR and VGND post-route connectivity | [All shapes connected](evidence/90c2abc/power-grid.rpt) |
+| Tiny Tapeout precheck | [10/10](evidence/90c2abc/precheck.xml) |
+| Hosted gate-level smoke tests | [5/5](evidence/90c2abc/gate-smoke.xml) |
+| Standard cells / SRAM area | 558,913 / 281,271 µm² |
+| Die / core area | 1.22526 / 1.20817 mm² |
+| Core utilization | 69.54% |
+| SRAM macros | 10 |
+| Estimated power, typical corner | 5.18 mW |
 
-The two slew violations are the two ends of one net, 8% over the limit in the
-slow corner. Four of the five fanout violations are clock buffers. Antenna
-diodes count as loads there. All five outputs meet their slew and capacitance
-limits.
+See [extracted metrics](evidence/90c2abc/metrics.csv) and [physical-flow instructions](../flow/README.md). The physical flow applies placement-specific routing constraints before detailed routing. The build creates a fresh layout from RTL and independently checks the resulting GDS and netlist. Extracted timing and power are tool estimates. Trigger-latency numbers come from pin-level simulation.
 
-All tests pass on this netlist: the 17 release tests, the five hosted smoke
-tests, the seven paper demos, 300 latency triggers, seven multi-engine tests,
-three shift tests and 175 latency triggers with several programs. Every trace
-matches the RTL trace byte for byte.
+### SRAM supply and antenna fixes
 
-### SRAM supply fault
+An earlier placement lacked a nearby standard-cell VPWR rail for the SRAM array supplies. Moving the SRAMs 18.9 µm inward and extending their power stripes resolved the supply connectivity check. Routing constraints through the area beside the recorder SRAM, short local antenna repairs and load splitting helped the router close the layout. The final automatic split is applied if an added diode would take a driver past its fanout limit.
 
-The earlier macro positions left every SRAM cell array without power. The SRAM
-has separate supplies for its array and its periphery, and the array supply
-needs a standard-cell VPWR rail beside it. At the edge of the core there was
-none. Timing, DRC and routing did not report this. The post-route connectivity
-check did. The macros now sit 18.9 µm further in.
-
-### Antenna repair
-
-After the first clean route, 124 nets needed antenna diodes. The standard repair
-also rewrites route plans, and rerouting stalled in the crowded area beside one
-recorder SRAM. `flow/route_antennas.tcl` keeps the original plan of each repaired
-net and adds a short link to its diode. Two nets still failed, because a long
-Metal2 wire reached the gate before its diodes connected. Those wires moved to
-Metal4.
-
-## Not done yet
-
-- The bold rows above.
-- One uninterrupted build from source. The layout was built in stages. From
-  synthesis to detailed routing, a build from the repository files gives the
-  same netlist and placement. From the first clean route to the final layout,
-  the repository's antenna repair step was run. The first detailed route in
-  between took several hours and has not been repeated with the final files.
-- The official GDS flow, precheck and gate test on GitHub. That workflow uses
-  LibreLane 3.1.0rc1, not the local version, and stops after 100 minutes. Local
-  routing took several hours, so the time limit must be raised. Its path filter
-  also needs `flow/**` and `librelane_plugin_repair.py`.
+The aggregate metrics retain 580 power-grid markers from the earlier check before the SRAM stripes were extended. The final [OpenROAD report](evidence/90c2abc/power-grid.rpt) confirms connectivity on VPWR and VGND. The [physical checker](../scripts/check_physical.py) requires both confirmations.

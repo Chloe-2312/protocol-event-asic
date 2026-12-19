@@ -534,3 +534,20 @@ nets in the database.
 The result has no routing, antenna, LVS, capacitance, setup or hold violations.
 One net exceeds the slew limit in the slow corner, and five outputs exceed the
 fanout limit. Precheck and all gate tests pass.
+
+## Four-engine timing and verification closure (19 December 2026)
+
+Revision [`90c2abc`](https://github.com/Chloe-2312/protocol-event-asic/tree/90c2abc4ae0d9cde516d5b256f556190b34b7789)
+keeps four task slots and two independent outputs. The final routing
+steps split high loads and account for antenna diodes when checking fanout.
+The [hosted build](https://github.com/Chloe-2312/protocol-event-asic/actions/runs/50506559031)
+and [repeat on main](https://github.com/Chloe-2312/protocol-event-asic/actions/runs/50527181616)
+passed GDS, precheck and gate smoke. The [routed results](multi-engine.md#routed-layout)
+show zero slew, capacitance and fanout violations across all three corners,
+with minimum setup and hold slack of +22.679 ns and +0.331 ns at 20 MHz.
+
+The [full verification record](evidence/90c2abc/README.md) pairs the
+first hosted netlist with the RTL. All 42 executions passed on each model
+and all 20 trace pairs matched. The two latency sweeps cover 475 triggers.
+A clean local rebuild reproduced the netlist exactly and the GDS up to
+timestamps. The hosted precheck is the sign-off record.

@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1797701770" />
+    <testcase name="gate_camera_stall" classname="test_gate_smoke" file="test_gate_smoke.py" lineno="35" time="199.9763126373291" sim_time_ns="7917500.0" ratio_time="39592.18917271934" />
+    <testcase name="gate_host_traffic_stall" classname="test_gate_smoke" file="test_gate_smoke.py" lineno="40" time="120.32843518257141" sim_time_ns="4624800.0" ratio_time="38434.805480374634" />
+    <testcase name="gate_four_slots_and_both_outputs" classname="test_gate_smoke" file="test_gate_smoke.py" lineno="45" time="41.44801378250122" sim_time_ns="1665450.0" ratio_time="40181.6600607079" />
+    <testcase name="gate_program_reload" classname="test_gate_smoke" file="test_gate_smoke.py" lineno="50" time="220.5697319507599" sim_time_ns="8797099.999999998" ratio_time="39883.53217006161" />
+    <testcase name="gate_spi_peer" classname="test_gate_smoke" file="test_gate_smoke.py" lineno="55" time="25.996294736862183" sim_time_ns="1018800.0" ratio_time="39190.2003848019" />
+  </testsuite>
+</testsuites>

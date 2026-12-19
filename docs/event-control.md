@@ -1,4 +1,4 @@
-# Event control prototype
+# Event control and host interface
 
 The host assigns product identities and makes inspection decisions. The
 chip counts forward encoder steps, captures the count at part arrival, and
@@ -25,7 +25,7 @@ that range. The part input has one capture entry. If an arrival comes before
 the host acknowledges the prior capture, the chip preserves the prior
 position and sets the overrun flag.
 
-The protocol engine uses the FoRG instruction encoding with 8-bit branch
+Each of the [four protocol engines](multi-engine.md) uses the FoRG instruction encoding with 8-bit branch
 targets. The host loads one to 256 words into a synchronous program store,
 commits the complete image, and starts execution at a selected entry point.
 The committed word count bounds fetches. A countdown limits each started
@@ -43,8 +43,8 @@ driver. External pull-ups supply the high level on a board.
 The [UART RX, SPI and I²C programs](../examples/protocols/README.md)
 use the same 512-byte store as the original programs and the
 [HX711 example](../examples/hx711/README.md). The host reads received
-bytes through command 0x16 and associates them with a product. Each
-program handles one transaction per start. A pulse result records the
+bytes through command 0x16 and associates them with a product. These controller examples handle one transaction per start. The
+[streaming programs](../examples/multi_engine/README.md) can handle multiple transfers. A pulse result records the
 electrical command only. Physical action needs separate feedback.
 
 ## Host SPI
@@ -195,7 +195,8 @@ The register map uses byte offsets in the host API:
 
 ## ASIC physical implementation
 
-The Tiny Tapeout top uses `RM_IHPSG13_1P_256x16_c2_bm_bist` for its program
+See the [four-engine layout](multi-engine.md#routed-layout) for revision `90c2abc`.
+Each engine in the Tiny Tapeout top uses `RM_IHPSG13_1P_256x16_c2_bm_bist` for its program
 store. It accepts writes while the protocol engine is idle and fetches the next
 word on the edge that retires the current instruction. The FPGA version keeps
 the same interface and uses inferred block RAM. After reset, the host must
@@ -209,6 +210,8 @@ power shapes. The segments connect through standard-cell rails above and below
 the macro. Only continuous stripes are exported as top-level power pins.
 LibreLane checks power again after routing, when these connections are present.
 The Tiny Tapeout precheck runs its KLayout rule deck on the finished GDS.
+
+### Historical v0.2 build
 
 The local build targets the Tiny Tapeout `ttihp27a` 8 × 4 IHP CMOS5L tile and
 uses LibreLane 3.1.0.dev8 with a 50 ns clock and PDK revision

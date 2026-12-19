@@ -1,5 +1,9 @@
 # Trigger latency under host load
 
+The [four-engine regression](../../docs/verification-status.md#four-engine-submission-candidate)
+also verified this example on `90c2abc` RTL and routed gates. The original
+single-engine experiment is documented below.
+
 How long does an accepted task take to fire, and does a busy host change it?
 This test uses hardware revision 3551ad5 unchanged. It is separate from the
 17 release tests.

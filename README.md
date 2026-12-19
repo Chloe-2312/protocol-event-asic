@@ -1,102 +1,86 @@
 # A Programmable ASIC with Independent Event Control
 
-A small programmable I/O chip for inspection equipment. The host submits
-position-triggered actions, such as firing a camera or a reject mechanism.
-Dedicated hardware tracks those actions and generates pulses while the
-programmable protocol engine communicates with a peripheral.
+An inspection machine needs to read a product ID, trigger a camera and, if the
+host finds a defect, reject the right package downstream. Before commissioning,
+the same machine needs a way to test what happens when the reader sends a
+broken frame or replies too late.
 
-The active design has four programmable protocol engines, each with 256 16-bit
-program words and 512 bytes of data storage. They share eight GPIO pins.
-The independent event controller provides four operation slots with parallel position checks and per-output
-priority selection, four-round bounded replay, and two independently timed outputs. The host loads protocol programs and submits
-actions through a separate SPI port. The default Tiny Tapeout configuration
-targets IHP CMOS5L, 8 × 4 tiles, a 20 MHz clock, and the chain/replay features
-enabled in the top-level defaults.
+This ASIC can take either side of that exchange. **Load a program to talk to
+a device, or replace the program to emulate it.** Four programmable engines
+handle communication. A separate hardware scheduler tracks encoder position
+and drives two timed outputs, even while a protocol program waits for a reply.
+
+**Verified hardware [`90c2abc`](https://github.com/Chloe-2312/protocol-event-asic/tree/90c2abc4ae0d9cde516d5b256f556190b34b7789)**
+· IHP CMOS5L · 8 × 4 Tiny Tapeout tiles · 20 MHz
+
+[Architecture](docs/multi-engine.md) · [Instruction set](docs/isa.md) · [Verification](docs/verification-status.md) · [Reproduce the results](docs/reproducing-verification.md) · [GDS and precheck](https://github.com/Chloe-2312/protocol-event-asic/actions/runs/50506559031)
 
 ## What can a new program change?
 
-The routed chip can receive a UART byte at three baud rates, exchange an
-SPI byte in each of modes 0–3 and read or write I²C registers at 100 or
-400 kHz. A host can change the rate, SPI mode, register address or payload
-by generating and loading a new program. The original UART transmitter,
-SPI example and I²C probe remain available. See the [program generator,
-pin assignments and 45 test cases](examples/protocols/README.md).
-Each engine runs one program at a time. The fixed host SPI port is separate.
+| Experiment | What happened in simulation |
+| --- | --- |
+| [Add a weighing station after layout](examples/hx711/README.md) | The host replaced a UART program with a 109-word HX711 reader over SPI without resetting the chip. The program read 24-bit samples and selected the next conversion using 25, 26 or 27 clocks. |
+| [Run an inspection line](examples/two_roles/evidence/line-trace.json) | The conveyor changed speed twice. The host selected A07 for rejection. The chip triggered photos at counts 250 and 500 and issued one reject pulse at 550 for A07. B12 passed. |
+| [Emulate a faulty reader](examples/two_roles/README.md) | A second instance produced a correct ID, a wrong ID, a framing error, a late reply and silence. The receiver delivered valid frames to the host and reported framing faults or timeouts. |
+| [Run four programs concurrently](examples/multi_engine/README.md) | One engine served an I²C memory while the others received UART bytes, exchanged them over SPI and returned the replies over UART. Twenty bytes crossed the gateway without host intervention. |
 
-## Can the same chip read a new sensor?
+The [protocol examples](examples/protocols/README.md) cover UART, SPI modes 0–3
+and I²C register transfers. The HX711 interface was selected after routing the
+[original single-engine design](docs/verification-status.md#single-engine-reference).
+The four-engine regression reproduced that experiment on the latest layout.
 
-After layout we added a [weighing station example](examples/hx711/README.md).
-The host replaces the UART program with a 109-word HX711 reader over SPI,
-without resetting the chip. The new program reads 24-bit samples and selects
-the next conversion by pulse count. Even when the scale never signalled
-ready, a scheduled camera pulse began two clocks after the target encoder
-edge in simulation. The RTL and the frozen routed netlist produced identical
-[HX711 traces](docs/evidence/3551ad5/hx711-trace.json).
+## How the chip works
 
-[Reproduce the 17 tests](docs/reproducing-verification.md) or run just
-the new example with `python3 scripts/verify_release.py rtl --suite hx711`.
+- **Communication.** Each engine has 256 16-bit program words, 512 bytes of
+  data memory and its own execution limit. Engines share eight GPIO pins
+  with exclusive drive ownership and exchange bytes through mailboxes.
+  A recorder captures up to 256 signal changes.
+- **Event control.** The host submits a position window, pulse width, output
+  and optional ready condition. The [scheduler](docs/event-control.md) checks
+  four slots in parallel, resolves contention and records each outcome.
+  [Task chains and replay](docs/lookahead-and-chains.md) let it handle linked
+  actions and repeat a sequence for up to four rounds.
+- **Host interface.** A separate [SPI port](docs/event-control.md#host-spi)
+  loads programs, submits tasks and returns results. The host makes inspection
+  decisions. Pulse completion confirms the electrical command.
 
-## Can the chip also emulate a device?
+## Verified results
 
-The [One chip, two roles examples](examples/two_roles/README.md) follow two
-cartons on a variable-speed conveyor, then use new programs to emulate a
-UART code reader, an HX711 scale, and SPI and I²C targets. Run the seven additional simulations
-with `python3 scripts/verify_release.py rtl --suite two-roles`.
+| Check | Result |
+| --- | --- |
+| [Tiny Tapeout build](https://github.com/Chloe-2312/protocol-event-asic/actions/runs/50506559031) and [repeat build on main](https://github.com/Chloe-2312/protocol-event-asic/actions/runs/50527181616) | GDS, precheck and gate-level smoke tests passed in both runs |
+| [Full local regression](docs/evidence/90c2abc/README.md) on RTL and the hosted netlist | 42/42 test executions per model, including the five smoke cases. All 20 trace pairs matched byte for byte. |
+| [Trigger timing](docs/verification-status.md#trigger-timing) | 475 simulated triggers across 19 conditions, 101–149 ns from input edge to pulse and 100 ns from the first sample |
+| [Position windows](docs/timing-comparison.md) | All 37 expected pulses issued within their windows across 11 workloads. One expiry and one conflict reported as expected. |
+| [Four-round replay](test/batch-trace.json) | Host SPI traffic fell from 172 to 50 frames, including setup and readout. During motion it fell from 129 to zero. |
+| [Routed layout](docs/multi-engine.md#routed-layout) | 69.54% core utilization, ten SRAM macros, positive setup and hold slack at all three corners |
 
-## Four-engine verification
+Trigger timings are from functional digital simulation for preloaded tasks
+with a free output and no arbitration delay. Static timing analysis covers
+the routed design separately. The [PIO comparison](docs/timing-comparison.md)
+uses a model. It evaluates missed position windows as well as response time.
 
-Compared with 3551ad5, this version adds three protocol engines, data memory,
-mailboxes between engines and a pin recorder. The event scheduler is unchanged. The measurements
-elsewhere in this README belong to hardware 3551ad5. See [the design, results
-and open steps](docs/multi-engine.md).
+## Try it
 
-## Run the first acceptance test
+From the repository root, generate the SPI frames for the weighing station
+and a camera pulse. The second command schedules task 161 in slot 0, with a
+start window of counts 4200–4204 and a pulse width of 200 clocks (10 µs).
 
-```bash
-bash scripts/test-local.sh
-```
-
-The pin-level tests cover a camera pulse at encoder position 4200 during a
-stalled I²C address probe and concurrent host traffic, simultaneous output
-pulses, task conflicts, entry capture, a full 512-byte program upload, UART TX,
-and a bidirectional SPI mode-0 byte transfer through the programmable GPIO.
-Simulation waveforms and results are written to `test/tb.fst` and
-`test/results.xml`.
-
-Generate SPI frames for the example without having to write them by hand:
-
-```bash
-python3 scripts/event_host.py program firmware/event_wait_ready.asm
+```sh
+python3 scripts/event_host.py program examples/hx711/hx711.asm
 python3 scripts/event_host.py task 0 161 4200 4204 200 0
 ```
 
-The second command stages task 161 in slot 0. Its earliest and latest start
-positions are 4200 and 4204, its pulse width is 200 clocks, and it drives
-output 0. At the target clock this produces a 10 µs pulse.
+With Python 3.11, uv, GNU Make, Bash and Icarus Verilog 13.0 installed,
+run a focused RTL test or follow the [full regression instructions](docs/reproducing-verification.md).
 
-- [Architecture, host commands, and acceptance limits](docs/event-control.md)
-- [Instruction set, timing and program loading](docs/isa.md)
-- [Protocol examples and wiring](firmware/README.md)
-- [Verification results and official flow](docs/verification-status.md)
-- [Submission checklist](docs/submission-checklist.md)
-- [Lookahead, linked actions and replay](docs/lookahead-and-chains.md)
-- [Matched ASIC and PIO timing comparison](docs/timing-comparison.md)
-- [Scheduling and task admission experiments](docs/scheduler-experiments.md)
-- [Design iteration log and timing optimization history](docs/design-iteration-log.md)
-- [Manhattan Reasoning FPGA fixture](docs/event-control.md#fpga-acceptance)
-- [Tiny Tapeout pinout](docs/info.md)
-- [FoRG source attribution](third_party/forg/README.md)
+```sh
+python3 scripts/verify_release.py rtl --suite hx711
+```
 
-In the original I²C test, the camera pulse began two clocks after the
-target encoder edge in both the normal and stalled runs and lasted 200
-clocks. See the [verification record for hardware 3551ad5](docs/verification-status.md)
-for the test conditions and limits.
+## Design and verification files
 
-The ASIC uses a 512-byte single-port IHP SRAM for protocol programs. The
-portable FPGA top uses inferred memory with the same read and write behavior.
-See [ASIC physical implementation](docs/event-control.md#asic-physical-implementation)
-for the SRAM configuration and physical checks.
-
-The [official GDS workflow](https://github.com/Chloe-2312/protocol-event-asic/actions/workflows/gds.yaml)
-publishes the layout, Tiny Tapeout precheck and gate-level regression for the
-public submission.
+- [RTL](src/) · [Pin-level tests](test/) · [Assembler and wiring examples](firmware/README.md) · [Pinout](docs/info.md)
+- [Physical flow](flow/README.md) · [Evidence index](docs/evidence/90c2abc/README.md) · [Submission checklist](docs/submission-checklist.md)
+- [Scheduling experiments](docs/scheduler-experiments.md) · [Iteration log](docs/design-iteration-log.md) · [FPGA fixture](docs/event-control.md#fpga-acceptance)
+- [FoRG attribution](third_party/forg/README.md) · [AI assistance](docs/verification-status.md#ai-assistance) · [License](LICENSE)

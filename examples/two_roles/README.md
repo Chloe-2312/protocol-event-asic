@@ -2,7 +2,9 @@
 
 Load a program to receive IDs on an inspection line. Load a different program
 to emulate the reader, a scale, or an SPI or I²C target on a test bench. All
-seven examples use the same hardware revision `3551ad5` and 20 MHz clock.
+seven examples first ran on `3551ad5` at 20 MHz. The [four-engine
+regression](../../docs/verification-status.md#four-engine-submission-candidate)
+reproduced all seven traces on the `90c2abc` RTL and routed gates.
 
 | Demo | What to look for | Reference trace |
 | --- | --- | --- |
@@ -16,7 +18,7 @@ seven examples use the same hardware revision `3551ad5` and 20 MHz clock.
 
 ## Reproduce
 
-Follow the [simulator setup](../../docs/reproducing-verification.md).
+Follow the [simulator setup](../../docs/reproducing-verification.md). The focused gate commands below use the earlier single-engine netlist.
 Run these commands from the repository root. Omit `--fetch-models` if the
 pinned standard cell models are already present.
 
@@ -36,7 +38,7 @@ using saved results. These demos run separately from the 17 release tests.
 
 [role_programs.py](role_programs.py) generates assembly. The ID receiver uses
 198 of 256 instruction words. A reader sending A07 uses 69 words and a scale
-returning a normal sample uses 64. Each instance loads one program at a time.
+returning a normal sample uses 64. Each engine executes one program at a time.
 To inspect the receiver and print its SPI upload frames, run the following.
 
 ```sh
@@ -50,8 +52,7 @@ stretching. `spi_target` reports an aborted byte and is meant for 500 kHz.
 `spi_target_fast` takes 234 to 239 words, reaches 1 MHz and gives up that check.
 `i2c_target(..., serve=True)` has the same size and returns to idle after each
 STOP until the run limit, so its final status is TIMEOUT by design. Each SPI
-start still serves one selection. With four 8-bit registers and a program store
-that the engine cannot write, a larger writable memory cannot be emulated.
+start still serves one selection. These examples use registers for payload storage. The [multi-engine programs](../multi_engine/README.md) use data SRAM to serve 256-byte memories.
 For I²C, set the open-drain mask 0x81 and supply pull-ups.
 
 The receiver handles one three-byte 8N1 ID per start at 174 clocks per bit

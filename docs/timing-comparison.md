@@ -9,9 +9,13 @@ expiry and one same-output conflict.
 
 ## Results
 
+The [four-engine regression](evidence/90c2abc/README.md) reproduced the
+[reference trace](evidence/3551ad5/timing-trace.json) byte for byte. The
+[PIO replay](evidence/90c2abc/pio-replay.json) uses those same inputs.
+
 | Implementation | Pulses within position window | Expected pulses missed | Unexpected pulses |
 | --- | ---: | ---: | ---: |
-| ASIC pin-level RTL and reset-candidate mapped simulation | 37/37 | 0 | 0 |
+| ASIC `90c2abc` RTL and routed gate simulation | 37/37 | 0 | 0 |
 | Ordered preloaded PIO + DMA, simulated at 120 or 150 MHz | 35/37 | 2 | 0 |
 | Preloaded PIO with ideal lookahead, simulated at 120 or 150 MHz | 37/37 | 0 | 0 |
 | CPU dispatch to PIO, 150 MHz, 1 µs host busy and 100 ns dispatch service | 30/37 | 7 | 0 |
@@ -55,7 +59,7 @@ contention. Its busy and service parameters are hypothetical. Pad, package and
 board delays are excluded. See the [RP2350 PIO peripheral model](https://www.raspberrypi.com/documentation/pico-sdk/hardware.html#hardware_pio)
 for the state-machine, FIFO and DMA capabilities behind the baselines.
 
-## Gate-level finding and candidate fix
+## Historical gate-level finding and candidate fix
 
 The public build at `10b8633` passed its six original tests and the official
 Tiny Tapeout precheck. The new staggered-lane case exposed an unknown value
@@ -75,6 +79,17 @@ traces on a local routed netlist. Official precheck applies to the public
 build only.
 
 ## Reproduce
+
+Replay the archived inputs without a simulator, then compare the model results.
+
+```sh
+mkdir -p output/timing-comparison
+python3 scripts/compare_timing_traces.py docs/evidence/3551ad5/timing-trace.json \
+  --json output/timing-comparison/replay.json
+cmp output/timing-comparison/replay.json docs/evidence/90c2abc/pio-replay.json
+```
+
+To capture a new RTL trace, use the following commands.
 
 ```bash
 mkdir -p output/timing-comparison
