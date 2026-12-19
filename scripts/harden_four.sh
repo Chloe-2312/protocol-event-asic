@@ -10,10 +10,17 @@ curl -fsSL --retry 4 "https://codeload.github.com/IHP-GmbH/IHP-Open-PDK/tar.gz/$
 echo "8fb03c4b7183b5dd37aee2fa290f4763fdd6c4d216aaa24f859155688e21e1d2  .cache/ihp.tar.gz" | sha256sum -c -
 tar -xzf .cache/ihp.tar.gz --strip-components=1 -C .cache/pdk "IHP-Open-PDK-$revision/$pdk" "IHP-Open-PDK-$revision/ihp-sg13g2"
 echo "IHP-Open-PDK $revision" >".cache/pdk/$pdk/SOURCES"
+mkdir -p runs
+mkdir runs/wokwi
+test -s src/config_merged.json
 docker run --rm --network none --platform linux/arm64 -v "$PWD:/work" -w /work \
   -e PDK_ROOT=/work/.cache/pdk -e PDK="$pdk" -e PYTHONDONTWRITEBYTECODE=1 \
   "$image" python3 -m librelane --manual-pdk --pdk-root /work/.cache/pdk --pdk "$pdk" \
   --run-tag wokwi --force-run-dir /work/runs/wokwi --hide-progress-bar -j 5 src/config_merged.json
+# The container runs as root. TT writes commit metadata into final/ on the host.
+if [[ ! -w runs/wokwi/final ]]; then
+  sudo chown "$(id -u):$(id -g)" runs/wokwi/final
+fi
 python3 scripts/check_physical.py runs/wokwi
 # Package the real run and actual revisions in the format expected by tt-support-tools.
 PYTHONPATH=tt python3 - <<'PY'
