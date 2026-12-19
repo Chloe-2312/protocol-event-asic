@@ -9,6 +9,7 @@
 # Metal4, so the gate sees only short wires until the diodes are connected.
 
 set ::ant_cell 7200
+set ::ant_max_loads 8
 set ::ant_flow [file dirname [file normalize [info script]]]
 
 proc ant_guide {net layer via x0 y0 x1 y1} {
@@ -114,7 +115,86 @@ proc ant_round {round diode_args} {
     exec [info nameofexecutable] -no_splash -exit [file join $::ant_flow pick_diodes.tcl] > $base.log 2>@1
     file delete $base.odb
 
-    return [install_diodes $base-diodes.txt $round]
+    set count [install_diodes $base-diodes.txt $round]
+    ant_split_full $base-diodes.txt $round
+    return $count
+}
+
+proc ant_loads {net} {
+    set loads {}
+    foreach it [$net getITerms] {
+        if { [[$it getMTerm] getIoType] eq "INPUT" } { lappend loads $it }
+    }
+    return $loads
+}
+
+# A diode counts as a load. Where it takes a driver past its limit, a buffer takes over the four
+# loads farthest from the driver.
+proc ant_split_full {filename round} {
+    set block [ord::get_db_block]
+    set names [dict create]
+    set f [open $filename]
+    while { [gets $f line] >= 0 } { dict set names [lindex $line 0] 1 }
+    close $f
+    set splits {}
+    foreach name [dict keys $names] {
+        set net [$block findNet $name]
+        if { [llength [ant_loads $net]] <= $::ant_max_loads } { continue }
+        set driver [$net getFirstOutput]
+        if { $driver eq "NULL" } { continue }
+        lassign [[$driver getInst] getLocation] dx dy
+        set far {}
+        foreach it [ant_loads $net] {
+            if { [string match ANTENNA_* [[$it getInst] getName]] } { continue }
+            lassign [[$it getInst] getLocation] x y
+            lappend far [list [expr {abs($x-$dx)+abs($y-$dy)}] [[$it getInst] getName] [[$it getMTerm] getName] $x $y]
+        }
+        set far [lrange [lsort -integer -decreasing -index 0 [lsort -index 1 $far]] 0 3]
+        set sx 0; set sy 0
+        foreach l $far { incr sx [lindex $l 3]; incr sy [lindex $l 4] }
+        lappend splits [list $net $far [expr {$sx/[llength $far]}] [expr {$sy/[llength $far]}]]
+    }
+    if { ![llength $splits] } { return }
+
+    set frozen {}
+    foreach inst [$block getInsts] {
+        if { [$inst getPlacementStatus] eq "PLACED" } { $inst setPlacementStatus FIRM; lappend frozen $inst }
+    }
+    set added {}
+    foreach s $splits {
+        lassign $s net far x y
+        set id antenna_split_${round}_[llength $added]
+        set cell [expr { [$net getSigType] eq "CLOCK" ? "sg13cmos5l_buf_8" : "sg13cmos5l_buf_4" }]
+        set buf [odb::dbInst_create $block [[ord::get_db] findMaster $cell] ${id}_buf]
+        $buf setLocation $x $y
+        $buf setPlacementStatus PLACED
+        $buf setSourceType TIMING
+        set branch [odb::dbNet_create $block ${id}_branch]
+        $branch setSigType [$net getSigType]
+        foreach l $far {
+            set it [[$block findInst [lindex $l 1]] findITerm [lindex $l 2]]
+            $it disconnect
+            $it connect $branch
+        }
+        [$buf findITerm A] connect $net
+        [$buf findITerm X] connect $branch
+        foreach {term supply} {VPWR VPWR VDD VPWR VGND VGND VSS VGND} {
+            set it [$buf findITerm $term]
+            if { $it ne "NULL" } { $it connect [$block findNet $supply] }
+        }
+        lappend added [list $buf $net $branch]
+    }
+    detailed_placement -use_diamond_legalizer -max_displacement {940 450}
+    foreach inst $frozen { $inst setPlacementStatus PLACED }
+    check_placement
+    foreach a $added {
+        lassign $a buf net branch
+        set plan [ant_plan $net]
+        foreach r $plan { ant_guide $branch {*}$r }
+        lassign [$buf getLocation] x y
+        foreach n [list $net $branch] { ant_link $n $plan $x $y }
+        puts "\[INFO\] Antennas: [$buf getName] at $x $y takes 4 loads of net [$net getName]."
+    }
 }
 
 proc install_diodes {filename round} {

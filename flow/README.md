@@ -22,7 +22,9 @@ this design and must be regenerated if synthesis or placement changes.
   carries leaf 84 over leaf 161 on Metal3 at x = 1072.38 µm.
 
 All other signals are routed by OpenROAD. Its antenna loop handles remaining
-violations. Early power-grid analysis runs before the custom SRAM power
+violations. A repair diode counts as a load. Where it takes a driver past its
+limit of eight, `route_antennas.tcl` adds a buffer that takes over the four
+loads farthest from the driver. Early power-grid analysis runs before the custom SRAM power
 stripes have been extended. The final grid report must show both rails
 connected. `scripts/check_physical.py` also requires zero DRC, LVS, antenna,
 transition, capacitance and fanout errors and nonnegative setup and hold.
