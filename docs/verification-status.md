@@ -8,6 +8,10 @@ The [Tiny Tapeout artifact](evidence/3551ad5/commit_id.json) identifies the
 hardware revision. The HX711 example and the extended UART, SPI and I²C
 programs all use the same instruction set, assembler, RTL and routed netlist.
 
+**Four-engine version:** the figures on this page belong to `3551ad5`. The
+four-engine design has its own [local layout, gate results and open
+violations](multi-engine.md#routed-layout).
+
 ## Extending the initial three examples
 
 The first UART program transmitted a fixed byte. The SPI program used mode 0

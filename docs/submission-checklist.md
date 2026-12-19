@@ -6,6 +6,9 @@ Policy-6 lookahead, one programmable protocol engine, four operation slots,
 four linked-task rounds, packed task upload, two timed output lanes, and a
 512-byte IHP SRAM program store at 20 MHz.
 
+The four-engine design in this folder is newer and not yet ready to replace this
+candidate. See its [results and open steps](multi-engine.md#not-done-yet).
+
 ## Entry contents
 
 - [x] RTL in [`src`](../src) and tests in [`test`](../test)

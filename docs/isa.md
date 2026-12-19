@@ -59,6 +59,32 @@ on their own lines and comments beginning with a semicolon.
 | E | FAULT | Report a fault and release the pins |
 | F | NOP | Advance without changing data |
 
+### Memory and mailbox instructions (multi-engine hardware)
+
+These use opcode F with a nonzero immediate. A zero immediate is still NOP,
+so programs for the single-engine chip run unchanged. Any other immediate
+is a fault.
+
+| Encoding | Instruction | Clocks | Effect |
+| --- | --- | --- | --- |
+| F, imm 1x | LD Rd, [Rs], bank | 2 | Read a byte of data memory. `[Rs+]` then adds one to Rs. |
+| F, imm 2x | ST [Rs], Rd, bank | 1 | Write a byte of data memory. `[Rs+]` then adds one to Rs. |
+| F, imm 3n | PUT n, Rd | 1 or more | Send a byte to engine n. Wait while its mailbox is full. |
+| F, imm 4n | GET Rd, n | 1 or more | Take a byte from engine n. Wait until one arrives. |
+| F, imm 6m | SFT Rd, Rs, m | 1 byte time | Exchange one byte on program pins 0 to 3 (MOSI, SCK, MISO, CS_n). Received bits replace the sent ones in Rd. |
+| F, imm 50 | CHK Rd | 1 | Bits 3:0: a byte from engine n is waiting. Bits 7:4: the mailbox to engine n is full. |
+
+SFT flags m: 1 selects CPHA, 2 CPOL, 4 the controller role, 8 LSB first. Rd
+and Rs must differ. As a controller, SFT makes SCK with a half period of
+Rs + 3 clocks. As a target, it follows SCK, ends at once when CS_n is high,
+and returns the number of bits received in Rs. The program sets the pin
+directions and drives CS_n itself.
+
+Bank is 0 or 1 and defaults to 0. Each bank holds 256 bytes. Memory keeps
+its contents between programs and is undefined after power-up. The run limit
+ends a PUT or GET that never completes. Starting an engine discards the
+bytes that it sent earlier and nobody read.
+
 Start fetches the entry word and clears the four registers, direction and
 output data. Instructions normally take one clock each. WAIT n takes n+1
 clocks including issue. A branch uses all eight address bits. Fetching

@@ -495,3 +495,42 @@ separately from the 37 extra low clocks.
 The [verification record](verification-status.md) distinguishes the three new
 tests (45 scenarios) from the earlier 14. No changes were made to the
 assembler, chip RTL, layout or host SPI interface.
+
+## Routing the four-engine design (18 December 2026)
+
+The post-route connectivity check failed on VPWR for the first macro positions,
+because no standard-cell rail reached the supply of the SRAM arrays. Moving the
+ten macros 18.9 µm inward fixed this. A separate geometric check confirmed every
+SRAM supply pin.
+
+The next layout passed routing DRC, LVS, setup, hold, precheck and all gate
+tests. It still had one antenna violation and slew, capacitance and fanout
+violations. The flow had assumed about half the wire capacitance found by
+extraction. Using fitted values from the start added so many cells that the
+design did not route. `librelane_plugin_repair.py` now uses them only in a second
+repair pass, with small margins. That pass also places a strong buffer beside
+SRAM inputs with a weak or distant driver. `flow/dpl.tcl` selects the diamond
+search legalizer, because the default one left overlaps.
+
+## Antenna repair of the four-engine design (19 December 2026)
+
+The first detailed route of the new layout reached zero errors, with 124 antenna
+violations. The standard repair then stalled for hours at five errors. It inserts
+diodes, but it also rewrites route plans, and the new plans led through a
+crowded area.
+
+Two attempts did not solve this. Less routing capacity in the crowded area cut
+the estimated worst hold slack from 0.65 ns to between 0.04 and 0.29 ns. Adding diodes in
+small groups worked for most nets and failed for a few long ones.
+
+Keeping the original route plan of every repaired net did work. One round took
+the violations from 124 to four with no routing errors, and a second left two.
+More diodes did not help these two. The gate was connected to a long Metal2 wire
+before its diodes were. Moving one column of each net to Metal4 removed both
+violations. The method is now `flow/route_antennas.tcl`. It chooses the diodes in
+a separate process, because `repair_antennas` also changes the plans of other
+nets in the database.
+
+The result has no routing, antenna, LVS, capacitance, setup or hold violations.
+One net exceeds the slew limit in the slow corner, and five outputs exceed the
+fanout limit. Precheck and all gate tests pass.

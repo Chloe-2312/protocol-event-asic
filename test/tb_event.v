@@ -12,8 +12,8 @@ module tb #(
     wire [7:0] uo_out, uio_out, uio_oe;
 
     initial begin
-        $dumpfile("tb.fst");
-        $dumpvars(0, tb);
+        if (!$test$plusargs("nodump")) $dumpfile("tb.fst");
+        if (!$test$plusargs("nodump")) $dumpvars(0, tb);
     end
 
 `ifdef GL_TEST

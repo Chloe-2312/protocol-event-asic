@@ -56,7 +56,7 @@ module event_mrg (
     wire scl = master_scl && !held_low;
     wire sda = master_sda && !ack_drive;
 
-    event_control_system control (
+    event_control_system #(.ENGINES(1), .RECORDER(0)) control (
         .clk(clk), .rst_n(!core_reset), .part_present(1'b0),
         .encoder_step(encoder_step), .action_ready(1'b1),
         .command_valid(start_probe || host_command), .packet_error(1'b0),
@@ -64,7 +64,7 @@ module event_mrg (
         .address(start_probe ? 8'h00 : wb_dat_w[15:8]),
         .data(start_probe ? 8'h00 : wb_dat_w[7:0]),
         .protocol_pins_in({scl, 6'b0, sda}), .protocol_pins_out(pin_outputs),
-        .protocol_pins_oe(pin_enables), .protocol_busy(protocol_busy),
+        .protocol_pins_oe(pin_enables), .protocol_busy(protocol_busy), .engines_busy(),
         .pulses(pulses), .capture_pending(), .response(response)
     );
 

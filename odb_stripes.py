@@ -72,7 +72,7 @@ def split_sram_vpwr_stripes(block, swire, bpin, metal, ylo, yhi):
         split = 0
         for box in list(swire.getWires()):
             box_layer = box.getTechLayer()
-            if box_layer is None or box_layer.getName() != layer_name or box.yMin() != ylo or box.yMax() != yhi:
+            if box_layer is None or box_layer.getName() != layer_name:
                 continue
             x0, x1 = box.xMin(), box.xMax()
             ports = [next(((low, high) for left, low, right, high in supply
@@ -80,12 +80,15 @@ def split_sram_vpwr_stripes(block, swire, bpin, metal, ylo, yhi):
             if None in ports:
                 continue
             bottom, top = sorted(ports)
-            if bottom[1] >= top[0]:
+            # Stacked SRAMs share a stripe. Split the surviving segment
+            # crossing this gap, preserving cuts made for earlier macros.
+            seglo, seghi = box.yMin(), box.yMax()
+            if not (seglo < bottom[1] < top[0] < seghi):
                 continue
 
             odb.dbSBox_destroy(box)
-            odb.dbSBox_create(swire, metal, x0, ylo, x1, bottom[1], "STRIPE")
-            odb.dbSBox_create(swire, metal, x0, top[0], x1, yhi, "STRIPE")
+            odb.dbSBox_create(swire, metal, x0, seglo, x1, bottom[1], "STRIPE")
+            odb.dbSBox_create(swire, metal, x0, top[0], x1, seghi, "STRIPE")
             if bpin is not None:
                 for pin_box in list(bpin.getBoxes()):
                     if (pin_box.getTechLayer().getName() == layer_name and pin_box.xMin() == x0

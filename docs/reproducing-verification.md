@@ -80,6 +80,11 @@ It checks digital pin behaviour without SDF. For timing margins use the
 [verification record](verification-status.md). A future RTL revision must
 be matched to its own routed netlist before claiming hardware equivalence.
 
+The four-engine design has a [separate netlist](evidence/multi-engine/tt_um_chloe2312_event_control.v.gz)
+from a local build. Its SHA-256 is in [build.json](evidence/multi-engine/build.json).
+The release runner does not accept it. The results came from
+`output/audit/regress.py`, with `GATE_NETLIST` set to the decompressed file.
+
 ## Evidence from the local runs
 
 The [current RTL results](evidence/3551ad5/rtl-17.xml) cover 17 tests.

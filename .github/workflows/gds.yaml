@@ -12,14 +12,18 @@ on:
       - "info.yaml"
       - "librelane_plugin_sram_pdn.py"
       - "odb_stripes.py"
+      - "librelane_plugin_repair.py"
+      - "flow/**"
+      - "scripts/check_physical.py"
+      - "scripts/harden_four.sh"
       - ".github/actions/**"
       - ".github/workflows/gds.yaml"
   workflow_dispatch:
 
 jobs:
   gds:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 100
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 345
     steps:
       - name: checkout repo
         uses: actions/checkout@v6

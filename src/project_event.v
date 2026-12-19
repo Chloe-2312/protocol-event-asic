@@ -7,7 +7,9 @@ module tt_um_chloe2312_event_control #(
     parameter ARBITRATION = 6,
     parameter CHAINS = 1,
     parameter BATCH_DEPTH = 4,
-    parameter PACKED_TASK_UPLOAD = 1
+    parameter PACKED_TASK_UPLOAD = 1,
+    parameter ENGINES = 4,
+    parameter RECORDER = 1
 ) (
     input  wire [7:0] ui_in,
     output wire [7:0] uo_out,
@@ -39,6 +41,7 @@ module tt_um_chloe2312_event_control #(
     wire [7:0] command, address, data;
     wire [31:0] response;
     wire [1:0] pulses;
+    wire [3:0] engines_busy;
 
     forg_host_spi host_port (
         .clk(clk), .rst_n(reset_n), .cs_n(ui_in[2]), .sck(ui_in[3]), .mosi(ui_in[4]),
@@ -47,16 +50,17 @@ module tt_um_chloe2312_event_control #(
     );
 
     event_control_system #(
-        .USE_SRAM(1), .ARBITRATION(ARBITRATION), .CHAINS(CHAINS), .BATCH_DEPTH(BATCH_DEPTH), .PACKED_TASK_UPLOAD(PACKED_TASK_UPLOAD)
+        .USE_SRAM(1), .ARBITRATION(ARBITRATION), .CHAINS(CHAINS), .BATCH_DEPTH(BATCH_DEPTH), .PACKED_TASK_UPLOAD(PACKED_TASK_UPLOAD),
+        .ENGINES(ENGINES), .RECORDER(RECORDER)
     ) control (
         .clk(clk), .rst_n(reset_n), .part_present(ui_in[0]), .encoder_step(ui_in[1]), .action_ready(ui_in[5]),
         .command_valid(command_valid), .packet_error(packet_error), .command(command),
         .address(address), .data(data), .protocol_pins_in(uio_in), .protocol_pins_out(uio_out),
-        .protocol_pins_oe(uio_oe), .protocol_busy(protocol_busy), .pulses(pulses),
+        .protocol_pins_oe(uio_oe), .protocol_busy(protocol_busy), .engines_busy(engines_busy), .pulses(pulses),
         .capture_pending(capture_pending), .response(response)
     );
 
-    assign uo_out = reset_n ? {3'b0,capture_pending,protocol_busy,(miso && miso_oe),pulses} : 8'b0;
+    assign uo_out = reset_n ? {engines_busy[3:1],capture_pending,protocol_busy,(miso && miso_oe),pulses} : 8'b0;
     wire unused = &{ui_in[7:6],1'b0};
 endmodule
 

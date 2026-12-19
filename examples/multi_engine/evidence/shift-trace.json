@@ -1,0 +1,244 @@
+{
+ "controller": [
+  {
+   "mode": 0,
+   "half_period_clocks": 3,
+   "bytes": 24,
+   "words": 15
+  },
+  {
+   "mode": 0,
+   "half_period_clocks": 4,
+   "bytes": 24,
+   "words": 15
+  },
+  {
+   "mode": 0,
+   "half_period_clocks": 10,
+   "bytes": 24,
+   "words": 15
+  },
+  {
+   "mode": 0,
+   "half_period_clocks": 258,
+   "bytes": 4,
+   "words": 15
+  },
+  {
+   "mode": 1,
+   "half_period_clocks": 3,
+   "bytes": 24,
+   "words": 15
+  },
+  {
+   "mode": 1,
+   "half_period_clocks": 4,
+   "bytes": 24,
+   "words": 15
+  },
+  {
+   "mode": 1,
+   "half_period_clocks": 10,
+   "bytes": 24,
+   "words": 15
+  },
+  {
+   "mode": 1,
+   "half_period_clocks": 258,
+   "bytes": 4,
+   "words": 15
+  },
+  {
+   "mode": 2,
+   "half_period_clocks": 3,
+   "bytes": 24,
+   "words": 15
+  },
+  {
+   "mode": 2,
+   "half_period_clocks": 4,
+   "bytes": 24,
+   "words": 15
+  },
+  {
+   "mode": 2,
+   "half_period_clocks": 10,
+   "bytes": 24,
+   "words": 15
+  },
+  {
+   "mode": 2,
+   "half_period_clocks": 258,
+   "bytes": 4,
+   "words": 15
+  },
+  {
+   "mode": 3,
+   "half_period_clocks": 3,
+   "bytes": 24,
+   "words": 15
+  },
+  {
+   "mode": 3,
+   "half_period_clocks": 4,
+   "bytes": 24,
+   "words": 15
+  },
+  {
+   "mode": 3,
+   "half_period_clocks": 10,
+   "bytes": 24,
+   "words": 15
+  },
+  {
+   "mode": 3,
+   "half_period_clocks": 258,
+   "bytes": 4,
+   "words": 15
+  }
+ ],
+ "target": [
+  {
+   "mode": 0,
+   "khz": 1000,
+   "passed": true
+  },
+  {
+   "mode": 0,
+   "khz": 2000,
+   "passed": true
+  },
+  {
+   "mode": 0,
+   "khz": 2500,
+   "passed": true
+  },
+  {
+   "mode": 0,
+   "khz": 3300,
+   "passed": false
+  },
+  {
+   "mode": 1,
+   "khz": 1000,
+   "passed": true
+  },
+  {
+   "mode": 1,
+   "khz": 2000,
+   "passed": true
+  },
+  {
+   "mode": 1,
+   "khz": 2500,
+   "passed": true
+  },
+  {
+   "mode": 1,
+   "khz": 3300,
+   "passed": false
+  },
+  {
+   "mode": 2,
+   "khz": 1000,
+   "passed": true
+  },
+  {
+   "mode": 2,
+   "khz": 2000,
+   "passed": true
+  },
+  {
+   "mode": 2,
+   "khz": 2500,
+   "passed": true
+  },
+  {
+   "mode": 2,
+   "khz": 3300,
+   "passed": false
+  },
+  {
+   "mode": 3,
+   "khz": 1000,
+   "passed": true
+  },
+  {
+   "mode": 3,
+   "khz": 2000,
+   "passed": true
+  },
+  {
+   "mode": 3,
+   "khz": 2500,
+   "passed": true
+  },
+  {
+   "mode": 3,
+   "khz": 3300,
+   "passed": false
+  }
+ ],
+ "both_ends": [
+  {
+   "mode": 0,
+   "half_period_clocks": 10,
+   "correct": true
+  },
+  {
+   "mode": 0,
+   "half_period_clocks": 5,
+   "correct": true
+  },
+  {
+   "mode": 0,
+   "half_period_clocks": 4,
+   "correct": true
+  },
+  {
+   "mode": 1,
+   "half_period_clocks": 10,
+   "correct": true
+  },
+  {
+   "mode": 1,
+   "half_period_clocks": 5,
+   "correct": true
+  },
+  {
+   "mode": 1,
+   "half_period_clocks": 4,
+   "correct": true
+  },
+  {
+   "mode": 2,
+   "half_period_clocks": 10,
+   "correct": true
+  },
+  {
+   "mode": 2,
+   "half_period_clocks": 5,
+   "correct": true
+  },
+  {
+   "mode": 2,
+   "half_period_clocks": 4,
+   "correct": true
+  },
+  {
+   "mode": 3,
+   "half_period_clocks": 10,
+   "correct": true
+  },
+  {
+   "mode": 3,
+   "half_period_clocks": 5,
+   "correct": true
+  },
+  {
+   "mode": 3,
+   "half_period_clocks": 4,
+   "correct": true
+  }
+ ]
+}

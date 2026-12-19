@@ -4,44 +4,21 @@ inputs:
   tools-repo:
     default: TinyTapeout/tt-support-tools
   tools-ref:
-    default: main
+    default: a329b99ef7e38e8c7953c06e2a02fb94bf67dbdd
   pdk:
     required: true
-  librelane-version:
-    default: ''
 runs:
   using: composite
   steps:
-    - name: Set up environment variables
+    - name: Pin Tiny Tapeout tools and technology
       shell: bash
       run: |
-        PDK="${{ inputs.pdk }}"
-        PDK_ROOT=/home/runner/pdk
-        LIBRELANE_VERSION="${{ inputs.librelane-version }}"
-        if [ "$PDK" = "sky130" ]; then PDK=sky130A; fi
-        if [ "$PDK" = "ihp" ]; then PDK=ihp-sg13g2; fi
-        if [ -z "$LIBRELANE_VERSION" ]; then
-          if [ "$PDK" = "ihp-sg13cmos5l" ]; then
-            LIBRELANE_VERSION=3.1.0rc1
-          else
-            LIBRELANE_VERSION=3.0.17
-          fi
-        fi
-        {
-          echo "PDK=$PDK"
-          echo "PDK_ROOT=$PDK_ROOT"
-          echo "TT_ARGS=--pdk $PDK"
-          echo "LIBRELANE_VERSION=$LIBRELANE_VERSION"
-        } >> "$GITHUB_ENV"
-
-    - name: Download tt-support-tools repo
-      shell: bash
-      run: |
-        rm -rf tt
-        export GIT_TERMINAL_PROMPT=0
-        timeout 300s git clone --depth 1 --filter=blob:none --no-tags \
-          --branch "${{ inputs.tools-ref }}" \
-          "https://github.com/${{ inputs.tools-repo }}.git" tt
+        echo "PDK=${{ inputs.pdk }}" >> "$GITHUB_ENV"
+        echo "TT_ARGS=--pdk ${{ inputs.pdk }}" >> "$GITHUB_ENV"
+        git init -q tt
+        git -C tt remote add origin "https://github.com/${{ inputs.tools-repo }}.git"
+        git -C tt fetch --depth=1 origin "${{ inputs.tools-ref }}"
+        git -C tt checkout -q --detach FETCH_HEAD
 
     - name: Set up Python without pip cache
       uses: actions/setup-python@v7
@@ -77,17 +54,9 @@ runs:
       shell: bash
       run: ./tt/tt_tool.py --create-user-config $TT_ARGS
 
-    - name: Install LibreLane
+    - name: Build from RTL and verify extracted corners
       shell: bash
-      run: |
-        export PIP_DISABLE_PIP_VERSION_CHECK=1
-        export PIP_DEFAULT_TIMEOUT=30
-        export PIP_RETRIES=2
-        timeout 300s python -m pip install --no-cache-dir --prefer-binary --progress-bar off -v librelane==$LIBRELANE_VERSION
-
-    - name: Make GDS with LibreLane
-      shell: bash
-      run: ./tt/tt_tool.py --harden $TT_ARGS
+      run: bash scripts/harden_four.sh
 
     - name: Show build files
       if: always()
@@ -116,7 +85,12 @@ runs:
         name: GDS_logs
         path: |
           src/*
-          runs/wokwi/*
+          runs/wokwi/final/
+          runs/wokwi/*.json
+          runs/wokwi/*.log
+          runs/wokwi/**/*.rpt
+          runs/wokwi/**/*.log
+          runs/wokwi/**/*.drc
 
     - name: Prepare tt_submission artifact
       shell: bash

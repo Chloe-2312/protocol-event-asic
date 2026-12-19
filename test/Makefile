@@ -11,7 +11,7 @@ ARBITRATION ?= 6
 CHAINS ?= 1
 BATCH_DEPTH ?= 4
 PACKED_TASK_UPLOAD ?= 1
-PROJECT_SOURCES = project_event.v event_control_system.v event_protocol_engine.v event_sram_bb.v event_scheduler.v forg_host_spi.v
+PROJECT_SOURCES = project_event.v event_control_system.v event_protocol_engine.v event_engine_slot.v event_channels.v event_recorder.v event_sram_256x16.v event_sram_bb.v event_scheduler.v forg_host_spi.v
 TESTBENCH = tb_event.v
 ifeq ($(GATES),yes)
 COCOTB_TEST_MODULES ?= test_gate_smoke
@@ -43,7 +43,7 @@ endif
 endif
 
 ifeq ($(TARGET),mrg)
-PROJECT_SOURCES = event_mrg.v event_control_system.v event_protocol_engine.v event_scheduler.v
+PROJECT_SOURCES = event_mrg.v event_control_system.v event_protocol_engine.v event_engine_slot.v event_channels.v event_recorder.v event_sram_256x16.v event_scheduler.v
 TESTBENCH =
 COCOTB_TEST_MODULES = test_event_mrg
 TOPLEVEL = event_mrg

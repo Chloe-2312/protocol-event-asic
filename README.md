@@ -5,8 +5,9 @@ position-triggered actions, such as firing a camera or a reject mechanism.
 Dedicated hardware tracks those actions and generates pulses while the
 programmable protocol engine communicates with a peripheral.
 
-The active design has one FoRG-derived protocol engine, 256 16-bit program
-words, four operation slots with parallel position checks and per-output
+The active design has four programmable protocol engines, each with 256 16-bit
+program words and 512 bytes of data storage. They share eight GPIO pins.
+The independent event controller provides four operation slots with parallel position checks and per-output
 priority selection, four-round bounded replay, and two independently timed outputs. The host loads protocol programs and submits
 actions through a separate SPI port. The default Tiny Tapeout configuration
 targets IHP CMOS5L, 8 × 4 tiles, a 20 MHz clock, and the chain/replay features
@@ -20,7 +21,7 @@ SPI byte in each of modes 0–3 and read or write I²C registers at 100 or
 by generating and loading a new program. The original UART transmitter,
 SPI example and I²C probe remain available. See the [program generator,
 pin assignments and 45 test cases](examples/protocols/README.md).
-The engine runs one program at a time. The fixed host SPI port is separate.
+Each engine runs one program at a time. The fixed host SPI port is separate.
 
 ## Can the same chip read a new sensor?
 
@@ -42,12 +43,12 @@ cartons on a variable-speed conveyor, then use new programs to emulate a
 UART code reader, an HX711 scale, and SPI and I²C targets. Run the seven additional simulations
 with `python3 scripts/verify_release.py rtl --suite two-roles`.
 
-## Does a busy host delay a scheduled trigger?
+## Four-engine verification
 
-The [trigger latency experiment](examples/latency/README.md) covers 300
-triggers at 20 MHz. With a task already accepted and its output free, the
-simulated delay was 101–149 ns across all 12 conditions. These measurements
-exclude physical pad and board delays.
+Compared with 3551ad5, this version adds three protocol engines, data memory,
+mailboxes between engines and a pin recorder. The event scheduler is unchanged. The measurements
+elsewhere in this README belong to hardware 3551ad5. See [the design, results
+and open steps](docs/multi-engine.md).
 
 ## Run the first acceptance test
 

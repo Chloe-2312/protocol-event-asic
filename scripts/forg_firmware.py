@@ -9,6 +9,8 @@ import re
 ROOT=Path(__file__).resolve().parents[1]
 PROGRAMS=('i2c_probe','event_wait_ready','event_uart_tx','event_spi_mode0')
 OPCODES=dict(SET=0,WAIT=1,JMP=2,READ=3,MOVI=4,MOV=5,JNZ=6,SHR=7,SHL=8,OUT=9,DIR=10,ANDI=11,ADDI=12,HALT=13,FAULT=14,NOP=15)
+# Encoded in the immediate field of opcode 15 (multi-engine hardware only).
+EXTENDED=dict(LD=0x10,ST=0x20,PUT=0x30,GET=0x40,CHK=0x50,SFT=0x60)
 
 
 def assemble(text, *, depth=32, pad=True):
@@ -35,6 +37,27 @@ def assemble(text, *, depth=32, pad=True):
     words=[]
     for row in rows:
         op,*a=row
+        if op in EXTENDED:
+            code=0xF000|EXTENDED[op]
+            if op in ('LD','ST'):
+                # LD Rd, [Rs+], bank and ST [Rs+], Rd, bank. The + and the bank are optional.
+                if len(a) not in (2,3):raise ValueError('expected register, pointer and optional bank')
+                data,pointer=a[:2] if op=='LD' else (a[1],a[0])
+                m=re.fullmatch(r'\[(R[0-3])(\+?)\]',pointer)
+                if not m:raise ValueError('invalid pointer '+pointer)
+                code|=(reg(data)<<10)|(reg(m[1])<<8)|(2 if m[2] else 0)|(number(a[2],1) if len(a)==3 else 0)
+            elif op=='SFT': # SFT Rd, Rs, flags: 1 CPHA, 2 CPOL, 4 controller, 8 LSB first
+                if len(a)!=3 or a[0]==a[1]:raise ValueError('expected two different registers and flags')
+                code|=(reg(a[0])<<10)|(reg(a[1])<<8)|number(a[2],15)
+            elif op=='CHK':
+                if len(a)!=1:raise ValueError('expected one register')
+                code|=reg(a[0])<<10
+            else: # PUT engine, Rd and GET Rd, engine
+                if len(a)!=2:raise ValueError('expected an engine and a register')
+                engine,data=a if op=='PUT' else a[::-1]
+                code|=(reg(data)<<10)|number(engine,3)
+            words.append(code)
+            continue
         if op not in OPCODES:raise ValueError('unknown opcode '+op)
         code=OPCODES[op]<<12
         if op in ('HALT','FAULT','NOP'):

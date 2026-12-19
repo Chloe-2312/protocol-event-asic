@@ -72,9 +72,15 @@ jobs:
         run: |
           make TARGET=mrg COCOTB_RESULTS_FILE=results-mrg.xml
           python -m cocotb_tools.check_results results-mrg.xml
+      - name: Four engines, shift hardware and trigger timing
+        run: |
+          bash examples/multi_engine/run.sh multi
+          bash examples/multi_engine/run.sh shift
+          bash examples/multi_engine/run.sh latency
+          git diff --exit-code -- examples/multi_engine/evidence
       - name: Check synthesis connectivity
         run: |
-          yosys -Q -p 'read_verilog src/project_event.v src/event_control_system.v src/event_protocol_engine.v src/event_sram_bb.v src/event_scheduler.v src/forg_host_spi.v; hierarchy -check -top tt_um_chloe2312_event_control; proc; opt; memory_collect; check -assert; scc -expect 0'
+          yosys -Q -p 'read_verilog src/project_event.v src/event_control_system.v src/event_protocol_engine.v src/event_engine_slot.v src/event_channels.v src/event_recorder.v src/event_sram_256x16.v src/event_sram_bb.v src/event_scheduler.v src/forg_host_spi.v; hierarchy -check -top tt_um_chloe2312_event_control; proc; opt; memory_collect; check -assert; scc -expect 0'
       - name: Upload waveform and results
         if: always()
         uses: actions/upload-artifact@v7
